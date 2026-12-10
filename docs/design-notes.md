@@ -151,7 +151,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Everyone keeps their own threat tracker.** Each combatant has its own view of who to attack.
 - **Threat changes during the fight** and slowly fades back toward each combatant's baseline.
 - **Raises threat:**
-  - Damage, counted by points, with thresholds on total damage dealt during the fight (see questions).
+  - **Damage share.** Threat from damage depends on each combatant's share of their team's damage. Above about 30% of the team's damage, they pull more threat than normal. Above about 60%, they pull more than an average tank.
   - Taunts.
   - Armour type.
   - Killing enemies.
@@ -165,6 +165,19 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
   - An enemy mage attacks from range, so it can go straight for the hero archer.
   - Melee attackers can still get past a tank to the back line, for example two goblins when the tank can only hold one.
 - **Charisma** sets baseline threat. The class decides whether high Charisma raises or lowers it.
+- **Holding attackers.** Each melee fighter can hold a limited number of melee attackers. Armour and tank skills raise that. Anyone beyond the limit is free to go after ranged targets.
+  - An enemy that slips through draws more threat from the ranged heroes and melee damage dealers, so they turn on it.
+- **Style triangle (rock, paper, scissors):** melee beats ranged, ranged beats magic, magic beats melee. Each fighting style has natural strengths, weaknesses and targets it tends to focus.
+- **Picking a target:** a weighted pick from each combatant's tracker. The top target is most likely, but others can be chosen.
+- **Skills can steer targeting.** Examples: a tank skill that forces enemies onto the tank; a rogue "dueling" status that locks a rogue and one enemy onto each other.
+
+---
+
+## Enemies: settled outline
+
+- Enemies have the same six attributes as heroes and use the same formulas.
+- **Average enemies** use a simpler setup: a base stat total for their type, plus equipment that sets their bonuses and attack style. A goblin with a bow fights differently, and has different stats, from a goblin with a sword and shield.
+- **Elites and bosses** can get custom classes or attribute scaling.
 
 ---
 
@@ -185,11 +198,10 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 ## Open questions
 
-1. **Damage thresholds:** threat at each threshold of fight damage, a smooth per-point amount, or both?
-2. **Holding attackers:** how many melee attackers can one melee hero hold, and can armour and skills raise that?
-3. **Damage type:** do physical and magical damage create different amounts of threat?
-4. **Picking a target:** always the top of the tracker, or a weighted pick with some randomness?
-5. **Enemy builds:** do enemies also have classes and weapons, or only attributes? (Could be its own topic.)
+1. **Damage share window:** share of the whole fight's damage so far, or of recent damage (say the last 10 seconds)?
+2. **Triangle effect:** does the triangle change damage (bonus against the style you beat), targeting preference, or both?
+3. **Magic and reach:** magic is its own style; does it reach like ranged? Where do healers and shield casters sit?
+4. **Holding limits:** a normal melee fighter holds one attacker, tank armour and skills raise it to two or three. Is that the right starting point?
 
 ---
 
