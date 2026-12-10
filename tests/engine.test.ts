@@ -6,7 +6,7 @@ import { ENEMIES } from '../src/data/enemies';
 import { cancelCraft, equip, queueCraft, sell, setActivity, setChallengeBoss, setExpeditionRegion, unequip, buyUpgrade } from '../src/engine/actions';
 import { startCombat } from '../src/engine/combat';
 import { deserialize, serialize } from '../src/engine/save';
-import { addItem, createMember, isRegionUnlocked, memberStats, newGame } from '../src/engine/state';
+import { addItem, attackProfile, createMember, isRegionUnlocked, memberStats, newGame, STR_DAMAGE_PER_POINT } from '../src/engine/state';
 import { catchUp, simulate } from '../src/engine/tick';
 
 describe('data integrity', () => {
@@ -122,11 +122,11 @@ describe('crafting', () => {
     addItem(s, 'copper_ore', 6);
     addItem(s, 'oak_log', 2);
     addItem(s, 'hide', 5);
-    queueCraft(s, 'copper_blade', 1); // needs crafting 2
+    queueCraft(s, 'copper_longsword', 1); // needs crafting 2
     queueCraft(s, 'hide_vest', 1);
     simulate(s, 30);
     expect(s.inventory.hide_vest).toBe(1);
-    expect(s.craftQueue.map((j) => j.recipeId)).toEqual(['copper_blade']);
+    expect(s.craftQueue.map((j) => j.recipeId)).toEqual(['copper_longsword']);
   });
 
   it('refunds paid inputs when cancelled', () => {
@@ -179,13 +179,15 @@ describe('equipment, economy and saves', () => {
   it('equips and unequips through the inventory', () => {
     const s = newGame(1);
     const m = s.members[0];
-    const base = memberStats(m).atk;
-    addItem(s, 'copper_blade', 1);
-    expect(equip(s, m.id, 'copper_blade')).toBeNull();
-    expect(memberStats(m).atk).toBe(base + 4);
-    expect(s.inventory.copper_blade).toBeUndefined();
+    expect(m.equipment.weapon).toBe('worn_longsword');
+    const base = attackProfile(m).power;
+    addItem(s, 'copper_longsword', 1);
+    expect(equip(s, m.id, 'copper_longsword')).toBeNull();
+    expect(attackProfile(m).power).toBe(base + 5);
+    expect(s.inventory.copper_longsword).toBeUndefined();
+    expect(s.inventory.worn_longsword).toBe(1);
     unequip(s, m.id, 'weapon');
-    expect(s.inventory.copper_blade).toBe(1);
+    expect(s.inventory.copper_longsword).toBe(1);
   });
 
   it('sells items and buys upgrades', () => {
@@ -223,14 +225,91 @@ describe('equipment, economy and saves', () => {
   });
 });
 
+describe('strength', () => {
+  it('heroes start with class attributes and a class weapon', () => {
+    const s = newGame(1);
+    const [bram, lyra, ilsa] = s.members;
+    expect(bram.attributes.str.level).toBe(10);
+    expect(lyra.attributes.str.level).toBe(5);
+    expect(ilsa.equipment.weapon).toBe('oak_cudgel');
+    expect(lyra.equipment.weapon).toBe('hunting_bow');
+  });
+
+  it('strength weapons hit for weapon damage plus strength; unarmed is a weak strength attack', () => {
+    const s = newGame(1);
+    const bram = s.members[0];
+    expect(attackProfile(bram)).toMatchObject({ attribute: 'str', power: 5 + 10 * STR_DAMAGE_PER_POINT });
+    bram.attributes.str.level = 20;
+    expect(attackProfile(bram).power).toBeCloseTo(5 + 20 * STR_DAMAGE_PER_POINT);
+    unequip(s, bram.id, 'weapon');
+    expect(attackProfile(bram)).toMatchObject({ attribute: 'str', weaponType: null, power: 2 + 20 * STR_DAMAGE_PER_POINT });
+  });
+
+  it('bows and staves keep using the legacy attack stat for now', () => {
+    const s = newGame(1);
+    const lyra = s.members[1];
+    expect(attackProfile(lyra).attribute).toBeNull();
+    expect(attackProfile(lyra).power).toBe(memberStats(lyra).atk);
+  });
+
+  it('battleaxes swing slower than longswords', () => {
+    const s = newGame(1);
+    const bram = s.members[0];
+    const sword = attackProfile(bram).speed;
+    addItem(s, 'iron_battleaxe', 1);
+    equip(s, bram.id, 'iron_battleaxe');
+    expect(attackProfile(bram).speed).toBeCloseTo(sword * 0.75);
+  });
+
+  it('mining and woodcutting train strength', () => {
+    const s = newGame(1);
+    for (const m of s.members) setActivity(s, m.id, { type: 'rest' });
+    s.regions.woods.discovered.push('mossy_outcrop');
+    const lyra = s.members[1];
+    setActivity(s, lyra.id, { type: 'gather', nodeId: 'mossy_outcrop' });
+    simulate(s, 600);
+    expect(lyra.attributes.str.level).toBeGreaterThan(5);
+  });
+
+  it('melee hits train strength but bow shots do not', () => {
+    const s = newGame(3);
+    const [bram, lyra] = s.members;
+    s.regions.woods.progress = 10;
+    simulate(s, 600, 0.5);
+    expect(bram.attributes.str.level + bram.attributes.str.xp / 100).toBeGreaterThan(10);
+    expect(lyra.attributes.str).toEqual({ level: 5, xp: 0 });
+  });
+
+  it('upgrades a version 1 save: renames weapons and adds attributes', () => {
+    const s = newGame(4);
+    const old = JSON.parse(serialize(s));
+    old.version = 1;
+    for (const m of old.members) {
+      delete m.attributes;
+      m.equipment = {};
+    }
+    old.members[0].equipment.weapon = 'iron_sword';
+    old.inventory = { copper_blade: 2 };
+    old.seen = ['copper_blade'];
+    const up = deserialize(JSON.stringify(old))!;
+    expect(up.version).toBe(2);
+    expect(up.members[0].equipment.weapon).toBe('iron_longsword');
+    expect(up.members[1].equipment.weapon).toBe('hunting_bow');
+    expect(up.inventory).toEqual({ copper_longsword: 2 });
+    expect(up.members[0].attributes.str.level).toBe(10);
+  });
+});
+
 describe('icons', () => {
   it('every icon the game references is in the generated icon file (run `npm run icons` if not)', async () => {
     const { ICONS } = await import('../src/ui/icons.generated');
     const { UI } = await import('../src/ui/uiIcons');
     const { CLASSES } = await import('../src/data/classes');
     const { UPGRADE_LIST } = await import('../src/data/upgrades');
+    const { ATTRIBUTE_LIST } = await import('../src/data/attributes');
     const names = [
       ...Object.values(UI),
+      ...ATTRIBUTE_LIST.map((a) => a.icon),
       ...Object.values(CLASSES).map((c) => c.icon),
       ...Object.values(ENEMIES).map((e) => e.icon),
       ...Object.values(ITEMS).map((i) => i.icon),

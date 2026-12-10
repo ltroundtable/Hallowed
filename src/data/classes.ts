@@ -13,6 +13,9 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     spd: 1.0,
     crit: 0.05,
     skillBonus: { mining: 1.2 },
+    attributes: { str: 10 },
+    attributeGrowth: { str: 0.9 },
+    starterWeapon: 'worn_longsword',
   },
   ranger: {
     id: 'ranger',
@@ -26,6 +29,9 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     spd: 1.35,
     crit: 0.25,
     skillBonus: { woodcutting: 1.15, fishing: 1.15 },
+    attributes: { str: 5 },
+    attributeGrowth: { str: 0.3 },
+    starterWeapon: 'hunting_bow',
   },
   mage: {
     id: 'mage',
@@ -39,6 +45,9 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     spd: 0.85,
     crit: 0.05,
     skillBonus: { crafting: 1.25 },
+    attributes: { str: 3 },
+    attributeGrowth: { str: 0.1 },
+    starterWeapon: 'apprentice_staff',
   },
   cleric: {
     id: 'cleric',
@@ -52,5 +61,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     spd: 1.0,
     crit: 0.05,
     skillBonus: { foraging: 1.2 },
+    attributes: { str: 6 },
+    attributeGrowth: { str: 0.5 },
+    starterWeapon: 'oak_cudgel',
   },
 };

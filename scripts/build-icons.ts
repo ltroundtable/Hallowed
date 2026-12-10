@@ -3,6 +3,7 @@
 //   npm run icons
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { ATTRIBUTE_LIST } from '../src/data/attributes';
 import { CLASSES } from '../src/data/classes';
 import { ENEMIES } from '../src/data/enemies';
 import { ITEM_LIST } from '../src/data/items';
@@ -21,6 +22,7 @@ const set: IconSet = JSON.parse(readFileSync(require.resolve('@iconify-json/game
 export function usedIconNames(): string[] {
   const names = new Set<string>([
     ...Object.values(UI),
+    ...ATTRIBUTE_LIST.map((a) => a.icon),
     ...Object.values(CLASSES).map((c) => c.icon),
     ...Object.values(ENEMIES).map((e) => e.icon),
     ...ITEM_LIST.map((i) => i.icon),

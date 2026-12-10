@@ -1,7 +1,7 @@
 import { ITEMS, ITEM_LIST } from '../data/items';
 import { equip, sell } from '../engine/actions';
 import type { GameState } from '../engine/types';
-import { Icon, Panel, fmtNum, statText } from './components';
+import { Icon, Panel, fmtNum, itemStatText } from './components';
 import type { Act } from './useGame';
 
 export function InventoryTab(props: { state: GameState; act: Act }) {
@@ -36,7 +36,7 @@ export function InventoryTab(props: { state: GameState; act: Act }) {
                       </td>
                       <td>
                         <b>{it.name}</b>
-                        <div class="muted small">{statText(it.stats, it.tool) || it.desc}</div>
+                        <div class="muted small">{itemStatText(it) || it.desc}</div>
                       </td>
                       <td class="num">×{fmtNum(q)}</td>
                       <td class="num muted small">{it.value}g</td>

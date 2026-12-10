@@ -1,6 +1,7 @@
 // Balance simulator: a simple bot plays the game and prints milestone times.
 // Run with `npm run sim` (optionally: npm run sim -- <hours> <seed>).
 import { ITEMS } from '../src/data/items';
+import { WEAPON_TYPES } from '../src/data/attributes';
 import { REGIONS } from '../src/data/regions';
 import { RECIPE_LIST } from '../src/data/recipes';
 import { UPGRADE_LIST, upgradeCost } from '../src/data/upgrades';
@@ -16,9 +17,17 @@ const s = newGame(seed);
 
 const fmt = (t: number) => `${Math.floor(t / 60)}m${String(Math.floor(t % 60)).padStart(2, '0')}s`;
 
-function score(it: ItemDef): number {
+function score(it: ItemDef, m?: Member): number {
   const st = it.stats ?? {};
-  return (st.atk ?? 0) * 2 + (st.def ?? 0) * 2 + (st.hp ?? 0) * 0.2 + (st.spd ?? 0) * 30 + (st.crit ?? 0) * 60;
+  let s = (st.atk ?? 0) * 2 + (st.def ?? 0) * 2 + (st.hp ?? 0) * 0.2 + (st.spd ?? 0) * 30 + (st.crit ?? 0) * 60;
+  if (it.weapon) {
+    const type = WEAPON_TYPES[it.weapon.type];
+    const wantsStr = !m || m.classId === 'warrior' || m.classId === 'cleric';
+    const fits = type.attribute === 'str' ? wantsStr : (it.weapon.type === 'bow') === (m?.classId === 'ranger') && (it.weapon.type === 'staff') === (m?.classId === 'mage');
+    if (!fits) return -1;
+    s += it.weapon.damage * 2 * type.speed;
+  }
+  return s;
 }
 
 function bestGear(state: GameState) {
@@ -27,7 +36,8 @@ function bestGear(state: GameState) {
       const it = ITEMS[id];
       if (!it.slot || it.slot === 'tool') continue;
       const cur = m.equipment[it.slot];
-      if (!cur || score(it) > score(ITEMS[cur])) equip(state, m.id, id);
+      if (score(it, m) < 0) continue;
+      if (!cur || score(it, m) > score(ITEMS[cur], m)) equip(state, m.id, id);
     }
   }
 }
@@ -60,7 +70,7 @@ function bot(state: GameState) {
     const it = ITEMS[r.output];
     if (it.slot && it.slot !== 'tool') {
       // Only worth making if it beats someone's current gear.
-      const better = state.members.filter((m) => !m.equipment[it.slot!] || score(it) > score(ITEMS[m.equipment[it.slot!]!])).length;
+      const better = state.members.filter((m) => score(it, m) >= 0 && (!m.equipment[it.slot!] || score(it, m) > score(ITEMS[m.equipment[it.slot!]!], m))).length;
       return better > (state.inventory[r.output] ?? 0);
     }
     const want = it.kind === 'consumable' ? 8 : 1;
@@ -135,7 +145,7 @@ for (let t = 0; t < hours * 3600; t++) {
     for (const d of rs.discovered) if (!seenDisc.has(d)) { seenDisc.add(d); }
     if (rs.bossDefeated && !seenBoss.has(r.id)) {
       seenBoss.add(r.id);
-      const lv = s.members.map((m) => `${m.name}:${m.level}`).join(' ');
+      const lv = s.members.map((m) => `${m.name}:${m.level}/STR${m.attributes.str.level}`).join(' ');
       console.log(`[${fmt(s.time)}] Boss of ${r.name} defeated. Levels ${lv}. Wipes so far ${s.stats.wipes}`);
     }
   }
@@ -148,5 +158,5 @@ for (let t = 0; t < hours * 3600; t++) {
 }
 console.log(`\nFinished at ${fmt(s.time)}. won=${s.won}`);
 console.log('Stats', s.stats, 'gold', s.gold, 'upgrades', s.upgrades);
-console.log('Gear', s.members.map((m) => `${m.name}(${m.classId} L${m.level}): ${Object.values(m.equipment).join(',')}`));
+console.log('Gear', s.members.map((m) => `${m.name}(${m.classId} L${m.level} STR${m.attributes.str.level}): ${Object.values(m.equipment).join(',')}`));
 console.log('Skills', s.members.map((m) => `${m.name}: ` + Object.entries(m.skills).map(([k, v]) => `${k[0]}${v.level}`).join(' ')));

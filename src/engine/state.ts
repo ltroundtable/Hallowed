@@ -1,10 +1,11 @@
+import { ATTRIBUTES, ATTRIBUTE_LIST, UNARMED_DAMAGE, WEAPON_TYPES } from '../data/attributes';
 import { CLASSES } from '../data/classes';
 import { ITEMS } from '../data/items';
 import { REGIONS, REGION_MAP } from '../data/regions';
 import { UPGRADE_LIST } from '../data/upgrades';
-import type { ClassId, GameState, LogKind, Member, SkillId, Stats } from './types';
+import type { AttributeId, ClassId, GameState, LogKind, Member, SkillId, Stats, WeaponTypeDef } from './types';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const SKILLS: SkillId[] = ['woodcutting', 'mining', 'foraging', 'fishing', 'crafting'];
 export const MAX_LOG = 120;
 
@@ -38,13 +39,22 @@ export function createMember(state: GameState, name: string, classId: ClassId, l
     xp: 0,
     hp: CLASSES[classId].hp,
     skills,
-    equipment: {},
+    attributes: startingAttributes(classId, level),
+    equipment: { weapon: CLASSES[classId].starterWeapon },
     activity: { type: 'rest' },
     gatherTimer: 0,
     downed: false,
   };
   m.hp = memberStats(m).maxHp;
   return m;
+}
+
+/** A hero's attributes when created: class base plus what a recruit of this level has already built up. */
+export function startingAttributes(classId: ClassId, level: number): Member['attributes'] {
+  const cls = CLASSES[classId];
+  return Object.fromEntries(
+    ATTRIBUTE_LIST.map((a) => [a.id, { level: cls.attributes[a.id] + Math.floor(cls.attributeGrowth[a.id] * (level - 1)), xp: 0 }]),
+  ) as Member['attributes'];
 }
 
 export function newGame(seed = Date.now()): GameState {
@@ -108,6 +118,22 @@ export function gainXp(state: GameState, m: Member, amount: number): void {
   }
 }
 
+/** XP needed for the next point of an attribute. Each point costs more than the last. */
+export function attrXpToNext(value: number): number {
+  return Math.floor(20 * Math.pow(1.12, value - 1));
+}
+
+export function gainAttrXp(state: GameState, m: Member, attr: AttributeId, amount: number): void {
+  const a = m.attributes[attr];
+  if (!a || amount <= 0) return;
+  a.xp += amount;
+  while (a.xp >= attrXpToNext(a.level)) {
+    a.xp -= attrXpToNext(a.level);
+    a.level++;
+    addLog(state, `${m.name}'s ${ATTRIBUTES[attr].name} rose to ${a.level}.`, 'level', ATTRIBUTES[attr].icon);
+  }
+}
+
 export function gainSkillXp(state: GameState, m: Member, skill: SkillId, amount: number): void {
   const s = m.skills[skill];
   s.xp += amount;
@@ -148,6 +174,32 @@ export function memberStats(m: Member): DerivedStats {
     s.crit += st.crit ?? 0;
   }
   return s;
+}
+
+/** How much each point of Strength adds to a Strength attack. */
+export const STR_DAMAGE_PER_POINT = 0.6;
+
+export interface AttackProfile {
+  /** Attribute the attack uses, or null for the legacy ATK stat (bows, staves). */
+  attribute: AttributeId | null;
+  weaponType: WeaponTypeDef | null;
+  /** Attack power before the target's armour. */
+  power: number;
+  /** Actions per 2 seconds. */
+  speed: number;
+}
+
+/** How a member attacks with what they're holding. Unarmed counts as a weak Strength attack. */
+export function attackProfile(m: Member): AttackProfile {
+  const st = memberStats(m);
+  const weapon = m.equipment.weapon ? ITEMS[m.equipment.weapon]?.weapon : undefined;
+  const type = weapon ? WEAPON_TYPES[weapon.type] : null;
+  const attribute = type ? type.attribute : 'str';
+  if (attribute === 'str') {
+    const dmg = weapon ? weapon.damage : UNARMED_DAMAGE;
+    return { attribute, weaponType: type, power: dmg + m.attributes.str.level * STR_DAMAGE_PER_POINT, speed: st.spd * (type?.speed ?? 1) };
+  }
+  return { attribute: null, weaponType: type, power: st.atk, speed: st.spd * (type?.speed ?? 1) };
 }
 
 /** Speed multiplier for a member doing a skill (level, class, tool, camp upgrade). */

@@ -31,14 +31,18 @@ const list: RecipeDef[] = [
   r('hide_satchel', { hide: 3, oak_log: 2 }, 8, 1, 10),
   r('crafting_kit', { copper_ore: 3, oak_log: 3, hide: 1 }, 10, 1, 12),
   r('hide_vest', { hide: 5 }, 10, 1, 12),
-  r('copper_blade', { copper_ore: 6, oak_log: 2 }, 12, 2, 15),
+  r('oak_cudgel', { oak_log: 4 }, 6, 1, 6),
+  r('copper_longsword', { copper_ore: 6, oak_log: 2 }, 12, 2, 15),
+  r('copper_mace', { copper_ore: 7, oak_log: 3 }, 12, 2, 15),
   r('copper_mail', { copper_ore: 10, hide: 3 }, 15, 3, 20),
-  r('tusk_spear', { thornback_tusk: 1, oak_log: 6, copper_ore: 4 }, 20, 4, 40),
+  r('tusk_battleaxe', { thornback_tusk: 1, oak_log: 6, copper_ore: 4 }, 20, 4, 40),
 
   ]),
   ...tier(2, [
   // Tier 2: Stonefall Hills
-  r('iron_sword', { iron_ore: 8, coal: 4, pine_log: 2 }, 20, 5, 35),
+  r('iron_longsword', { iron_ore: 8, coal: 4, pine_log: 2 }, 20, 5, 35),
+  r('iron_mace', { iron_ore: 9, coal: 4, pine_log: 3 }, 20, 5, 35),
+  r('iron_battleaxe', { iron_ore: 10, coal: 5, pine_log: 4 }, 22, 6, 40),
   r('iron_mail', { iron_ore: 10, coal: 5, hide: 6 }, 24, 6, 40),
   r('feather_bow', { pine_log: 8, harpy_feather: 6, iron_ore: 2 }, 22, 6, 40),
   r('iron_pickaxe', { iron_ore: 6, coal: 3, pine_log: 3 }, 18, 5, 30),
@@ -51,7 +55,9 @@ const list: RecipeDef[] = [
   ]),
   ...tier(3, [
   // Tier 3: Mirelake Fens
-  r('silver_saber', { silver_ore: 10, coal: 6, willow_log: 3 }, 30, 10, 70),
+  r('silver_longsword', { silver_ore: 10, coal: 6, willow_log: 3 }, 30, 10, 70),
+  r('silver_mace', { silver_ore: 11, coal: 6, willow_log: 4 }, 30, 10, 70),
+  r('silver_battleaxe', { silver_ore: 12, coal: 7, willow_log: 5 }, 32, 11, 80),
   r('wisp_staff', { willow_log: 8, wisp_essence: 6, silver_ore: 3 }, 32, 11, 80),
   r('silver_mail', { silver_ore: 12, iron_ore: 6, hide: 8 }, 34, 11, 80),
   r('silver_pickaxe', { silver_ore: 8, willow_log: 4 }, 26, 10, 60),
@@ -64,7 +70,9 @@ const list: RecipeDef[] = [
   ]),
   ...tier(4, [
   // Tier 4: Hallowed Crypts
-  r('moonsteel_blade', { moonstone: 12, silver_ore: 8, ghostwood: 4 }, 45, 15, 150),
+  r('moonsteel_longsword', { moonstone: 12, silver_ore: 8, ghostwood: 4 }, 45, 15, 150),
+  r('moonsteel_mace', { moonstone: 13, silver_ore: 8, ghostwood: 5 }, 45, 15, 150),
+  r('moonsteel_battleaxe', { moonstone: 14, silver_ore: 9, ghostwood: 6 }, 48, 15, 160),
   r('hallowed_plate', { moonstone: 14, ectoplasm: 8, grave_moss: 6, silver_ore: 8 }, 50, 15, 160),
   ]),
 ];

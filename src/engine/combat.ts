@@ -4,6 +4,8 @@ import { REGIONS, REGION_MAP } from '../data/regions';
 import {
   addItem,
   addLog,
+  attackProfile,
+  gainAttrXp,
   gainXp,
   memberById,
   memberStats,
@@ -116,11 +118,14 @@ function useSalve(state: GameState, c: Combat, party: Member[]) {
   feed(c, `${worst.name} uses a ${salve.name}.`);
 }
 
-function memberAct(state: GameState, c: Combat, m: Member, party: Member[]) {
-  const st = memberStats(m);
-  const living = c.enemies.filter((e) => e.hp > 0);
-  if (living.length === 0) return;
+type MemberAction = { kind: 'heal'; target: Member } | { kind: 'spell' } | { kind: 'attack' };
 
+/** Strength XP for one melee hit, scaled by the enemy's level. */
+export function strXpPerHit(enemyLevel: number): number {
+  return 1 + 0.35 * enemyLevel;
+}
+
+function chooseAction(m: Member, party: Member[]): MemberAction {
   if (m.classId === 'cleric') {
     let target: Member | null = null;
     let lowest = CLERIC_HEAL_THRESHOLD;
@@ -131,27 +136,47 @@ function memberAct(state: GameState, c: Combat, m: Member, party: Member[]) {
         target = ally;
       }
     }
-    if (target) {
-      const max = memberStats(target).maxHp;
-      const amount = st.atk * 1.6 + max * 0.05;
-      target.hp = Math.min(max, target.hp + amount);
-      feed(c, `${m.name} heals ${target.name} for ${Math.round(amount)}.`);
-      return;
-    }
+    if (target) return { kind: 'heal', target };
+  }
+  if (m.classId === 'mage') return { kind: 'spell' };
+  return { kind: 'attack' };
+}
+
+/** Time units an action costs: weapon attacks take longer with slow weapons; heals and spells don't. */
+function actionCost(m: Member, action: MemberAction): number {
+  if (action.kind !== 'attack') return 1;
+  return 1 / (attackProfile(m).weaponType?.speed ?? 1);
+}
+
+function memberAct(state: GameState, c: Combat, m: Member, action: MemberAction) {
+  const st = memberStats(m);
+  const living = c.enemies.filter((e) => e.hp > 0);
+  if (living.length === 0) return;
+
+  if (action.kind === 'heal') {
+    const target = action.target;
+    const max = memberStats(target).maxHp;
+    const amount = st.atk * 1.6 + max * 0.05;
+    target.hp = Math.min(max, target.hp + amount);
+    feed(c, `${m.name} heals ${target.name} for ${Math.round(amount)}.`);
+    return;
   }
 
   const crit = rand(state) < st.crit;
   const mult = crit ? 2 : 1;
-  if (m.classId === 'mage') {
+  if (action.kind === 'spell') {
     for (const e of living) e.hp -= rollDamage(state, st.atk, e.def) * 0.65 * mult;
     feed(c, `${m.name} ${crit ? 'unleashes a critical' : 'casts a'} firestorm on ${living.length} foe${living.length > 1 ? 's' : ''}.`);
     return;
   }
   // Rangers pick off the weakest; everyone else focuses the front enemy.
   const target = m.classId === 'ranger' ? living.reduce((a, b) => (b.hp < a.hp ? b : a)) : living[0];
-  const dmg = rollDamage(state, st.atk, target.def) * mult;
+  const profile = attackProfile(m);
+  const dmg = rollDamage(state, profile.power, target.def) * mult;
   target.hp -= dmg;
-  feed(c, `${m.name} ${crit ? 'crits' : 'hits'} ${target.name} for ${Math.round(dmg)}.`);
+  if (profile.attribute) gainAttrXp(state, m, profile.attribute, strXpPerHit(target.level));
+  const verb = crit ? 'crits' : profile.weaponType ? 'hits' : 'punches';
+  feed(c, `${m.name} ${verb} ${target.name} for ${Math.round(dmg)}.`);
 }
 
 function enemyAct(state: GameState, c: Combat, e: EnemyUnit, party: Member[]) {
@@ -226,9 +251,12 @@ export function tickCombat(state: GameState, dt: number): void {
 
   for (const m of party) {
     c.timers[m.id] = (c.timers[m.id] ?? 0) + (dt * memberStats(m).spd) / 2;
-    while (c.timers[m.id] >= 1) {
-      c.timers[m.id] -= 1;
-      memberAct(state, c, m, party);
+    for (;;) {
+      const action = chooseAction(m, party);
+      const cost = actionCost(m, action);
+      if (c.timers[m.id] < cost) break;
+      c.timers[m.id] -= cost;
+      memberAct(state, c, m, action);
     }
   }
 

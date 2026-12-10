@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { ITEMS } from '../data/items';
-import type { Stats } from '../engine/types';
+import { ATTRIBUTES, WEAPON_TYPES } from '../data/attributes';
+import type { ItemDef, Stats } from '../engine/types';
 import { ICONS } from './icons.generated';
 
 /** A game-icons.net icon, tinted with `color` (defaults to the text colour). Unknown names render as text. */
@@ -81,6 +82,23 @@ export function statText(st?: Stats, tool?: { skill: string; mult: number }): st
   if (st?.crit) parts.push(`+${Math.round(st.crit * 100)}% CRIT`);
   if (tool) parts.push(`${tool.skill} ×${tool.mult}`);
   return parts.join(', ');
+}
+
+/** Weapon line: type, the attribute it attacks with, and its base damage. */
+export function weaponText(it?: ItemDef): string {
+  if (!it?.weapon) return '';
+  const type = WEAPON_TYPES[it.weapon.type];
+  const attr = type.attribute ? ATTRIBUTES[type.attribute] : null;
+  const parts = [type.name];
+  if (attr) parts.push(attr.name, `${it.weapon.damage} dmg`);
+  if (type.speed !== 1) parts.push(`${type.speed < 1 ? 'slow' : 'fast'} ×${type.speed}`);
+  return parts.join(' · ');
+}
+
+/** Everything worth knowing about an equippable item in one line. */
+export function itemStatText(it?: ItemDef): string {
+  if (!it) return '';
+  return [weaponText(it), statText(it.stats, it.tool)].filter(Boolean).join(', ');
 }
 
 export function Panel(props: { title?: ComponentChildren; children: ComponentChildren; class?: string; actions?: ComponentChildren }) {

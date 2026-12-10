@@ -4,6 +4,29 @@ export type SkillId = 'woodcutting' | 'mining' | 'foraging' | 'fishing' | 'craft
 export type GatherSkillId = Exclude<SkillId, 'crafting'>;
 export type ClassId = 'warrior' | 'ranger' | 'mage' | 'cleric';
 export type EquipSlot = 'weapon' | 'armor' | 'tool';
+/** Attributes grow by use. Only Strength is defined so far; the rest arrive one pass at a time. */
+export type AttributeId = 'str';
+export type WeaponTypeId = 'longsword' | 'mace' | 'battleaxe' | 'bow' | 'staff';
+
+export interface AttributeDef {
+  id: AttributeId;
+  name: string;
+  short: string;
+  icon: string;
+  color: string;
+  desc: string;
+  /** Plain-language list of what trains it, for the UI. */
+  trainedBy: string;
+}
+
+export interface WeaponTypeDef {
+  id: WeaponTypeId;
+  name: string;
+  /** The attribute this weapon attacks with. null = not yet defined (uses the legacy ATK stat). */
+  attribute: AttributeId | null;
+  /** Multiplies attack speed. */
+  speed: number;
+}
 
 export interface ClassDef {
   id: ClassId;
@@ -20,6 +43,12 @@ export interface ClassDef {
   crit: number;
   /** Skill speed multipliers, e.g. warriors mine faster. */
   skillBonus: Partial<Record<SkillId, number>>;
+  /** Starting attribute values at level 1. */
+  attributes: Record<AttributeId, number>;
+  /** How much of each attribute a recruit joining at a higher level has already built up, per level. */
+  attributeGrowth: Record<AttributeId, number>;
+  /** Weapon every new hero of this class starts with. */
+  starterWeapon: string;
 }
 
 export interface Stats {
@@ -43,6 +72,8 @@ export interface ItemDef {
   slot?: EquipSlot;
   stats?: Stats;
   tool?: { skill: SkillId; mult: number };
+  /** Weapons: their type (which sets the attack attribute and speed) and base damage. */
+  weapon?: { type: WeaponTypeId; damage: number };
   /** salve: used mid-combat on a hurt ally. food: eaten between fights. Heal is a fraction of max HP. */
   consumable?: { type: 'salve' | 'food'; heal: number };
 }
@@ -136,6 +167,12 @@ export interface SkillState {
   xp: number;
 }
 
+/** An attribute's current value (its level) and progress toward the next point. */
+export interface AttributeState {
+  level: number;
+  xp: number;
+}
+
 export type Activity =
   | { type: 'rest' }
   | { type: 'explore' }
@@ -150,6 +187,7 @@ export interface Member {
   xp: number;
   hp: number;
   skills: Record<SkillId, SkillState>;
+  attributes: Record<AttributeId, AttributeState>;
   equipment: Partial<Record<EquipSlot, string>>;
   activity: Activity;
   /** Seconds accumulated toward the next gathered item. */

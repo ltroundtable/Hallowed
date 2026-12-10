@@ -5,7 +5,7 @@ import { activeJobIndex, crafters, craftingLevel, jobBlocker } from '../engine/c
 import { visibleRecipes } from '../engine/selectors';
 import { skillSpeed } from '../engine/state';
 import type { GameState, RecipeDef } from '../engine/types';
-import { Bar, Icon, Item, Panel, fmtTime, statText } from './components';
+import { Bar, Icon, Item, Panel, fmtTime, itemStatText } from './components';
 import { UI } from './uiIcons';
 import type { Act } from './useGame';
 
@@ -81,7 +81,7 @@ export function CraftTab(props: { state: GameState; act: Act }) {
                           {r.qty > 1 && ` ×${r.qty}`}
                         </b>
                         <div class="muted small">
-                          {statText(out.stats, out.tool) || out.desc}
+                          {itemStatText(out) || out.desc}
                         </div>
                       </div>
                     </div>

@@ -34,13 +34,26 @@ const list: ItemDef[] = [
   { id: 'hollow_crown', name: 'Hollow Crown', icon: 'crenel-crown', color: '#f2d479', value: 1000, kind: 'resource' },
 
   // --- Weapons ---
-  { id: 'copper_blade', name: 'Copper Blade', icon: 'broadsword', color: '#d9824a', value: 30, kind: 'equipment', slot: 'weapon', stats: { atk: 4 } },
-  { id: 'tusk_spear', name: 'Tusk Spear', icon: 'barbed-spear', color: '#e8dcc0', value: 90, kind: 'equipment', slot: 'weapon', stats: { atk: 6, crit: 0.05 } },
-  { id: 'iron_sword', name: 'Iron Sword', icon: 'pointy-sword', color: '#aab3bd', value: 110, kind: 'equipment', slot: 'weapon', stats: { atk: 10 } },
-  { id: 'feather_bow', name: 'Featherwind Bow', icon: 'pocket-bow', color: '#d9c9ef', value: 160, kind: 'equipment', slot: 'weapon', stats: { atk: 9, spd: 0.25 } },
-  { id: 'silver_saber', name: 'Silver Saber', icon: 'piercing-sword', color: '#e2e8f0', value: 320, kind: 'equipment', slot: 'weapon', stats: { atk: 18 } },
-  { id: 'wisp_staff', name: 'Wispfire Staff', icon: 'crystal-wand', color: '#9fe0ff', value: 380, kind: 'equipment', slot: 'weapon', stats: { atk: 15, crit: 0.1, spd: 0.15 } },
-  { id: 'moonsteel_blade', name: 'Moonsteel Blade', icon: 'shining-sword', color: '#9fb6ff', value: 900, kind: 'equipment', slot: 'weapon', stats: { atk: 30, crit: 0.05 } },
+  // Strength weapons: damage + Strength per hit. Longswords are quick, maces slower, battleaxes slowest and heaviest.
+  { id: 'worn_longsword', name: 'Worn Longsword', icon: 'rusty-sword', color: '#a39a8c', value: 8, kind: 'equipment', slot: 'weapon', weapon: { type: 'longsword', damage: 5 } },
+  { id: 'oak_cudgel', name: 'Oak Cudgel', icon: 'wood-club', color: '#b9804a', value: 8, kind: 'equipment', slot: 'weapon', weapon: { type: 'mace', damage: 6 } },
+  { id: 'copper_longsword', name: 'Copper Longsword', icon: 'broadsword', color: '#d9824a', value: 30, kind: 'equipment', slot: 'weapon', weapon: { type: 'longsword', damage: 10 } },
+  { id: 'copper_mace', name: 'Copper Mace', icon: 'flanged-mace', color: '#d9824a', value: 32, kind: 'equipment', slot: 'weapon', weapon: { type: 'mace', damage: 11 } },
+  { id: 'tusk_battleaxe', name: 'Tusk Battleaxe', icon: 'battered-axe', color: '#e8dcc0', value: 90, kind: 'equipment', slot: 'weapon', weapon: { type: 'battleaxe', damage: 16 }, stats: { crit: 0.05 } },
+  { id: 'iron_longsword', name: 'Iron Longsword', icon: 'pointy-sword', color: '#aab3bd', value: 110, kind: 'equipment', slot: 'weapon', weapon: { type: 'longsword', damage: 18 } },
+  { id: 'iron_mace', name: 'Iron Mace', icon: 'flanged-mace', color: '#aab3bd', value: 115, kind: 'equipment', slot: 'weapon', weapon: { type: 'mace', damage: 20 } },
+  { id: 'iron_battleaxe', name: 'Iron Battleaxe', icon: 'battle-axe', color: '#aab3bd', value: 120, kind: 'equipment', slot: 'weapon', weapon: { type: 'battleaxe', damage: 25 } },
+  { id: 'silver_longsword', name: 'Silver Longsword', icon: 'piercing-sword', color: '#e2e8f0', value: 320, kind: 'equipment', slot: 'weapon', weapon: { type: 'longsword', damage: 28 } },
+  { id: 'silver_mace', name: 'Silver Mace', icon: 'flanged-mace', color: '#e2e8f0', value: 330, kind: 'equipment', slot: 'weapon', weapon: { type: 'mace', damage: 31 } },
+  { id: 'silver_battleaxe', name: 'Silver Battleaxe', icon: 'battle-axe', color: '#e2e8f0', value: 340, kind: 'equipment', slot: 'weapon', weapon: { type: 'battleaxe', damage: 38 } },
+  { id: 'moonsteel_longsword', name: 'Moonsteel Longsword', icon: 'shining-sword', color: '#9fb6ff', value: 900, kind: 'equipment', slot: 'weapon', weapon: { type: 'longsword', damage: 40 }, stats: { crit: 0.05 } },
+  { id: 'moonsteel_mace', name: 'Moonsteel Mace', icon: 'spiked-mace', color: '#9fb6ff', value: 920, kind: 'equipment', slot: 'weapon', weapon: { type: 'mace', damage: 44 } },
+  { id: 'moonsteel_battleaxe', name: 'Moonsteel Battleaxe', icon: 'battle-axe', color: '#9fb6ff', value: 940, kind: 'equipment', slot: 'weapon', weapon: { type: 'battleaxe', damage: 54 } },
+  // Bows and staves still use the legacy ATK stat until Agility and Spirit get their passes.
+  { id: 'hunting_bow', name: 'Hunting Bow', icon: 'bow-string', color: '#b9804a', value: 8, kind: 'equipment', slot: 'weapon', weapon: { type: 'bow', damage: 0 }, stats: { atk: 1 } },
+  { id: 'feather_bow', name: 'Featherwind Bow', icon: 'pocket-bow', color: '#d9c9ef', value: 160, kind: 'equipment', slot: 'weapon', weapon: { type: 'bow', damage: 0 }, stats: { atk: 9, spd: 0.25 } },
+  { id: 'apprentice_staff', name: 'Apprentice Staff', icon: 'crescent-staff', color: '#b9804a', value: 8, kind: 'equipment', slot: 'weapon', weapon: { type: 'staff', damage: 0 }, stats: { atk: 1 } },
+  { id: 'wisp_staff', name: 'Wispfire Staff', icon: 'crystal-wand', color: '#9fe0ff', value: 380, kind: 'equipment', slot: 'weapon', weapon: { type: 'staff', damage: 0 }, stats: { atk: 15, crit: 0.1, spd: 0.15 } },
 
   // --- Armor ---
   { id: 'hide_vest', name: 'Hide Vest', icon: 'leather-vest', color: '#b08560', value: 25, kind: 'equipment', slot: 'armor', stats: { def: 3, hp: 15 } },

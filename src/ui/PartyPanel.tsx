@@ -4,9 +4,10 @@ import { ITEMS } from '../data/items';
 import { equip, setActivity, unequip } from '../engine/actions';
 import { nodeFor } from '../engine/camp';
 import { discoveredNodes } from '../engine/selectors';
-import { memberStats, SKILLS, skillSpeed, skillXpToNext, xpToNext } from '../engine/state';
+import { ATTRIBUTE_LIST, ATTRIBUTES } from '../data/attributes';
+import { attackProfile, attrXpToNext, memberStats, SKILLS, skillSpeed, skillXpToNext, xpToNext } from '../engine/state';
 import type { Activity, EquipSlot, GameState, Member } from '../engine/types';
-import { Bar, Icon, Panel, statText } from './components';
+import { Bar, Icon, Panel, itemStatText } from './components';
 import { UI } from './uiIcons';
 import type { Act } from './useGame';
 
@@ -78,18 +79,45 @@ export function ActivitySelect(props: { state: GameState; m: Member; act: Act })
   );
 }
 
+function AttackLine(props: { m: Member }) {
+  const p = attackProfile(props.m);
+  const attr = p.attribute ? ATTRIBUTES[p.attribute] : null;
+  const how = p.weaponType ? p.weaponType.name : 'Unarmed';
+  return (
+    <div class="attack-line small">
+      <Icon name={UI.atk} /> Attack <b>{p.power.toFixed(1)}</b> power, {p.speed.toFixed(2)}/turn
+      <span class="muted"> · {how}{attr ? ` · ${attr.name}` : ' · ATK'}</span>
+    </div>
+  );
+}
+
 function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
   const { state, m, act } = props;
   const st = memberStats(m);
   return (
     <div class="member-detail" onClick={(e) => e.stopPropagation()}>
       <div class="stat-row">
-        <span><Icon name={UI.atk} /> ATK {Math.round(st.atk)}</span>
         <span><Icon name={UI.def} /> DEF {Math.round(st.def)}</span>
         <span><Icon name={UI.spd} /> SPD {st.spd.toFixed(2)}</span>
         <span><Icon name={UI.crit} /> CRIT {Math.round(st.crit * 100)}%</span>
       </div>
       <p class="muted small">{CLASSES[m.classId].desc}</p>
+      <AttackLine m={m} />
+      <h4>Attributes</h4>
+      {ATTRIBUTE_LIST.map((a) => {
+        const s = m.attributes[a.id];
+        return (
+          <div class="skill-row attr-row" title={`${a.desc}\nTrained by: ${a.trainedBy}`}>
+            <span class="skill-name"><Icon name={a.icon} color={a.color} /> {a.name}</span>
+            <span class="skill-lvl">{s.level}</span>
+            <Bar kind="xp" value={s.xp} max={attrXpToNext(s.level)} />
+            <span class="muted small">{Math.floor(s.xp)}/{attrXpToNext(s.level)}</span>
+          </div>
+        );
+      })}
+      {ATTRIBUTE_LIST.map((a) => (
+        <p class="muted small attr-hint">{a.name}: {a.trainedBy}</p>
+      ))}
       <h4>Equipment</h4>
       {SLOTS.map((slot) => {
         const cur = m.equipment[slot];
@@ -98,7 +126,7 @@ function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
           <div class="equip-row">
             <span class="slot-name">{slot}</span>
             {cur ? (
-              <span class="equip-cur" title={statText(ITEMS[cur].stats, ITEMS[cur].tool)}>
+              <span class="equip-cur" title={itemStatText(ITEMS[cur])}>
                 <Icon name={ITEMS[cur].icon} color={ITEMS[cur].color} /> {ITEMS[cur].name}
                 <button class="tiny" onClick={() => act((s) => unequip(s, m.id, slot))}>✕</button>
               </span>
@@ -114,7 +142,7 @@ function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
                 <option value="">Equip…</option>
                 {options.map((id) => (
                   <option value={id}>
-                    {ITEMS[id].name} ({statText(ITEMS[id].stats, ITEMS[id].tool)})
+                    {ITEMS[id].name} ({itemStatText(ITEMS[id])})
                   </option>
                 ))}
               </select>

@@ -1,10 +1,13 @@
 import { ITEMS } from '../data/items';
 import { POI_MAP } from '../data/regions';
 import { RECIPES } from '../data/recipes';
-import { addItem, addLog, gainSkillXp, memberStats, removeItem, skillSpeed } from './state';
+import { SKILL_ATTRIBUTE } from '../data/attributes';
+import { addItem, addLog, gainAttrXp, gainSkillXp, memberStats, removeItem, skillSpeed } from './state';
 import type { CraftJob, GameState, Member, NodeDef } from './types';
 
 const CAMP_REGEN = 0.015;
+/** Share of a gathering action's skill XP that also goes to the skill's attribute. */
+export const GATHER_ATTR_SHARE = 0.4;
 
 export function nodeFor(nodeId: string): NodeDef | undefined {
   const entry = POI_MAP[nodeId];
@@ -22,6 +25,8 @@ export function tickGathering(state: GameState, dt: number): void {
       addItem(state, node.item, 1);
       state.stats.gathered++;
       gainSkillXp(state, m, node.skill, node.xp);
+      const attr = SKILL_ATTRIBUTE[node.skill];
+      if (attr) gainAttrXp(state, m, attr, node.xp * GATHER_ATTR_SHARE);
     }
   }
 }

@@ -31,6 +31,18 @@ The game saves to `localStorage` every 10 seconds and keeps running while you're
 - **Craft.** Members set to 🔨 Craft work the workbench queue. A recipe shows up once you've obtained any of its inputs. Make weapons, armor, gathering tools, food and salves. Later regions' gear costs more, and you'll need it for the guardians.
 - **Camp.** Spend gold (from fights and selling) on upgrades for exploring, crafting, recovery, combat XP and gathering.
 
+### Attributes (in progress)
+
+Attributes grow by **use**. Each action trains a skill, and each skill feeds an attribute. They are being added one at a time: Strength is in. Agility, Vitality, Spirit and Perception come next, then mastery as its own pass.
+
+- **Strength (STR): power.** It sets the damage of attacks made with Strength weapons, plus unarmed blows.
+  - Attack power = weapon damage + 0.6 × STR. Unarmed counts as 2 damage.
+  - Strength weapons: **longswords** (normal speed), **maces** (×0.9 speed, a bit more damage) and **battleaxes** (×0.75 speed, the most damage).
+  - It is trained by melee hits with Strength weapons (1 + 0.35 × enemy level XP per hit), and by woodcutting and mining (40% of the skill XP).
+  - Each point costs 20 × 1.12^(STR−1) XP.
+- Bows and staves still use the old ATK stat until their attributes are added.
+- The hero level and its HP/DEF growth stay as they are for now. Later, the hero level will be derived from attribute levels.
+
 The core tension is **who goes out vs. who stays home**. More explorers make expeditions faster and safer. More workers mean more materials and better gear.
 
 ### World
