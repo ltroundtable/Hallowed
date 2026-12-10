@@ -10,6 +10,7 @@ export function CampTab(props: { state: GameState; act: Act; reset: () => void; 
   const { state, act } = props;
   const [io, setIo] = useState('');
   const [msg, setMsg] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
   return (
     <div>
       <Panel title="Camp upgrades">
@@ -64,14 +65,18 @@ export function CampTab(props: { state: GameState; act: Act; reset: () => void; 
           >
             Import
           </button>
-          <button
-            class="danger"
-            onClick={() => {
-              if (confirm('Start over? This erases your current save.')) props.reset();
-            }}
-          >
-            Reset game
-          </button>
+          {confirmReset ? (
+            <>
+              <button class="danger" onClick={() => { props.reset(); setConfirmReset(false); setMsg('Started a new game.'); }}>
+                Yes, erase my save
+              </button>
+              <button onClick={() => setConfirmReset(false)}>Keep playing</button>
+            </>
+          ) : (
+            <button class="danger" onClick={() => setConfirmReset(true)}>
+              Reset game
+            </button>
+          )}
         </div>
         {msg && <div class="small">{msg}</div>}
         <textarea class="save-io" value={io} onInput={(e) => setIo((e.currentTarget as HTMLTextAreaElement).value)} placeholder="Paste a save here to import it." />
