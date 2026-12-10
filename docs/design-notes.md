@@ -142,13 +142,29 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ## Threat: in progress
 
-Threat decides who enemies attack. It is calculated throughout the fight and changes as the battle goes on.
+Threat decides who each combatant attacks. It is the whole fight as the sum of its parts: attack style, damage type, melee or ranged, armour, skills used, and who is hitting hardest.
 
-- **Raises threat:** big damage, taunts, armour type, killing enemies.
+### Settled
+
+- **Everyone follows the same rules.** Heroes and enemies use the same threat calculation.
+- **Enemies have the same attributes as heroes**, so they are calculated the same way.
+- **Everyone keeps their own threat tracker.** Each combatant has its own view of who to attack.
+- **Threat changes during the fight** and slowly fades back toward each combatant's baseline.
+- **Raises threat:**
+  - Damage, counted by points, with thresholds on total damage dealt during the fight (see questions).
+  - Taunts.
+  - Armour type.
+  - Killing enemies.
+  - Heals and shields.
 - **Lowers threat:** some abilities, classes and equipment.
-- **Fighting styles** affect threat.
-- **Charisma** sets a baseline threat. The class decides which way it pushes: for some classes high Charisma raises threat, for others it lowers it.
-- Applies to heroes and enemies.
+- **Melee vs ranged (fighting style):**
+  - Melee combatants generate more threat. Ranged generate less, because they are harder to reach.
+  - Armour and skills let a tank pull more threat than, say, a dagger-wielding rogue.
+- **Reach without lines.** There is no front or back line. Attack type (melee or ranged) does that job:
+  - An enemy melee fighter with the hero tank in its face struggles to reach the hero archer, even if the archer has more threat.
+  - An enemy mage attacks from range, so it can go straight for the hero archer.
+  - Melee attackers can still get past a tank to the back line, for example two goblins when the tank can only hold one.
+- **Charisma** sets baseline threat. The class decides whether high Charisma raises or lowers it.
 
 ---
 
@@ -169,11 +185,11 @@ Threat decides who enemies attack. It is calculated throughout the fight and cha
 
 ## Open questions
 
-1. **Healing and threat:** do heals and shields create threat?
-2. **Big damage:** does all damage add threat in proportion, or only big hits (crits, ability hits)?
-3. **Fighting styles:** what is a fighting style: a stance each hero is set to, or something that comes from class and weapon?
-4. **Enemy threat:** do heroes also pick targets by enemy threat? Do enemies get Charisma?
-5. **Change over time:** does threat fade back toward baseline, and does each enemy keep its own threat list?
+1. **Damage thresholds:** threat at each threshold of fight damage, a smooth per-point amount, or both?
+2. **Holding attackers:** how many melee attackers can one melee hero hold, and can armour and skills raise that?
+3. **Damage type:** do physical and magical damage create different amounts of threat?
+4. **Picking a target:** always the top of the tracker, or a weighted pick with some randomness?
+5. **Enemy builds:** do enemies also have classes and weapons, or only attributes? (Could be its own topic.)
 
 ---
 
