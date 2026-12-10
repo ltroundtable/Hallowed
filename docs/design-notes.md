@@ -191,6 +191,40 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 ---
 
+## Classes: in progress
+
+### Approach
+
+- Develop each class on its own first, then assign its class attributes. Don't build classes around attributes.
+- Build one **class ladder** template: what a class starts with at level 1 and what it gains as it levels. Then fill in the ladder for each class.
+- Start with the **base classes**. Rebirth classes come later, when we playtest rebirth.
+
+### Base classes
+
+One base class leans on each attribute.
+
+| Attribute | Class | Concept |
+| --- | --- | --- |
+| Strength | **Squire** | The generic fighter/warrior. Focuses on weapons, mainly melee. |
+| Dexterity | **Scout** | The elusive fighter: up close with nimble weapons, or launching arrows from the back. |
+| Endurance | **Guard** | The generic tank: heavy armour, shields, soaking up threat and damage. |
+| Intellect | **Initiate** | An initiate mage, learning the fundamentals of Arcane magic. |
+| Awareness | **Acolyte** | A magic user learning the fundamentals of healing and aiding allies. |
+| Charisma | **Songweaver** | Casts through instruments or singing: damage, heal, buff or debuff as the moment calls for. |
+
+### Specialisations
+
+- Two per class, maybe three if it makes sense.
+- Option being considered: base-class specialisations follow **fighting style** (weapon and shield, bow, dual wielding, a type of magic).
+
+### Class changes and rebirth
+
+- A hero's class is **fixed until rebirth**.
+- The starting party begins in base classes.
+- After a rebirth, a hero can change class based on their **attribute mastery** scores. Example: a hero who starts as an Acolyte (Awareness) and builds Endurance mastery to a set point could become a Paladin or War Priest.
+
+---
+
 ## Parked
 
 - **Weapon types.** Every type plays differently. Specific weapons get designed later.
@@ -200,7 +234,6 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
-- **Classes.** Class weights, specialisation choices for each class, Holy's two class options, which classes use Charisma.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
 
@@ -208,7 +241,10 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 ## Open questions
 
-None right now.
+1. **Ladder level:** which level does the class ladder follow: the hero level (a summary of attribute levels) or a separate class level with its own XP?
+2. **Base specialisations:** use fighting style for base-class specialisations, and keep named specialisations for rebirth classes?
+3. **Ladder rows:** which rows should every ladder have? (Draft in chat.)
+4. **Gear limits:** can any class use any weapon or armour (with the damage trade-off), or does each class have allowed gear types?
 
 ---
 
