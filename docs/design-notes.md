@@ -198,7 +198,9 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - Develop each class on its own first, then assign its class attributes. Don't build classes around attributes.
 - Build one **class ladder** template: what a class starts with at level 1 and what it gains as it levels. Then fill in the ladder for each class.
 - Start with the **base classes**. Rebirth classes come later, when we playtest rebirth.
-- **Class level = the average of the hero's six attribute levels.** Every 6 attribute levels gained adds 1 class level. A hero with all six attributes at 1 is class level 1. This is the hero level the ladder follows.
+- **Class level = the average of the hero's six attribute levels, rounded down.** Every 6 attribute levels gained adds 1 class level. This is the hero level the ladder follows.
+- **Every hero starts with all six attributes at 1** (class level 1). Classes instead grant **bonus XP** to their class attributes.
+- **Gear is limited by class.** Each class has allowed gear types; specialisations can expand them.
 
 ### Base classes
 
@@ -215,8 +217,10 @@ One base class leans on each attribute.
 
 ### Specialisations
 
+- A **class ladder feature**: at a set class level, the hero picks a specialisation.
+- Specialisations follow **fighting style** (for example weapon and shield, bow, dual wielding, a type of magic) and make the hero better at the style they pick.
 - Two per class, maybe three if it makes sense.
-- Option being considered: base-class specialisations follow **fighting style** (weapon and shield, bow, dual wielding, a type of magic).
+- A specialisation can expand allowed gear and sets the triangle class.
 
 ### Class changes and rebirth
 
@@ -242,10 +246,12 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Rounding and starting attributes:** is class level rounded down (5.9 = level 5)? Do new heroes start with all six attributes at 1, or does the class give a head start in some?
-2. **Base specialisations:** use fighting style for base-class specialisations, and keep named specialisations for rebirth classes?
-3. **Ladder rows:** which rows should every ladder have? (Draft in chat.)
-4. **Gear limits:** can any class use any weapon or armour (with the damage trade-off), or does each class have allowed gear types?
+Working on the **class ladder template** first, before filling in any class.
+
+1. **Ladder length:** how many class levels does a base class have before rebirth?
+2. **Specialisation level:** at what class level is the specialisation picked?
+3. **Pacing:** something on every level, or bigger rewards at milestone levels?
+4. **Ladder rows:** confirm the draft row list.
 
 ---
 
