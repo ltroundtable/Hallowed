@@ -291,6 +291,44 @@ One base class leans on each attribute.
 
 ---
 
+## Specialisations: in progress
+
+### Settled
+
+- **Mostly a shared list** of fighting styles. Some classes also get **unique specialisations** (the Songweaver is the clearest case; Telekinesis is probably class-based too).
+- **No stacking numbers on numbers.** A specialisation should feel like the hero *picks a way of fighting*, not like a stat bonus.
+- **Magic elements:** earth, water, air, fire, light, dark and psychic. Other magic damage falls into one of these (lightning is air, frost is water, and so on).
+- Triangle class per specialisation: decided as each one is designed.
+- How many options each class offers, and whether the second specialisation can be upgraded: decided as we design them.
+
+### The styles
+
+| Specialisation | Focus |
+| --- | --- |
+| **Duelist** | A melee weapon in one hand, nothing in the off hand |
+| **Dual Wielder** | Melee weapons in both hands |
+| **Heavy Weapons** | Two-handed melee weapons |
+| **Sharpshooter** | Ranged weapons |
+| **Thrower** | Thrown weapons |
+| **Unarmed** | Fist weapons or unarmed fighting |
+| **Shielded** | A shield in the off hand |
+| **Taunting** | Redirecting threat to themselves |
+| **Protection** | Protecting others from being hit (may overlap with Taunting) |
+| **Defensive** | Shrugging off hits |
+| **Fiery** | Fire magic |
+| **Torrent** | Water magic |
+| **Grounded** | Earth magic |
+| **Galed** | Air magic |
+| **Radiant** | Light magic |
+| **Shadowed** | Dark magic |
+| **Telekinesis** | Psychic magic (probably class-based) |
+
+### Mechanics: draft
+
+Each specialisation gives **one rule that changes how the hero fights**. The upgrade **extends that rule** (a new effect), not a bigger number. See the draft table in chat; to be agreed.
+
+---
+
 ## Parked
 
 - **Weapon types.** Every type plays differently. Specific weapons get designed later.
@@ -308,12 +346,10 @@ One base class leans on each attribute.
 
 ## Open questions
 
-Next topic: **specialisations**.
-
-1. **Shared pool or class lists:** do specialisations come from one pool of fighting styles that several classes can reach, or does each class have its own list?
-2. **Specialisation options:** how many does each class offer at level 10? (Two, maybe three.)
-3. **Second specialisation upgrade:** is the first specialisation the only one ever upgraded?
-4. **Triangle class:** does each specialisation set exactly one triangle class?
+1. **Principle:** one rule that changes how the hero fights, with the upgrade adding a new effect. Agreed?
+2. **Overlaps:** how to separate Taunting, Protection, Shielded and Defensive.
+3. **Gaps:** a dodge-based style (Scout)? Is healing covered by Radiant and Torrent?
+4. **Element weaknesses:** do enemies have elemental weaknesses and resistances?
 
 ---
 
