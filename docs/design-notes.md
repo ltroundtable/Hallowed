@@ -198,7 +198,10 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - Develop each class on its own first, then assign its class attributes. Don't build classes around attributes.
 - Build one **class ladder** template: what a class starts with at level 1 and what it gains as it levels. Then fill in the ladder for each class.
 - Start with the **base classes**. Rebirth classes come later, when we playtest rebirth.
-- **Class level = the average of the hero's six attribute levels, rounded down.** Every 6 attribute levels gained adds 1 class level. This is the hero level the ladder follows.
+- **Class level = a weighted average of the hero's six attribute levels, rounded down.** This is the hero level the ladder follows.
+  - The class's **main attribute counts double**; each of the other five counts **0.8**. The weights add up to 6 (2 + 5 × 0.8), so all attributes at 1 = level 1 and all at 100 = level 100.
+  - Formula: (2 × main + 0.8 × sum of the other five) ÷ 6.
+  - Example: main 100, others 40 → (200 + 160) ÷ 6 = level 60 (a plain average would give 50).
 - **Every hero starts with all six attributes at 1** (class level 1). Classes instead grant **bonus XP** to their class attributes.
 - **Gear is limited by class.** Each class has allowed gear types; specialisations can expand them.
 - **Level cap: 100** for everything: class level, attribute experience and mastery, and every combat, gathering and crafting skill.
@@ -208,17 +211,27 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 Rewards come at **milestone levels**. Something small on every level may come later, once we see what's left.
 
-Ladder contents (no set levels yet, apart from level 1 and specialisation):
+| Level | Reward |
+| --- | --- |
+| 1 | Class attributes (weights and bonus XP), allowed gear, threat modifier, first active ability |
+| 10 | Specialisation choice |
+| 20 | Passive 1 |
+| 30 | Active 2 |
+| 40 | Specialisation upgrade, or something else |
+| 50 | Passive 2 |
+| 60 | Active 3 |
+| 70 | Passive 3 |
+| 80 | Specialisation upgrade, or something else |
+| 90 | Active 4 |
+| 100 | Capstone |
 
-- **Level 1:** class attributes (weights and bonus XP), allowed gear, threat modifier, a starting active ability.
-- **Level 10:** specialisation choice.
-- **Through the ladder:** maybe a second specialisation choice, a specialisation upgrade, more active abilities/spells, some passive abilities/spells.
-- **Capstone** at the top.
+- A passive always comes before the second active.
+- **One specialisation upgrade** is wanted. A second specialisation choice waits until we see how specialisations play.
 - More rows can be added along the way.
 
 Decided by other things, not the ladder:
 
-- **Reach and triangle class:** by the equipped weapon *(conflicts with the earlier specialisation rule: see questions)*.
+- **Reach:** by the equipped weapon. **Triangle class:** by the specialisation.
 - **Base cooldown reduction:** by attributes (haste).
 
 ### Base classes
@@ -265,10 +278,9 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Triangle class source:** earlier the specialisation set the triangle class (a warlock with a blade stays magic); now the equipped weapon sets it. Which wins?
-2. **Level 100 means every attribute at 100:** since class level is the average of six attributes capped at 100. Intended?
-3. **Second specialisation:** a second choice later (picking another style, or a branch of the first), or only upgrades to the first?
-4. **Milestone layout:** draft one reward every 10 levels (in chat).
+1. **Capstone reach:** with the weighted formula, level 100 still needs every attribute at 100 (main 100, others 90 = level 93). Keep, or lower the divisor so a strong main attribute can reach 100 sooner?
+2. **Specialisation upgrade slot:** level 40 or 80, and what goes in the other slot?
+3. **Level 1 before a specialisation:** with triangle class from the specialisation, what triangle class does a hero have from levels 1 to 9?
 
 ---
 
