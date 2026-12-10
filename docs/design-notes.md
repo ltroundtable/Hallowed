@@ -118,7 +118,10 @@ Numbers are only illustrative; real values get tuned in playtesting.
 - **Plain attacks:** the weapon's base damage, plus scaling.
 - **Martial abilities:** a percentage of weapon damage plus scaling (for example, Cleave does 150% weapon damage). A better weapon makes every ability stronger.
 - **Spells:** their own base value plus spell damage (for example, Arcane Blast does 123 + spell damage). Casting weapons (staves, tomes and so on) add spell power and set what the spell trains.
-- **Heals and shields:** work like spell attacks. Each has its own base value plus spell power, with cast times and cooldowns shortened by haste. Shields are new: they absorb damage.
+- **Heals and shields:** work like spell attacks: a base value plus **healing power**, with cast times and cooldowns shortened by haste.
+  - Healing power is its own number, separate from spell power. A healer's damage spells shouldn't hit as hard as a full damage caster's.
+  - Gear can favour a type of caster (damage or healing).
+  - **Shields** absorb damage. Each lasts a set time or until it is used up, whichever comes first.
 
 ---
 
@@ -145,7 +148,7 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
-- **Threat.** Who enemies attack. To be worked out slowly. (Today warriors draw most attacks by class.)
+- **Threat.** Who enemies attack. Being worked out now, slowly. (Today warriors draw most attacks by class.)
 - **Classes.** Class weights, Holy's two class options, which classes use Charisma.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
@@ -154,8 +157,7 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ## Open questions
 
-1. **Heal and shield power:** do heals and shields use the same spell power number as damage spells, or a separate healing power built from the same attributes?
-2. **Shields:** do they last for a set time, until broken, or both?
+1. **Healing power base attribute:** which attribute feeds healing power for any hero, the way Intellect feeds magical attack power?
 
 ---
 
