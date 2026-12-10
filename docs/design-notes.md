@@ -198,6 +198,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - Develop each class on its own first, then assign its class attributes. Don't build classes around attributes.
 - Build one **class ladder** template: what a class starts with at level 1 and what it gains as it levels. Then fill in the ladder for each class.
 - Start with the **base classes**. Rebirth classes come later, when we playtest rebirth.
+- **Class level = the average of the hero's six attribute levels.** Every 6 attribute levels gained adds 1 class level. A hero with all six attributes at 1 is class level 1. This is the hero level the ladder follows.
 
 ### Base classes
 
@@ -241,7 +242,7 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Ladder level:** which level does the class ladder follow: the hero level (a summary of attribute levels) or a separate class level with its own XP?
+1. **Rounding and starting attributes:** is class level rounded down (5.9 = level 5)? Do new heroes start with all six attributes at 1, or does the class give a head start in some?
 2. **Base specialisations:** use fighting style for base-class specialisations, and keep named specialisations for rebirth classes?
 3. **Ladder rows:** which rows should every ladder have? (Draft in chat.)
 4. **Gear limits:** can any class use any weapon or armour (with the damage trade-off), or does each class have allowed gear types?
