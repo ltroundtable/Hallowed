@@ -322,10 +322,45 @@ One base class leans on each attribute.
 | **Radiant** | Light magic |
 | **Shadowed** | Dark magic |
 | **Telekinesis** | Psychic magic (probably class-based) |
+| **Evasive** *(name to confirm)* | Dodging hits |
+| **Mending** *(name to confirm)* | Pure healing |
 
-### Mechanics: draft
+### Mechanics
 
-Each specialisation gives **one rule that changes how the hero fights**. The upgrade **extends that rule** (a new effect), not a bigger number. See the draft table in chat; to be agreed.
+Each specialisation gives **one rule that changes how the hero fights**. The upgrade **adds a new effect to that rule**, not a bigger number. (Agreed.)
+
+| Specialisation | What changes how they fight | Upgrade idea |
+| --- | --- | --- |
+| Duelist | Parries melee attacks and strikes back. Locks onto one enemy at a time (dueling status). | The locked enemy can only attack the duelist. |
+| Dual Wielder | The off-hand strikes separately after the main hand; each hand trains its own weapon's attributes. | Every few hits becomes a flurry that hits twice and leaves a bleed. |
+| Heavy Weapons | Hits cleave into a second enemy and stagger, interrupting casts. | Big hits break armour for the rest of the party. |
+| Sharpshooter | Can pick any target; held enemies can't screen their back line from it. | A pinning shot stops an enemy slipping past your melee. |
+| Thrower | Ranged attacks with no penalty up close; throws bounce to a second enemy. | More bounces, or a throw knocks an enemy down. |
+| Unarmed | Fast hits that build a combo, released as a finisher. | The finisher stuns. |
+| Shielded | Blocks hits completely; shield bash interrupts. Holds one extra attacker. | Blocking stuns or reflects. |
+| Taunting | Makes enemies want you: taunts force targeting and draw much more threat. | Taunted enemies deal less damage. |
+| Protection | Gets between enemies and allies: steps in to take hits meant for an ally (especially the Protect order's target), without pulling threat. Holds more attackers. | Intercepted hits are softened, or set up a counter. |
+| Defensive | Survives the hits that land: any single hit over a share of max HP is cut down. A second wind once per fight. | A last stand: can't drop below 1 HP for a moment, once per fight. |
+| Fiery | Burns that keep damaging and spread when the target dies. | Burning enemies explode. |
+| Torrent | Frost slows enemy attacks and casts; water cleanses allies. | Enough slow freezes the enemy for a moment. |
+| Grounded | Stone shields on allies, and knockdowns. | Tremors stagger every enemy. |
+| Galed | Lightning chains between enemies; gusts interrupt. | More chains, plus a party speed boost. |
+| Radiant | Heals and smites; cleanses debuffs. | Overhealing becomes shields. |
+| Shadowed | Drains life and lays curses. Fear is a mental debuff (resisted by tenacity's Charisma half). | Curses spread to nearby enemies. |
+| Telekinesis | Control: shoves enemies out of holds, confuses them into hitting each other, toys with threat. | Briefly takes over an enemy's mind. |
+| Evasive | *Draft:* each dodge sets up a quick counter-attack; hard to pin, so it draws less threat. | Several dodges in a row guarantee a crit. |
+| Mending | *Draft:* heals leave lingering regeneration; can revive a downed ally once per fight. | Heals also remove a debuff. |
+
+The four defensive styles are separated as: **Taunting** makes enemies want you; **Protection** gets between enemies and allies; **Shielded** stops hits outright; **Defensive** survives the hits that land.
+
+### Elemental tags
+
+- Magic attacks go against magic resistance as usual. No separate rating per element.
+- Combatants can carry simple tags per element, applied **after** the normal damage calculation:
+  - **Resistant to X:** half damage.
+  - **Immune to Y:** no damage.
+  - **Weak to Z:** double damage.
+  - **No tag:** normal damage.
 
 ---
 
@@ -346,10 +381,10 @@ Each specialisation gives **one rule that changes how the hero fights**. The upg
 
 ## Open questions
 
-1. **Principle:** one rule that changes how the hero fights, with the upgrade adding a new effect. Agreed?
-2. **Overlaps:** how to separate Taunting, Protection, Shielded and Defensive.
-3. **Gaps:** a dodge-based style (Scout)? Is healing covered by Radiant and Torrent?
-4. **Element weaknesses:** do enemies have elemental weaknesses and resistances?
+1. **New styles:** names (Evasive, Mending) and draft mechanics OK?
+2. **Physical tags:** do tags also cover physical damage (for example skeletons resisting arrows), or elements only?
+3. **Heroes and tags:** can heroes get tags too, from gear or specialisations (for example fire-resistant armour)?
+4. **Stacking with the triangle:** tags multiply with the ±15% triangle modifier (weak and favoured = ×2 × 1.15)?
 
 ---
 
