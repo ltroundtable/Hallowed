@@ -64,6 +64,7 @@ Some stats come from two attributes. The default split is ⅔ / ⅓; some stats 
 | Tenacity | Endurance ½, Charisma ½ (one combined stat) |
 | Haste (shorter cast times and cooldowns for abilities and spells) | Dexterity ½, Intellect ½ |
 | Magical attack power | Intellect |
+| Healing and shield power | Awareness |
 | Magic pen | Awareness ⅔, Intellect ⅓ |
 | Magic resistance | Endurance ⅔, Intellect ⅓ |
 | Evasion | Dexterity ⅔, Awareness ⅓ |
@@ -87,8 +88,8 @@ Some stats come from two attributes. The default split is ⅔ / ⅓; some stats 
 - **Dexterity:** physical damage, attack speed, most evasion, half of haste, some crit chance, armour pen and accuracy.
 - **Endurance:** HP, HP regen, half of tenacity, most magic resistance.
 - **Intellect:** magical attack power, half of haste, some magic resistance and magic pen.
-- **Awareness:** most crit chance, accuracy and magic pen, some evasion.
-- **Charisma:** half of tenacity. Otherwise social, unless a class uses it.
+- **Awareness:** healing and shield power, most crit chance, accuracy and magic pen, some evasion.
+- **Charisma:** half of tenacity, baseline threat (see Threat). Otherwise social, unless a class uses it.
 
 ---
 
@@ -139,6 +140,18 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ---
 
+## Threat: in progress
+
+Threat decides who enemies attack. It is calculated throughout the fight and changes as the battle goes on.
+
+- **Raises threat:** big damage, taunts, armour type, killing enemies.
+- **Lowers threat:** some abilities, classes and equipment.
+- **Fighting styles** affect threat.
+- **Charisma** sets a baseline threat. The class decides which way it pushes: for some classes high Charisma raises threat, for others it lowers it.
+- Applies to heroes and enemies.
+
+---
+
 ## Parked
 
 - **Weapon types.** Every type plays differently. Specific weapons get designed later.
@@ -148,7 +161,6 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
-- **Threat.** Who enemies attack. Being worked out now, slowly. (Today warriors draw most attacks by class.)
 - **Classes.** Class weights, Holy's two class options, which classes use Charisma.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
@@ -157,7 +169,11 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ## Open questions
 
-1. **Healing power base attribute:** which attribute feeds healing power for any hero, the way Intellect feeds magical attack power?
+1. **Healing and threat:** do heals and shields create threat?
+2. **Big damage:** does all damage add threat in proportion, or only big hits (crits, ability hits)?
+3. **Fighting styles:** what is a fighting style: a stance each hero is set to, or something that comes from class and weapon?
+4. **Enemy threat:** do heroes also pick targets by enemy threat? Do enemies get Charisma?
+5. **Change over time:** does threat fade back toward baseline, and does each enemy keep its own threat list?
 
 ---
 
