@@ -152,6 +152,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Threat changes during the fight** and slowly fades back toward each combatant's baseline.
 - **Raises threat:**
   - **Damage share.** Threat from damage depends on each combatant's share of their team's damage. Above about 30% of the team's damage, they pull more threat than normal. Above about 60%, they pull more than an average tank.
+  - Share is measured over the **whole fight so far**. Revisit if fights start lasting longer.
   - Taunts.
   - Armour type.
   - Killing enemies.
@@ -165,10 +166,15 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
   - An enemy mage attacks from range, so it can go straight for the hero archer.
   - Melee attackers can still get past a tank to the back line, for example two goblins when the tank can only hold one.
 - **Charisma** sets baseline threat. The class decides whether high Charisma raises or lowers it.
-- **Holding attackers.** Each melee fighter can hold a limited number of melee attackers. Armour and tank skills raise that. Anyone beyond the limit is free to go after ranged targets.
+- **Holding attackers.** Each melee fighter can hold a limited number of melee attackers: one to start, raised to two or three by tank armour and skills. Anyone beyond the limit is free to go after ranged targets.
   - An enemy that slips through draws more threat from the ranged heroes and melee damage dealers, so they turn on it.
-- **Style triangle (rock, paper, scissors):** melee beats ranged, ranged beats magic, magic beats melee. Each fighting style has natural strengths, weaknesses and targets it tends to focus.
+- **Combat triangle (rock, paper, scissors):** melee beats ranged, ranged beats magic, magic beats melee.
+  - In a favoured matchup you **deal more damage and take less**. In an unfavoured one you deal less and take more. Example: a melee fighter takes more damage from magic and less from ranged.
+  - Each style has natural strengths, weaknesses and targets it tends to focus.
+  - **Triangle class is separate from attack reach.** The class build sets the triangle class: a warlock with a blade is still magic; a rogue with a bow is ranged. A paladin could be melee or magic depending on build.
+  - Healing and support count as **magic** for now. Watch healers and supports in playtesting.
 - **Picking a target:** a weighted pick from each combatant's tracker. The top target is most likely, but others can be chosen.
+- Classes and equipment will mean revisiting threat and combat automation often as each section is built.
 - **Skills can steer targeting.** Examples: a tank skill that forces enemies onto the tank; a rogue "dueling" status that locks a rogue and one enemy onto each other.
 
 ---
@@ -198,10 +204,9 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 ## Open questions
 
-1. **Damage share window:** share of the whole fight's damage so far, or of recent damage (say the last 10 seconds)?
-2. **Triangle effect:** does the triangle change damage (bonus against the style you beat), targeting preference, or both?
-3. **Magic and reach:** magic is its own style; does it reach like ranged? Where do healers and shield casters sit?
-4. **Holding limits:** a normal melee fighter holds one attacker, tank armour and skills raise it to two or three. Is that the right starting point?
+1. **Two axes:** attack reach (melee or ranged attacks) drives holding and the melee-vs-ranged threat difference; triangle class drives damage matchups. Is that the split?
+2. **Hybrid builds:** what sets a hybrid class's triangle class (for example a paladin): a chosen specialisation, the weapon, or the main attribute?
+3. **Triangle strength:** starting size of the bonus and penalty (for example 20%), to tune in playtesting.
 
 ---
 
