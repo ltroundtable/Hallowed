@@ -221,44 +221,42 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Skill passives:** two or three, for exploring, gathering and crafting. They **upgrade automatically**, with no choices. They also grow the class's skill strengths.
 - **Specialisation:** the hero's style of fighting.
   - Mostly built around weapons or schools of magic. Some revolve around armour, shields, threat or holding enemies.
-  - Preferred: **two specialisation choices and one upgrade**. Fallback: one choice and one upgrade.
+  - Three specialisation milestones: choose one; then upgrade it or pick a second; then do whichever you didn't. End result: two specialisations, the first upgraded.
 - **Tactics:** slots unlock as the hero levels (2 at level 1, up to 10).
-- **Capstone:** a **mid-ladder capstone** and a **capstone upgrade**.
+- **Capstone** at level 75 and a **capstone upgrade** at 100.
 - **Class skill strengths:** each class is better at a few skills (for example an Initiate at enchanting, a Scout at hunting or thieving). They start small and grow through the skill passives. (Enchanting, hunting and thieving are future skills.)
 
-**Draft placement v2** (every 5 levels; under review):
+**Draft placement v3** (every 5 levels):
 
 | Level | Reward | Tactic slots |
 | --- | --- | --- |
 | 1 | Class attributes, allowed gear, threat modifier, **signature mechanic** | 2 |
 | 5 | Active 1 | 2 |
-| 10 | Specialisation choice 1 | 2 |
+| 10 | Specialisation 1: choose a specialisation | 2 |
 | 15 | Active 1 upgrade choice | 2 |
 | 20 | Combat passive 1 | 3 |
 | 25 | Skill passive 1 | 3 |
 | 30 | Active 2 | 4 |
 | 35 | Combat passive 2 | 4 |
 | 40 | Active 2 upgrade choice | 5 |
-| 45 | Specialisation upgrade | 5 |
-| 50 | **Mid capstone** | 6 |
-| 55 | Active 3 | 6 |
-| 60 | Skill passive 2 | 7 |
-| 65 | Active 3 upgrade choice | 7 |
-| 70 | Specialisation choice 2 | 8 |
-| 75 | Combat passive 3 | 8 |
+| 45 | Specialisation 2: upgrade your first, or pick a new one | 5 |
+| 50 | Active 3 | 6 |
+| 55 | Skill passive 2 | 6 |
+| 60 | Active 3 upgrade choice | 7 |
+| 65 | Specialisation 3: whichever you didn't take at 45 | 7 |
+| 70 | Combat passive 3 | 8 |
+| 75 | **Capstone** | 8 |
 | 80 | Active 4 | 9 |
 | 85 | Skill passive 3 | 9 |
 | 90 | Active 4 upgrade choice | 10 |
 | 95 | Combat passive upgrade choice | 10 |
 | 100 | **Capstone upgrade** | 10 |
 
-- Signature mechanic at level 1 replaces the level 1 active, so active 1 moves to 5 and specialisation stays at 10.
+- **Signature mechanic** stays separate at level 1 for now. Watch it against specialisations: specialisations may take over its role, tying it to fighting style rather than class.
+- **Specialisations:** by level 65 every hero has two specialisations with the first one upgraded. The order (upgrade first, or second style first) is the player's choice at 45.
 - Each active's upgrade choice comes 10 levels after it.
-- Skill passives grow a little every level after they are gained (no choices).
+- Skill passives grow a little every level after they are gained. How much is decided later.
 - A tactic slot unlocks every 10 levels from 20 to 90.
-- If there is only one specialisation choice, level 70 is free for something else.
-
-*Earlier draft (every 10 levels) replaced by v2.*
 
 Decided by other things, not the ladder:
 
@@ -310,10 +308,8 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Draft placement v2:** what to move?
-2. **Signature mechanic:** separate at level 1 (as drafted), or the level 1 active?
-3. **Skill passive growth:** every level (as drafted) or in steps?
-4. **Second specialisation choice:** if kept, is level 70 right for it?
+1. **Specialisation options:** how many specialisations does each class offer to choose from at level 10?
+2. **Second specialisation upgrade:** does the second specialisation ever get an upgrade (maybe a later system), or is the first the only one upgraded?
 
 ---
 
