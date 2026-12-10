@@ -55,14 +55,14 @@ Some stats come from two attributes. The default split is ⅔ / ⅓; some stats 
 | Combat stat | Attributes |
 | --- | --- |
 | Physical damage | Strength / Dexterity, by class + weapon weights |
-| Physical attack speed (shorter attack times) | Dexterity |
+| Physical attack speed (shorter basic attack times) | Dexterity |
 | Critical strike chance | Awareness ⅔, Dexterity ⅓ |
 | Critical strike damage | Strength |
 | Armour pen | Strength ⅔, Dexterity ⅓ |
 | HP | Endurance |
 | HP regen | Endurance |
 | Tenacity | Endurance ½, Charisma ½ (one combined stat) |
-| Haste (shorter spell cast times and ability/spell cooldowns) | Dexterity ½, Intellect ½ |
+| Haste (shorter cast times and cooldowns for abilities and spells) | Dexterity ½, Intellect ½ |
 | Magical attack power | Intellect |
 | Magic pen | Awareness ⅔, Intellect ⅓ |
 | Magic resistance | Endurance ⅔, Intellect ⅓ |
@@ -72,7 +72,11 @@ Some stats come from two attributes. The default split is ⅔ / ⅓; some stats 
 | Cooldowns | Class and gear, shortened further by haste |
 
 - **No mana.** Spells and abilities run on cooldowns.
-- **Timing.** Dexterity shortens attack times. Haste shortens spell cast times and the cooldowns of both abilities and spells.
+- **Timing.**
+  - Basic martial attacks: their attack time is shortened by attack speed (Dexterity).
+  - Martial abilities, spells and magical attacks all have wind-up or cast times. Haste shortens those, and their cooldowns.
+- **Cooldown reduction.** Haste, class and gear each apply in turn, not added together (20% then 10% = 28% shorter). Each extra source counts for a little less.
+- **Cooldown floor.** A cooldown can never drop below 50% of its base length. To be revisited once cast times exist and the game can be played.
 - **Physical vs magical damage.** Armour reduces physical damage and magic resistance reduces magical damage.
 - **Armour** comes from gear. **Magic resistance** comes mostly from gear, plus the attributes above.
 - **Tenacity** resists all debuffs. Endurance is a hardy body; Charisma is a strong will against mental debuffs.
@@ -148,8 +152,7 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ## Open questions
 
-1. **Martial ability timing:** do martial abilities have a wind-up or cast time? If so, does attack speed or haste shorten it?
-2. **Cooldown stacking and cap:** how do haste and class/gear cooldown reduction combine, and is there a floor on how short a cooldown can get?
+None right now.
 
 ---
 
