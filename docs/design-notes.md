@@ -226,28 +226,39 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Capstone:** a **mid-ladder capstone** and a **capstone upgrade**.
 - **Class skill strengths:** each class is better at a few skills (for example an Initiate at enchanting, a Scout at hunting or thieving). They start small and grow through the skill passives. (Enchanting, hunting and thieving are future skills.)
 
-**Draft milestone layout** (from earlier; to theorycraft once the blueprint is settled):
+**Draft placement v2** (every 5 levels; under review):
 
-Rewards come at **milestone levels**. Something small on every level may come later, once we see what's left.
+| Level | Reward | Tactic slots |
+| --- | --- | --- |
+| 1 | Class attributes, allowed gear, threat modifier, **signature mechanic** | 2 |
+| 5 | Active 1 | 2 |
+| 10 | Specialisation choice 1 | 2 |
+| 15 | Active 1 upgrade choice | 2 |
+| 20 | Combat passive 1 | 3 |
+| 25 | Skill passive 1 | 3 |
+| 30 | Active 2 | 4 |
+| 35 | Combat passive 2 | 4 |
+| 40 | Active 2 upgrade choice | 5 |
+| 45 | Specialisation upgrade | 5 |
+| 50 | **Mid capstone** | 6 |
+| 55 | Active 3 | 6 |
+| 60 | Skill passive 2 | 7 |
+| 65 | Active 3 upgrade choice | 7 |
+| 70 | Specialisation choice 2 | 8 |
+| 75 | Combat passive 3 | 8 |
+| 80 | Active 4 | 9 |
+| 85 | Skill passive 3 | 9 |
+| 90 | Active 4 upgrade choice | 10 |
+| 95 | Combat passive upgrade choice | 10 |
+| 100 | **Capstone upgrade** | 10 |
 
-| Level | Reward |
-| --- | --- |
-| 1 | Class attributes (weights and bonus XP), allowed gear, threat modifier, first active ability |
-| 10 | Specialisation choice |
-| 20 | Passive 1 |
-| 30 | Active 2 |
-| 40 | Specialisation upgrade, or something else (decided with specialisations) |
-| 50 | Passive 2 |
-| 60 | Active 3 |
-| 70 | Passive 3 |
-| 80 | Specialisation upgrade, or something else |
-| 90 | Active 4 |
-| 100 | Capstone |
+- Signature mechanic at level 1 replaces the level 1 active, so active 1 moves to 5 and specialisation stays at 10.
+- Each active's upgrade choice comes 10 levels after it.
+- Skill passives grow a little every level after they are gained (no choices).
+- A tactic slot unlocks every 10 levels from 20 to 90.
+- If there is only one specialisation choice, level 70 is free for something else.
 
-- A passive always comes before the second active.
-- **Idea for later:** a mid-point capstone around level 50, alongside the capstone at 100. To theorycraft once the rest is settled; the ladder itself stays 1–100.
-- **One specialisation upgrade** is wanted. A second specialisation choice waits until we see how specialisations play.
-- More rows can be added along the way.
+*Earlier draft (every 10 levels) replaced by v2.*
 
 Decided by other things, not the ladder:
 
@@ -299,11 +310,10 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Signature mechanic:** is it the level 1 active, or separate, with active 1 moving later?
-2. **Two specialisation choices:** two picks at different levels (for example a weapon style, then an armour/threat style), or one pick between two options?
-3. **Skill passive upgrades:** do they upgrade at set milestones, or scale smoothly with level?
-4. **Capstone levels:** mid capstone around 50 and the upgrade at 100?
-5. **Spacing:** the blueprint has roughly 18–20 milestone rewards plus 8 tactic slots, more than one every 10 levels allows. Every 5 levels, or several rewards on the same level?
+1. **Draft placement v2:** what to move?
+2. **Signature mechanic:** separate at level 1 (as drafted), or the level 1 active?
+3. **Skill passive growth:** every level (as drafted) or in steps?
+4. **Second specialisation choice:** if kept, is level 70 right for it?
 
 ---
 
