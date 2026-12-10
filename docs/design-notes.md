@@ -203,7 +203,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
     - Class XP is a share of all the attribute XP the hero earns, with extra for the class's main attribute. Starting numbers (to tune): every attribute XP point gives 1 class XP; main-attribute XP gives 1.5.
     - Class level resets on rebirth. Whether classes have mastery is undecided.
   - **Combat level** shows how strong the hero is in a fight. It blends class level and the average of the six attributes, with class level counting more.
-    - Formula: combat level = 0.6 × class level + 0.4 × attribute average, rounded down. Both run 1–100, so combat level does too.
+    - Formula: combat level = 0.6 × class level + 0.4 × attribute average, rounded down. (Agreed.) Both run 1–100, so combat level does too.
     - Examples: a new hero (class 1, attributes 1) = 1. Class 50, attributes averaging 30 = 42. Class 100, attributes averaging 60 = 84.
 - **Every hero starts with all six attributes at 1** (class level 1). Classes instead grant **bonus XP** to their class attributes.
 - **Gear is limited by class.** Each class has allowed gear types; specialisations can expand them.
@@ -222,8 +222,14 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Tactics:** a **priority list** (simpler than Dragon Age: Origins).
   - Each hero has an ordered list of their abilities, each with one condition picked from a short menu (for example "Heal: ally below 50%", "Taunt: an ally is being attacked"). The hero uses the first one whose condition is met.
   - Every class comes with sensible default tactics, so players never have to touch them.
-  - The **ladder unlocks more slots**: a seasoned fighter has more combat knowledge to draw on.
-  - A few **party orders** as well (party-wide instructions). Which ones is still open.
+  - **Slots:** 2 at level 1, rising to 10 through the ladder. A seasoned fighter has more combat knowledge to draw on.
+  - **Conditions:** heroes start with a set of basic conditions. More unlock through progress and achievements, not the ladder.
+  - **Party orders** (party-wide instructions), all available from the start:
+    - **Focus target:** everyone attacks a chosen enemy type first (for example casters, or the weakest).
+    - **Protect:** heroes guard a chosen ally, such as the healer.
+    - **Retreat:** pull back when a condition is met (the tank goes down, average HP drops below a set point).
+    - **Hold back:** save big cooldowns for elites and bosses.
+    - More orders unlock through progress and achievements.
 - **Capstone**, and possibly a capstone upgrade.
 - **Class skill strengths:** each class is better at a few skills. They **start small and grow** through skill passives along the ladder. Examples: an Initiate is better at enchanting than a Squire; a Scout is better at hunting or thieving. (Enchanting, hunting and thieving are future skills.)
 
@@ -292,6 +298,7 @@ One base class leans on each attribute.
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
+- **Achievements and progress unlocks.** Unlock extra tactic conditions and party orders. Not designed yet.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
 
@@ -299,10 +306,7 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Party orders:** which orders, and are they unlocked or available from the start?
-2. **Slot counts:** how many tactic slots at level 1, and how many at most?
-3. **Condition menu:** are all conditions available from the start (since the ladder unlocks slots, not conditions)?
-4. **Combat level split:** 60% class level, 40% attribute average. Right balance?
+None right now. Next: place the blueprint items on the ladder.
 
 ---
 
