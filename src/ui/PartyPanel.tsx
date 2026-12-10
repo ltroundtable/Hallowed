@@ -1,0 +1,160 @@
+import { useState } from 'preact/hooks';
+import { CLASSES } from '../data/classes';
+import { ITEMS } from '../data/items';
+import { equip, setActivity, unequip } from '../engine/actions';
+import { nodeFor } from '../engine/camp';
+import { discoveredNodes } from '../engine/selectors';
+import { memberStats, SKILLS, skillSpeed, skillXpToNext, xpToNext } from '../engine/state';
+import type { Activity, EquipSlot, GameState, Member } from '../engine/types';
+import { Bar, Panel, statText } from './components';
+import type { Act } from './useGame';
+
+const SLOTS: EquipSlot[] = ['weapon', 'armor', 'tool'];
+
+function encode(a: Activity): string {
+  return a.type === 'gather' ? `gather:${a.nodeId}` : a.type;
+}
+
+function decode(v: string): Activity {
+  if (v.startsWith('gather:')) return { type: 'gather', nodeId: v.slice(7) };
+  return { type: v as 'rest' | 'explore' | 'craft' };
+}
+
+export function activityLabel(state: GameState, m: Member): string {
+  if (m.downed) return 'Recovering at camp';
+  const a = m.activity;
+  switch (a.type) {
+    case 'rest':
+      return 'Resting at camp';
+    case 'explore':
+      return state.expedition.status === 'combat' ? 'Fighting!' : state.expedition.status === 'resting' ? 'Catching breath' : 'Exploring';
+    case 'craft':
+      return state.craftQueue.length ? 'Crafting' : 'Crafting (queue empty)';
+    case 'gather': {
+      const node = nodeFor(a.nodeId);
+      return node ? `Gathering ${ITEMS[node.item].name}` : 'Gathering';
+    }
+  }
+}
+
+export function ActivitySelect(props: { state: GameState; m: Member; act: Act }) {
+  const { state, m, act } = props;
+  const nodes = discoveredNodes(state);
+  return (
+    <select
+      class="activity"
+      value={encode(m.activity)}
+      onClick={(e) => e.stopPropagation()}
+      onChange={(e) => act((s) => setActivity(s, m.id, decode((e.currentTarget as HTMLSelectElement).value)))}
+    >
+      <option value="explore">🧭 Explore</option>
+      <option value="craft">🔨 Craft</option>
+      <option value="rest">⛺ Rest</option>
+      {nodes.length > 0 && (
+        <optgroup label="Gather">
+          {nodes.map((n) => {
+            const lvl = m.skills[n.node.skill].level;
+            const ok = lvl >= n.node.level;
+            return (
+              <option value={`gather:${n.id}`} disabled={!ok}>
+                {n.poi.icon} {n.poi.name} ({ITEMS[n.node.item].name}){ok ? '' : ` — needs ${n.node.skill} ${n.node.level}`}
+              </option>
+            );
+          })}
+        </optgroup>
+      )}
+    </select>
+  );
+}
+
+function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
+  const { state, m, act } = props;
+  const st = memberStats(m);
+  return (
+    <div class="member-detail" onClick={(e) => e.stopPropagation()}>
+      <div class="stat-row">
+        <span>⚔️ ATK {Math.round(st.atk)}</span>
+        <span>🛡️ DEF {Math.round(st.def)}</span>
+        <span>💨 SPD {st.spd.toFixed(2)}</span>
+        <span>🎯 CRIT {Math.round(st.crit * 100)}%</span>
+      </div>
+      <p class="muted small">{CLASSES[m.classId].desc}</p>
+      <h4>Equipment</h4>
+      {SLOTS.map((slot) => {
+        const cur = m.equipment[slot];
+        const options = Object.keys(state.inventory).filter((id) => ITEMS[id]?.slot === slot);
+        return (
+          <div class="equip-row">
+            <span class="slot-name">{slot}</span>
+            {cur ? (
+              <span class="equip-cur" title={statText(ITEMS[cur].stats, ITEMS[cur].tool)}>
+                {ITEMS[cur].icon} {ITEMS[cur].name}
+                <button class="tiny" onClick={() => act((s) => unequip(s, m.id, slot))}>✕</button>
+              </span>
+            ) : (
+              <span class="muted">—</span>
+            )}
+            {options.length > 0 && (
+              <select
+                class="tiny-select"
+                value=""
+                onChange={(e) => act((s) => equip(s, m.id, (e.currentTarget as HTMLSelectElement).value))}
+              >
+                <option value="">Equip…</option>
+                {options.map((id) => (
+                  <option value={id}>
+                    {ITEMS[id].name} ({statText(ITEMS[id].stats, ITEMS[id].tool)})
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+        );
+      })}
+      <h4>Skills</h4>
+      {SKILLS.map((sk) => {
+        const s = m.skills[sk];
+        return (
+          <div class="skill-row">
+            <span class="skill-name">{sk}</span>
+            <span class="skill-lvl">{s.level}</span>
+            <Bar kind="xp" value={s.xp} max={skillXpToNext(s.level)} />
+            <span class="muted small">×{skillSpeed(state, m, sk).toFixed(2)}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function PartyPanel(props: { state: GameState; act: Act }) {
+  const { state, act } = props;
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <Panel title={`Party (${state.members.length})`} class="party">
+      {state.members.map((m) => {
+        const st = memberStats(m);
+        const cls = CLASSES[m.classId];
+        return (
+          <div class={`member ${m.downed ? 'downed' : ''} ${open === m.id ? 'open' : ''}`} onClick={() => setOpen(open === m.id ? null : m.id)}>
+            <div class="member-top">
+              <span class="member-icon">{cls.icon}</span>
+              <div class="member-name">
+                <b>{m.name}</b>
+                <span class="muted small">
+                  Lv {m.level} {cls.name}
+                </span>
+              </div>
+              <ActivitySelect state={state} m={m} act={act} />
+            </div>
+            <Bar kind="hp" value={m.hp} max={st.maxHp} label={`${Math.ceil(m.hp)} / ${st.maxHp}`} />
+            <Bar kind="xp" value={m.xp} max={xpToNext(m.level)} />
+            <div class="member-status small">{activityLabel(state, m)}</div>
+            {open === m.id && <MemberDetail state={state} m={m} act={act} />}
+          </div>
+        );
+      })}
+      <p class="muted small hint">Click a member for gear and skills. Explore with some, gather and craft with the rest.</p>
+    </Panel>
+  );
+}

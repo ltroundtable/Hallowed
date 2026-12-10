@@ -1,2 +1,70 @@
 # Hallowed
-Idle passion project
+
+An idle RPG about a **party** of adventurers. Instead of one hero, you manage several members and decide who explores, who gathers and who crafts. Exploration is the spine of the game: every gathering spot, recruit, treasure cache and boss is found by sending the party out into the world.
+
+## Play
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+The game saves to `localStorage` every 10 seconds and keeps running while you're away (up to 8 hours of catch-up, with a "While you were away" summary).
+
+## How it plays
+
+**Explore → Gather → Craft → Fight → Explore further.**
+
+- **Explore.** Members set to 🧭 Explore form the expedition. They reveal the selected region bit by bit (more explorers and the Scout's Table upgrade make it faster). Points of interest appear at set exploration percentages:
+  - **Gathering spots**: a new resource node (wood, ore, herbs, fish) members can work.
+  - **Recruits**: a new party member joins (up to 8 total).
+  - **Caches**: one-off loot and gold.
+  - At 100% the region's **guardian** appears. Beat it to unlock the next region.
+- **Combat.** Explorers get ambushed as they go. Fights are automatic and use each class's role:
+  - 🛡️ Warrior draws most enemy attacks.
+  - 🏹 Ranger lands quick crits on the weakest foe.
+  - 🔮 Mage hits every enemy at once.
+  - ✨ Cleric heals whoever is most hurt.
+
+  The expedition eats food between fights and uses salves mid-fight. It stops to rest when worn down. Knocked-out members are carried back to camp and recover there.
+- **Gather.** Any discovered spot can be worked by members who are *not* exploring. Each skill (woodcutting, mining, foraging, fishing) levels per member. Tools and class bonuses speed it up, and some spots need a minimum skill level.
+- **Craft.** Members set to 🔨 Craft work the workbench queue. A recipe shows up once you've obtained any of its inputs. Make weapons, armor, gathering tools, food and salves. Later regions' gear costs more, and you'll need it for the guardians.
+- **Camp.** Spend gold (from fights and selling) on upgrades for exploring, crafting, recovery, combat XP and gathering.
+
+The core tension is **who goes out vs. who stays home**. More explorers make expeditions faster and safer. More workers mean more materials and better gear.
+
+### World
+
+| Region | Level | Guardian | Notable finds |
+| --- | --- | --- | --- |
+| 🌲 Whispering Woods | 1 | Old Thornback | oak, berries, trout, copper, healroot · recruit Wren (Mage) |
+| ⛰️ Stonefall Hills | 8 | Stonefall Golem | pine, coal, iron, sage · recruits Pip (Ranger), Tobin (Warrior) |
+| 🌫️ Mirelake Fens | 16 | Mire Hag | willow, eels, glowcaps, silver · recruits Sister Odile (Cleric), Morwen (Mage) |
+| ⚰️ Hallowed Crypts | 24 | The Hollow King | grave moss, ghostwood, moonstone |
+
+## Project layout
+
+```
+src/
+  data/       Pure game content: classes, items, enemies, regions (+ POIs), recipes, upgrades
+  engine/     Framework-free simulation: state, tick loop, exploration, combat, gathering/crafting, actions, saves
+  ui/         Preact components (one per tab) + useGame hook (game loop, autosave, offline catch-up)
+scripts/sim.ts  Balance simulator: a bot plays the game and reports milestone times
+tests/          Vitest engine tests
+```
+
+The engine is plain TypeScript: no DOM, a seeded RNG stored in the state, and a fixed-step `tick(state, dt)`. That makes it deterministic, unit-testable, and fast enough to simulate hours of offline play instantly.
+
+Most balance knobs live in `src/data/*` (content) plus a few constants at the top of `engine/explore.ts`, `engine/combat.ts` and `engine/camp.ts`.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run build:single` | Build a single self-contained `dist-single/index.html` |
+| `npm test` | Run engine tests |
+| `npm run sim -- [hours] [seed]` | Simulate a bot playthrough and print when each guardian falls |
+
+With the current numbers, the simulator bot clears all four regions in roughly 4.5 hours of game time. It plays near-perfectly and checks in every 5 seconds, so a real player will take longer.
