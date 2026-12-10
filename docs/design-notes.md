@@ -1,0 +1,156 @@
+# Hallowed design notes
+
+A running record of design decisions. **We design first and build only when asked.**
+Each section says whether it is settled, open or parked.
+
+---
+
+## How we work
+
+- Talk through each system before any code is written.
+- Claude says back how it understood each idea and asks about anything unclear.
+- Build only after the design is agreed and the user asks for it.
+
+---
+
+## Attributes: settled
+
+Six attributes. Each one describes the hero, with no class involved.
+
+| Attribute | Meaning |
+| --- | --- |
+| **Strength** | How strong the hero is |
+| **Dexterity** | How quick the hero is |
+| **Endurance** | How hardy the hero is |
+| **Intellect** | How smart the hero is |
+| **Awareness** | How aware the hero is |
+| **Charisma** | How social the hero is; their presence everywhere |
+
+Renamed along the way: Agility → Dexterity, Vitality → Endurance, Perception → Awareness, Presence → Charisma. Spirit was dropped.
+
+### Outside combat (later)
+
+- Every attribute will get gathering or crafting skills that train it. Not designed yet: combat comes first.
+- **Awareness** drives exploring checks (see Exploring).
+- **Charisma** drives social situations in towns.
+
+---
+
+## Growth: settled (mastery parked)
+
+- Attributes grow **by use**. Every action feeds a skill, and each skill is tied to an attribute.
+- **Combat and exploring** are the main sources of attribute XP.
+- **Gathering** trains attributes slowly. For now, gathering skills only train attributes; attributes don't make gathering faster or better.
+- In combat, the XP from a hit is split by the weapon's attribute weights.
+- Two progress tracks per attribute: **experience** (normal levels) and **mastery** (much slower).
+  - Mastery is parked for its own pass. It sets up a **rebirth** system: rebirth resets levels and keeps mastery.
+- The **hero level** will become a summary of attribute levels once all attributes exist.
+
+---
+
+## Combat stats: settled (some splits may be readjusted)
+
+Some stats come from a main attribute plus a minor one. The starting split is ⅔ / ⅓, to be tuned in playtesting; some stats may get their own mix.
+
+| Combat stat | Main | Minor |
+| --- | --- | --- |
+| Physical damage | Strength / Dexterity, by class + weapon weights | — |
+| Physical attack speed | Dexterity | — |
+| Critical strike chance | Awareness | — |
+| Critical strike damage | Strength | — |
+| Armour pen | Strength | — |
+| HP | Endurance | — |
+| HP regen | Endurance | — |
+| Tenacity | Endurance | Charisma *(open: see questions)* |
+| Magical attack power | Intellect | — |
+| Magic pen | Awareness | Intellect |
+| Magic resistance | Endurance | Intellect |
+| Evasion | Dexterity | Awareness |
+| Accuracy | Awareness | Dexterity |
+| Armour | Gear | — |
+| Cooldowns | Class and gear | — |
+
+- **No mana.** Spells and abilities run on cooldowns.
+- **Physical vs magical damage.** Armour reduces physical damage and magic resistance reduces magical damage.
+- **Armour** comes from gear. **Magic resistance** comes mostly from gear, plus the attributes above.
+- **Tenacity** resists debuffs. Charisma's part is a strong will against mental debuffs.
+
+### Attribute summary
+
+- **Strength:** physical damage, crit damage, armour pen.
+- **Dexterity:** physical damage, attack speed, evasion, some accuracy.
+- **Endurance:** HP, HP regen, tenacity, most magic resistance.
+- **Intellect:** magical attack power, some magic resistance and magic pen.
+- **Awareness:** crit chance, accuracy, most magic pen, some evasion.
+- **Charisma:** some tenacity. Otherwise social, unless a class uses it.
+
+---
+
+## Damage model: settled
+
+**The class decides how hard you hit. The weapon decides what you learn, and adds its own scaling.**
+
+- Classes have attribute weights, like weapons do. Examples: a mage is 100% Intellect; a warrior is 100% Strength; others mix two attributes.
+- Weapons have attribute weights too. They:
+  - add to damage (class weights and weapon weights add together), and
+  - set how each hit's XP is split between attributes.
+- This gives a natural trade-off. A weapon that matches the class does the most damage. An off-class weapon lets a hero train other attributes at the cost of some damage. A class gets more from a 70/30 weapon that matches it than from a 50/50 one.
+- Heavy and big weapons can total **more than 100%** scaling. Their trade-off is a slower attack speed. This also leaves room for enchanted weapons.
+
+Worked example: warrior (class 100% Strength), 40 Strength, 20 Dexterity.
+
+| Weapon | Strength scaling | Dexterity scaling | Bonus damage |
+| --- | --- | --- | --- |
+| 70/30 axe | (1.0 + 0.7) × 40 = 68 | 0.3 × 20 = 6 | 74 |
+| 50/50 sword | (1.0 + 0.5) × 40 = 60 | 0.5 × 20 = 10 | 70 |
+| 0/100 dagger | 1.0 × 40 = 40 | 1.0 × 20 = 20 | 60 |
+
+Numbers are only illustrative; real values get tuned in playtesting.
+
+### Base damage
+
+- **Plain attacks:** the weapon's base damage, plus scaling.
+- **Martial abilities:** a percentage of weapon damage plus scaling (for example, Cleave does 150% weapon damage). A better weapon makes every ability stronger.
+- **Spells:** their own base value plus spell damage (for example, Arcane Blast does 123 + spell damage). Casting weapons (staves, tomes and so on) add spell power and set what the spell trains.
+
+---
+
+## Magic schools: settled as class flavour
+
+Magic schools belong to classes. Each caster class takes spell damage from a main attribute.
+
+| School | How it works | Attribute |
+| --- | --- | --- |
+| Arcane | Understands the fundamentals of magic | Intellect |
+| Holy | Reads the signs, or communes with a god, depending on class | Awareness or Charisma |
+| Primal | Hears and invokes the spirits of the world | Awareness |
+| Pact | Barters with an otherworldly being | Charisma |
+| Birthright | A natural affinity; wills magic without fully understanding it | Charisma + Intellect |
+
+---
+
+## Parked
+
+- **Weapon types.** Every type plays differently. Specific weapons get designed later.
+- **Morale.** Ideas so far:
+  - Every hero adds to a shared party morale score. Higher morale raises all stats a little, up to a cap.
+  - It starts each fight at a baseline and moves during the fight. Hot and cold streaks may carry over.
+  - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
+  - Which attribute (if any) feeds it is undecided.
+- **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
+- **Classes.** Class weights, Holy's two class options, which classes use Charisma.
+- **Mastery and rebirth.**
+- **Gathering and crafting skills** for each attribute.
+
+---
+
+## Open questions
+
+1. **Tenacity:** should Charisma be the minor part of one tenacity stat, or should tenacity split into physical (Endurance) and mental (Charisma) resistance?
+2. **Combined-stat splits:** which stats should move away from the ⅔ / ⅓ split?
+
+---
+
+## Current code vs. this design
+
+The branch has an early Strength build from before this design was worked out. It uses a single Strength attribute, Strength-only weapons, and bows and staves on the old ATK stat. It will be reworked once the design is agreed and the user asks for the build.
