@@ -8,7 +8,9 @@ export type EquipSlot = 'weapon' | 'armor' | 'tool';
 export interface ClassDef {
   id: ClassId;
   name: string;
+  /** game-icons.net icon name. */
   icon: string;
+  color: string;
   desc: string;
   hp: number;
   atk: number;
@@ -31,7 +33,10 @@ export interface Stats {
 export interface ItemDef {
   id: string;
   name: string;
+  /** game-icons.net icon name. */
   icon: string;
+  /** Tint for the icon. */
+  color?: string;
   value: number;
   kind: 'resource' | 'equipment' | 'consumable';
   desc?: string;
@@ -64,6 +69,7 @@ export interface EnemyDef {
   id: string;
   name: string;
   icon: string;
+  color?: string;
   hp: number;
   atk: number;
   def: number;
@@ -102,6 +108,7 @@ export interface RegionDef {
   id: string;
   name: string;
   icon: string;
+  color: string;
   desc: string;
   level: number;
   /** Bigger regions take longer to explore. */
@@ -115,6 +122,7 @@ export interface UpgradeDef {
   id: string;
   name: string;
   icon: string;
+  color?: string;
   desc: string;
   max: number;
   baseCost: number;
@@ -208,6 +216,8 @@ export interface LogEntry {
   t: number;
   text: string;
   kind: LogKind;
+  /** Optional icon name shown beside the entry. */
+  icon?: string;
 }
 
 export interface GameState {

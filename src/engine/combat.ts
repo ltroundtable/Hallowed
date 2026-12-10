@@ -77,7 +77,7 @@ export function startCombat(state: GameState, party: Member[], boss: boolean): v
   };
   exp.status = 'combat';
   const names = enemies.map((e) => e.name);
-  if (boss) addLog(state, `⚔️ The party challenges ${names[0]}!`, 'danger');
+  if (boss) addLog(state, `The party challenges ${names[0]}!`, 'danger', enemies[0].icon);
   else feed(exp.combat, `Ambushed by ${names.join(', ')}!`);
 }
 
@@ -270,20 +270,20 @@ function endCombat(state: GameState, result: 'victory' | 'wipe' | 'retreat') {
     state.regions[region.id].bossDefeated = true;
     exp.challengeBoss = false;
     state.stats.bosses++;
-    addLog(state, `🏆 ${ENEMIES[region.boss].name} has been defeated!`, 'discover');
+    addLog(state, `${ENEMIES[region.boss].name} has been defeated!`, 'discover', 'trophy');
     const idx = REGIONS.indexOf(region);
     const next = REGIONS[idx + 1];
     if (next) {
-      addLog(state, `A path opens to ${next.name}.`, 'discover');
+      addLog(state, `A path opens to ${next.name}.`, 'discover', next.icon);
     } else if (!state.won) {
       state.won = true;
-      addLog(state, '👑 The Hollow King falls. The crypts are hallowed once more. (You can keep playing!)', 'discover');
+      addLog(state, 'The Hollow King falls. The crypts are hallowed once more. (You can keep playing!)', 'discover', 'crown');
     }
   } else if (result === 'wipe') {
     state.stats.wipes++;
     exp.status = 'idle';
     exp.challengeBoss = false;
-    addLog(state, `💀 The expedition into ${region.name} was routed. The party will regroup once recovered.`, 'danger');
+    addLog(state, `The expedition into ${region.name} was routed. The party will regroup once recovered.`, 'danger', 'skull-crossed-bones');
   } else if (result === 'retreat') {
     addLog(state, 'The expedition pulled back from a fight.', 'info');
   }

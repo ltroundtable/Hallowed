@@ -82,8 +82,8 @@ export function newGame(seed = Date.now()): GameState {
 
 // ---------- Log ----------
 
-export function addLog(state: GameState, text: string, kind: LogKind = 'info'): void {
-  state.log.push({ t: state.time, text, kind });
+export function addLog(state: GameState, text: string, kind: LogKind = 'info', icon?: string): void {
+  state.log.push(icon ? { t: state.time, text, kind, icon } : { t: state.time, text, kind });
   if (state.log.length > MAX_LOG) state.log.splice(0, state.log.length - MAX_LOG);
 }
 

@@ -1,6 +1,29 @@
 import type { ComponentChildren } from 'preact';
 import { ITEMS } from '../data/items';
 import type { Stats } from '../engine/types';
+import { ICONS } from './icons.generated';
+
+/** A game-icons.net icon, tinted with `color` (defaults to the text colour). Unknown names render as text. */
+export function Icon(props: { name: string; color?: string; class?: string; title?: string }) {
+  const body = ICONS[props.name];
+  if (!body) return <span class={`gi-text ${props.class ?? ''}`}>{props.name}</span>;
+  return (
+    <svg
+      class={`gi ${props.class ?? ''}`}
+      viewBox="0 0 512 512"
+      style={props.color ? { color: props.color } : undefined}
+      role={props.title ? 'img' : undefined}
+      aria-hidden={props.title ? undefined : 'true'}
+      aria-label={props.title}
+      dangerouslySetInnerHTML={{ __html: body }}
+    />
+  );
+}
+
+export function ItemIcon(props: { id: string; class?: string }) {
+  const it = ITEMS[props.id];
+  return it ? <Icon name={it.icon} color={it.color} class={props.class} /> : null;
+}
 
 export function fmtTime(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));
@@ -34,7 +57,7 @@ export function Item(props: { id: string; qty?: number; need?: number; have?: nu
   const short = props.need !== undefined && (props.have ?? 0) < props.need;
   return (
     <span class={`item-chip ${short ? 'short' : ''}`} title={it.desc ?? it.name}>
-      <span class="icon">{it.icon}</span>
+      <Icon name={it.icon} color={it.color} />
       {props.need !== undefined ? (
         <span>
           {it.name} <b>{fmtNum(props.have ?? 0)}/{props.need}</b>

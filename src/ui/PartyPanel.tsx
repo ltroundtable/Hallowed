@@ -6,7 +6,8 @@ import { nodeFor } from '../engine/camp';
 import { discoveredNodes } from '../engine/selectors';
 import { memberStats, SKILLS, skillSpeed, skillXpToNext, xpToNext } from '../engine/state';
 import type { Activity, EquipSlot, GameState, Member } from '../engine/types';
-import { Bar, Panel, statText } from './components';
+import { Bar, Icon, Panel, statText } from './components';
+import { UI } from './uiIcons';
 import type { Act } from './useGame';
 
 const SLOTS: EquipSlot[] = ['weapon', 'armor', 'tool'];
@@ -18,6 +19,16 @@ function encode(a: Activity): string {
 function decode(v: string): Activity {
   if (v.startsWith('gather:')) return { type: 'gather', nodeId: v.slice(7) };
   return { type: v as 'rest' | 'explore' | 'craft' };
+}
+
+export function activityIcon(m: Member): string {
+  if (m.downed) return UI.rest;
+  const a = m.activity;
+  if (a.type === 'gather') {
+    const node = nodeFor(a.nodeId);
+    return node ? ITEMS[node.item].icon : UI.gather;
+  }
+  return { rest: UI.rest, explore: UI.explore, craft: UI.craft }[a.type];
 }
 
 export function activityLabel(state: GameState, m: Member): string {
@@ -47,9 +58,9 @@ export function ActivitySelect(props: { state: GameState; m: Member; act: Act })
       onClick={(e) => e.stopPropagation()}
       onChange={(e) => act((s) => setActivity(s, m.id, decode((e.currentTarget as HTMLSelectElement).value)))}
     >
-      <option value="explore">🧭 Explore</option>
-      <option value="craft">🔨 Craft</option>
-      <option value="rest">⛺ Rest</option>
+      <option value="explore">Explore</option>
+      <option value="craft">Craft</option>
+      <option value="rest">Rest</option>
       {nodes.length > 0 && (
         <optgroup label="Gather">
           {nodes.map((n) => {
@@ -57,7 +68,7 @@ export function ActivitySelect(props: { state: GameState; m: Member; act: Act })
             const ok = lvl >= n.node.level;
             return (
               <option value={`gather:${n.id}`} disabled={!ok}>
-                {n.poi.icon} {n.poi.name} ({ITEMS[n.node.item].name}){ok ? '' : ` — needs ${n.node.skill} ${n.node.level}`}
+                {n.poi.name} ({ITEMS[n.node.item].name}){ok ? '' : ` — needs ${n.node.skill} ${n.node.level}`}
               </option>
             );
           })}
@@ -73,10 +84,10 @@ function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
   return (
     <div class="member-detail" onClick={(e) => e.stopPropagation()}>
       <div class="stat-row">
-        <span>⚔️ ATK {Math.round(st.atk)}</span>
-        <span>🛡️ DEF {Math.round(st.def)}</span>
-        <span>💨 SPD {st.spd.toFixed(2)}</span>
-        <span>🎯 CRIT {Math.round(st.crit * 100)}%</span>
+        <span><Icon name={UI.atk} /> ATK {Math.round(st.atk)}</span>
+        <span><Icon name={UI.def} /> DEF {Math.round(st.def)}</span>
+        <span><Icon name={UI.spd} /> SPD {st.spd.toFixed(2)}</span>
+        <span><Icon name={UI.crit} /> CRIT {Math.round(st.crit * 100)}%</span>
       </div>
       <p class="muted small">{CLASSES[m.classId].desc}</p>
       <h4>Equipment</h4>
@@ -88,7 +99,7 @@ function MemberDetail(props: { state: GameState; m: Member; act: Act }) {
             <span class="slot-name">{slot}</span>
             {cur ? (
               <span class="equip-cur" title={statText(ITEMS[cur].stats, ITEMS[cur].tool)}>
-                {ITEMS[cur].icon} {ITEMS[cur].name}
+                <Icon name={ITEMS[cur].icon} color={ITEMS[cur].color} /> {ITEMS[cur].name}
                 <button class="tiny" onClick={() => act((s) => unequip(s, m.id, slot))}>✕</button>
               </span>
             ) : (
@@ -138,7 +149,7 @@ export function PartyPanel(props: { state: GameState; act: Act }) {
         return (
           <div class={`member ${m.downed ? 'downed' : ''} ${open === m.id ? 'open' : ''}`} onClick={() => setOpen(open === m.id ? null : m.id)}>
             <div class="member-top">
-              <span class="member-icon">{cls.icon}</span>
+              <Icon name={cls.icon} color={cls.color} class="member-icon" title={cls.name} />
               <div class="member-name">
                 <b>{m.name}</b>
                 <span class="muted small">
@@ -149,7 +160,9 @@ export function PartyPanel(props: { state: GameState; act: Act }) {
             </div>
             <Bar kind="hp" value={m.hp} max={st.maxHp} label={`${Math.ceil(m.hp)} / ${st.maxHp}`} />
             <Bar kind="xp" value={m.xp} max={xpToNext(m.level)} />
-            <div class="member-status small">{activityLabel(state, m)}</div>
+            <div class="member-status small">
+              <Icon name={activityIcon(m)} /> {activityLabel(state, m)}
+            </div>
             {open === m.id && <MemberDetail state={state} m={m} act={act} />}
           </div>
         );

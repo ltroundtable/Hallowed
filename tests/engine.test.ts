@@ -222,3 +222,22 @@ describe('equipment, economy and saves', () => {
     expect(catchUp(s, 100 * 3600).seconds).toBe(8 * 3600);
   });
 });
+
+describe('icons', () => {
+  it('every icon the game references is in the generated icon file (run `npm run icons` if not)', async () => {
+    const { ICONS } = await import('../src/ui/icons.generated');
+    const { UI } = await import('../src/ui/uiIcons');
+    const { CLASSES } = await import('../src/data/classes');
+    const { UPGRADE_LIST } = await import('../src/data/upgrades');
+    const names = [
+      ...Object.values(UI),
+      ...Object.values(CLASSES).map((c) => c.icon),
+      ...Object.values(ENEMIES).map((e) => e.icon),
+      ...Object.values(ITEMS).map((i) => i.icon),
+      ...UPGRADE_LIST.map((u) => u.icon),
+      ...REGIONS.flatMap((r) => [r.icon, ...r.pois.map((p) => p.icon)]),
+    ];
+    const missing = names.filter((n) => !ICONS[n]);
+    expect(missing).toEqual([]);
+  });
+});

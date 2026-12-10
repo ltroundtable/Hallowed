@@ -5,7 +5,8 @@ import { activeJobIndex, crafters, craftingLevel, jobBlocker } from '../engine/c
 import { visibleRecipes } from '../engine/selectors';
 import { skillSpeed } from '../engine/state';
 import type { GameState, RecipeDef } from '../engine/types';
-import { Bar, Item, Panel, fmtTime, statText } from './components';
+import { Bar, Icon, Item, Panel, fmtTime, statText } from './components';
+import { UI } from './uiIcons';
 import type { Act } from './useGame';
 
 function maxCraftable(state: GameState, r: RecipeDef): number {
@@ -31,7 +32,7 @@ export function CraftTab(props: { state: GameState; act: Act }) {
         <div class="muted small">
           Crafters: {crew.length ? crew.map((m) => m.name).join(', ') : 'none'} · best crafting level {lvl || '—'} · speed ×{speed.toFixed(2)}
         </div>
-        {crew.length === 0 && state.craftQueue.length > 0 && <div class="warn small">Assign a party member to 🔨 Craft to work the queue.</div>}
+        {crew.length === 0 && state.craftQueue.length > 0 && <div class="warn small">Assign a party member to Craft to work the queue.</div>}
         {state.craftQueue.length === 0 ? (
           <p class="muted">Queue is empty. Pick recipes below.</p>
         ) : (
@@ -42,7 +43,7 @@ export function CraftTab(props: { state: GameState; act: Act }) {
               return (
                 <li class={i === active ? 'active' : ''}>
                   <span>
-                    {ITEMS[r.output].icon} {ITEMS[r.output].name} ×{job.remaining}
+                    <Icon name={ITEMS[r.output].icon} color={ITEMS[r.output].color} /> {ITEMS[r.output].name} ×{job.remaining}
                     {why && <span class="warn small"> · {why}</span>}
                   </span>
                   {i === active ? <Bar kind="craft" value={job.progress} max={r.time} /> : <span />}
@@ -73,7 +74,7 @@ export function CraftTab(props: { state: GameState; act: Act }) {
                 return (
                   <div class={`recipe ${can > 0 ? 'can' : ''}`}>
                     <div class="recipe-head">
-                      <span class="recipe-icon">{out.icon}</span>
+                      <Icon name={out.icon} color={out.color} class="recipe-icon" />
                       <div>
                         <b>
                           {out.name}
@@ -87,7 +88,9 @@ export function CraftTab(props: { state: GameState; act: Act }) {
                     <div class="inputs">
                       {Object.entries(r.inputs).map(([id, q]) =>
                         state.seen.includes(id) ? <Item id={id} need={q} have={state.inventory[id] ?? 0} /> : (
-                          <span class="item-chip short">❔ Unknown material ×{q}</span>
+                          <span class="item-chip short">
+                            <Icon name={UI.unknown} /> Unknown material ×{q}
+                          </span>
                         ),
                       )}
                     </div>

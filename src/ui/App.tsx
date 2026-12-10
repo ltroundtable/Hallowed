@@ -7,17 +7,29 @@ import { ExploreTab } from './ExploreTab';
 import { GatherTab } from './GatherTab';
 import { InventoryTab } from './InventoryTab';
 import { PartyPanel } from './PartyPanel';
-import { fmtNum, fmtTime } from './components';
+import { Icon, fmtNum, fmtTime } from './components';
+import { UI } from './uiIcons';
+import type { LogKind } from '../engine/types';
 import { useGame } from './useGame';
 
 const TABS = [
-  ['explore', '🧭 Explore'],
-  ['gather', '⛏️ Gather'],
-  ['craft', '🔨 Craft'],
-  ['inventory', '🎒 Inventory'],
-  ['camp', '⛺ Camp'],
+  ['explore', 'Explore'],
+  ['gather', 'Gather'],
+  ['craft', 'Craft'],
+  ['inventory', 'Inventory'],
+  ['camp', 'Camp'],
 ] as const;
 type Tab = (typeof TABS)[number][0];
+
+const LOG_ICONS: Record<LogKind, string> = {
+  info: UI.info,
+  discover: UI.discover,
+  combat: UI.combat,
+  loot: UI.loot,
+  level: UI.level,
+  danger: UI.danger,
+  craft: UI.crafted,
+};
 
 export function App() {
   const game = useGame();
@@ -31,9 +43,17 @@ export function App() {
           Hallowed <span class="muted small">an idle expedition</span>
         </h1>
         <div class="top-stats">
-          <span title="Gold">🪙 {fmtNum(state.gold)}</span>
-          <span title="Party size">👥 {state.members.length}</span>
-          {state.won && <span title="You beat the Hollow King">👑</span>}
+          <span title="Gold">
+            <Icon name={UI.gold} color="#f2d479" /> {fmtNum(state.gold)}
+          </span>
+          <span title="Party size">
+            <Icon name={UI.party} color="#9fb8ef" /> {state.members.length}
+          </span>
+          {state.won && (
+            <span title="You beat the Hollow King">
+              <Icon name={UI.crown} color="#f2d479" />
+            </span>
+          )}
         </div>
       </header>
 
@@ -46,7 +66,7 @@ export function App() {
           <nav class="tabs">
             {TABS.map(([id, label]) => (
               <button class={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
-                {label}
+                <Icon name={UI[id]} /> {label}
               </button>
             ))}
           </nav>
@@ -65,7 +85,8 @@ export function App() {
             <ul>
               {[...state.log].reverse().map((e) => (
                 <li class={`log-${e.kind}`}>
-                  <span class="log-time">{fmtTime(e.t)}</span> {e.text}
+                  <span class="log-time">{fmtTime(e.t)}</span>
+                  <Icon name={e.icon ?? LOG_ICONS[e.kind]} class="log-icon" /> {e.text}
                 </li>
               ))}
             </ul>
@@ -80,15 +101,20 @@ export function App() {
           <div class="modal" onClick={(e) => e.stopPropagation()}>
             <h2>While you were away…</h2>
             <p class="muted">Your party kept working for {fmtTime(report.seconds)}.</p>
-            {report.gold !== 0 && <p>🪙 {report.gold > 0 ? '+' : ''}{fmtNum(report.gold)} gold</p>}
+            {report.gold !== 0 && (
+              <p>
+                <Icon name={UI.gold} color="#f2d479" /> {report.gold > 0 ? '+' : ''}
+                {fmtNum(report.gold)} gold
+              </p>
+            )}
             {report.discoveries.length > 0 && (
               <p>
-                🗺️ Discovered: {report.discoveries.map((id) => POI_MAP[id]?.poi.name ?? id).join(', ')}
+                <Icon name={UI.map} color="#d9b45a" /> Discovered: {report.discoveries.map((id) => POI_MAP[id]?.poi.name ?? id).join(', ')}
               </p>
             )}
             {report.levels.map((l) => (
               <p>
-                ⭐ {l.name}: level {l.from} → {l.to}
+                <Icon name={UI.level} color="#9fb8ef" /> {l.name}: level {l.from} → {l.to}
               </p>
             ))}
             <div class="report-items">
@@ -97,7 +123,7 @@ export function App() {
                 .sort((a, b) => b[1] - a[1])
                 .map(([id, d]) => (
                   <span class={`item-chip ${d < 0 ? 'short' : ''}`}>
-                    {ITEMS[id].icon} {ITEMS[id].name} <b>{d > 0 ? '+' : ''}{fmtNum(d)}</b>
+                    <Icon name={ITEMS[id].icon} color={ITEMS[id].color} /> {ITEMS[id].name} <b>{d > 0 ? '+' : ''}{fmtNum(d)}</b>
                   </span>
                 ))}
             </div>

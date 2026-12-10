@@ -25,6 +25,10 @@ h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var
 .good { color: var(--good); }
 .warn { color: var(--warn); }
 .grow { flex: 1; }
+.gi { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex: none; fill: currentColor; }
+.gi-text { display: inline-block; }
+a { color: var(--accent); }
+.log-icon { opacity: 0.85; margin-right: 2px; }
 
 button, select, textarea {
   font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border);
@@ -96,7 +100,7 @@ select.activity { max-width: 130px; font-size: 12px; padding: 3px 4px; }
 .map-progress .bar { height: 18px; }
 .map-progress .bar-label { line-height: 18px; }
 .markers { position: absolute; left: 0; right: 0; top: 20px; height: 20px; }
-.marker { position: absolute; transform: translateX(-50%); font-size: 13px; color: var(--muted); }
+.marker { position: absolute; transform: translateX(-50%); font-size: 15px; color: var(--muted); }
 .marker.found { color: var(--text); }
 .exp-status { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
 .boss-box { display: flex; align-items: center; gap: 12px; background: #2a1717; border: 1px solid #5a2a2a; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
@@ -114,7 +118,7 @@ select.activity { max-width: 130px; font-size: 12px; padding: 3px 4px; }
 .poi { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); }
 .poi:last-child { border-bottom: 0; }
 .poi.unknown { opacity: 0.55; }
-.poi-icon { font-size: 20px; width: 26px; text-align: center; }
+.poi-icon { font-size: 22px; }
 .poi-recruit b { color: var(--accent-2); }
 .poi-cache b { color: var(--accent); }
 

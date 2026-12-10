@@ -52,12 +52,12 @@ function discover(state: GameState, region: RegionDef, poi: PoiDef) {
   state.regions[region.id].discovered.push(poi.id);
   switch (poi.type) {
     case 'node':
-      addLog(state, `${poi.icon} Discovered ${poi.name}: ${ITEMS[poi.node.item].name} can now be gathered (${poi.node.skill} ${poi.node.level}).`, 'discover');
+      addLog(state, `Discovered ${poi.name}: ${ITEMS[poi.node.item].name} can now be gathered (${poi.node.skill} ${poi.node.level}).`, 'discover', poi.icon);
       break;
     case 'recruit': {
       const m = createMember(state, poi.recruit.name, poi.recruit.classId, region.level);
       state.members.push(m);
-      addLog(state, `${poi.icon} At ${poi.name}, ${m.name} the ${CLASSES[m.classId].name} joins your party!`, 'discover');
+      addLog(state, `At ${poi.name}, ${m.name} the ${CLASSES[m.classId].name} joins your party!`, 'discover', poi.icon);
       break;
     }
     case 'cache': {
@@ -66,7 +66,7 @@ function discover(state: GameState, region: RegionDef, poi: PoiDef) {
         addItem(state, id, q);
         return `${q} ${ITEMS[id].name}`;
       });
-      addLog(state, `${poi.icon} Found ${poi.name}: ${[`${poi.gold} gold`, ...parts].join(', ')}.`, 'discover');
+      addLog(state, `Found ${poi.name}: ${[`${poi.gold} gold`, ...parts].join(', ')}.`, 'discover', poi.icon);
       break;
     }
   }
@@ -113,7 +113,7 @@ export function tickExpedition(state: GameState, dt: number): void {
       if (poi.at <= rs.progress && !rs.discovered.includes(poi.id)) discover(state, region, poi);
     }
     if (rs.progress >= 100) {
-      addLog(state, `🗺️ ${region.name} fully explored! ${ENEMIES[region.boss].name} awaits — challenge it when ready.`, 'discover');
+      addLog(state, `${region.name} fully explored! ${ENEMIES[region.boss].name} awaits — challenge it when ready.`, 'discover', 'treasure-map');
     }
   }
 

@@ -3,7 +3,7 @@ import { UPGRADE_LIST, upgradeCost } from '../data/upgrades';
 import { buyUpgrade } from '../engine/actions';
 import { deserialize, serialize } from '../engine/save';
 import type { GameState } from '../engine/types';
-import { Panel, fmtNum, fmtTime } from './components';
+import { Icon, Panel, fmtNum, fmtTime } from './components';
 import type { Act } from './useGame';
 
 export function CampTab(props: { state: GameState; act: Act; reset: () => void; load: (s: GameState) => void; save: () => void }) {
@@ -21,7 +21,7 @@ export function CampTab(props: { state: GameState; act: Act; reset: () => void; 
             const cost = upgradeCost(u, lvl);
             return (
               <div class="upgrade">
-                <span class="upgrade-icon">{u.icon}</span>
+                <Icon name={u.icon} color={u.color} class="upgrade-icon" />
                 <div class="grow">
                   <b>{u.name}</b> <span class="muted small">Lv {lvl}/{u.max}</span>
                   <div class="muted small">{u.desc}</div>
@@ -44,6 +44,20 @@ export function CampTab(props: { state: GameState; act: Act; reset: () => void; 
           <li>Items crafted: {fmtNum(state.stats.crafted)}</li>
           <li>Expeditions routed: {state.stats.wipes}</li>
         </ul>
+      </Panel>
+
+      <Panel title="Credits">
+        <p class="small">
+          Icons from{' '}
+          <a href="https://game-icons.net" target="_blank" rel="noopener noreferrer">
+            game-icons.net
+          </a>{' '}
+          by Lorc, Delapouite and contributors, licensed under{' '}
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 3.0
+          </a>
+          .
+        </p>
       </Panel>
 
       <Panel title="Save data">

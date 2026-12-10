@@ -9,12 +9,14 @@
     "build:single": "tsc --noEmit && vite build --mode single",
     "preview": "vite preview",
     "test": "vitest run",
-    "sim": "vite-node scripts/sim.ts"
+    "sim": "vite-node scripts/sim.ts",
+    "icons": "vite-node scripts/build-icons.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"
   },
   "devDependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",

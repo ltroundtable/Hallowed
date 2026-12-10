@@ -49,13 +49,21 @@ src/
   data/       Pure game content: classes, items, enemies, regions (+ POIs), recipes, upgrades
   engine/     Framework-free simulation: state, tick loop, exploration, combat, gathering/crafting, actions, saves
   ui/         Preact components (one per tab) + useGame hook (game loop, autosave, offline catch-up)
+              icons.generated.ts is built by `npm run icons`
 scripts/sim.ts  Balance simulator: a bot plays the game and reports milestone times
+scripts/build-icons.ts  Extracts the game-icons.net icons the game uses
 tests/          Vitest engine tests
 ```
 
 The engine is plain TypeScript: no DOM, a seeded RNG stored in the state, and a fixed-step `tick(state, dt)`. That makes it deterministic, unit-testable, and fast enough to simulate hours of offline play instantly.
 
 Most balance knobs live in `src/data/*` (content) plus a few constants at the top of `engine/explore.ts`, `engine/combat.ts` and `engine/camp.ts`.
+
+## Icons
+
+All icons come from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The credit also appears in the game's Camp tab, and it must stay there.
+
+Each content entry in `src/data` names its icon (e.g. `icon: 'wolf-head'`) plus an optional tint `color`. Interface icons live in `src/ui/uiIcons.ts`. To change one, find a name on game-icons.net (the last part of the icon's URL), put it in the data, and run `npm run icons`. That copies only the icons in use from the `@iconify-json/game-icons` package into `src/ui/icons.generated.ts`, and it fails if a name doesn't exist. A test also checks that nothing referenced is missing.
 
 ## Scripts
 
@@ -66,5 +74,6 @@ Most balance knobs live in `src/data/*` (content) plus a few constants at the to
 | `npm run build:single` | Build a single self-contained `dist-single/index.html` |
 | `npm test` | Run engine tests |
 | `npm run sim -- [hours] [seed]` | Simulate a bot playthrough and print when each guardian falls |
+| `npm run icons` | Regenerate `src/ui/icons.generated.ts` after changing any icon name |
 
 With the current numbers, the simulator bot clears all four regions in roughly 4.5 hours of game time. It plays near-perfectly and checks in every 5 seconds, so a real player will take longer.

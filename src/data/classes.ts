@@ -4,7 +4,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   warrior: {
     id: 'warrior',
     name: 'Warrior',
-    icon: '🛡️',
+    icon: 'visored-helm',
+    color: '#e0a24a',
     desc: 'Sturdy front-liner. Enemies attack warriors far more often. Mines faster.',
     hp: 120,
     atk: 9,
@@ -16,7 +17,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   ranger: {
     id: 'ranger',
     name: 'Ranger',
-    icon: '🏹',
+    icon: 'bow-arrow',
+    color: '#7cc47f',
     desc: 'Quick, precise strikes with a high critical chance. Chops wood and fishes faster.',
     hp: 85,
     atk: 11,
@@ -28,7 +30,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   mage: {
     id: 'mage',
     name: 'Mage',
-    icon: '🔮',
+    icon: 'wizard-staff',
+    color: '#a98be0',
     desc: 'Spells strike every enemy at once. Fragile. Crafts faster.',
     hp: 65,
     atk: 12,
@@ -40,7 +43,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   cleric: {
     id: 'cleric',
     name: 'Cleric',
-    icon: '✨',
+    icon: 'holy-symbol',
+    color: '#f2d479',
     desc: 'Heals the most wounded ally instead of attacking when someone is hurt. Forages faster.',
     hp: 90,
     atk: 7,

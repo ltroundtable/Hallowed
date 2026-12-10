@@ -4,7 +4,7 @@ import { setActivity } from '../engine/actions';
 import { discoveredNodes } from '../engine/selectors';
 import { skillSpeed } from '../engine/state';
 import type { GameState } from '../engine/types';
-import { Panel, fmtNum } from './components';
+import { Icon, Panel, fmtNum } from './components';
 import type { Act } from './useGame';
 
 export function GatherTab(props: { state: GameState; act: Act }) {
@@ -31,7 +31,7 @@ export function GatherTab(props: { state: GameState; act: Act }) {
           return (
             <div class="node-card">
               <div class="node-head">
-                <span class="node-icon">{n.poi.icon}</span>
+                <Icon name={n.poi.icon} color={item.color} class="node-icon" />
                 <div>
                   <b>{n.poi.name}</b>
                   <div class="muted small">
@@ -40,13 +40,13 @@ export function GatherTab(props: { state: GameState; act: Act }) {
                 </div>
               </div>
               <div class="small">
-                {item.icon} {item.name} · have {fmtNum(state.inventory[item.id] ?? 0)}
+                <Icon name={item.icon} color={item.color} /> {item.name} · have {fmtNum(state.inventory[item.id] ?? 0)}
                 {perMin > 0 && <span class="good"> · +{perMin.toFixed(1)}/min</span>}
               </div>
               <div class="workers">
                 {workers.map((m) => (
                   <span class="worker-chip" title="Click to send back to camp" onClick={() => act((s) => setActivity(s, m.id, { type: 'rest' }))}>
-                    {CLASSES[m.classId].icon} {m.name} ✕
+                    <Icon name={CLASSES[m.classId].icon} color={CLASSES[m.classId].color} /> {m.name} ✕
                   </span>
                 ))}
                 {eligible.length > 0 && (

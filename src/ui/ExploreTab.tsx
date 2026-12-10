@@ -7,18 +7,32 @@ import { combatParty } from '../engine/combat';
 import { exploreRate, explorers } from '../engine/explore';
 import { isRegionUnlocked, memberStats } from '../engine/state';
 import type { GameState, PoiDef } from '../engine/types';
-import { Bar, Panel, fmtTime } from './components';
+import { Bar, Icon, Panel, fmtTime } from './components';
+import { UI } from './uiIcons';
+import type { ComponentChildren } from 'preact';
 import type { Act } from './useGame';
 
-function poiSummary(poi: PoiDef): string {
+function poiSummary(poi: PoiDef): ComponentChildren {
   switch (poi.type) {
-    case 'node':
-      return `${ITEMS[poi.node.item].icon} ${ITEMS[poi.node.item].name} · ${poi.node.skill} ${poi.node.level}`;
+    case 'node': {
+      const it = ITEMS[poi.node.item];
+      return (
+        <>
+          <Icon name={it.icon} color={it.color} /> {it.name} · {poi.node.skill} {poi.node.level}
+        </>
+      );
+    }
     case 'recruit':
       return `Recruited ${poi.recruit.name} the ${CLASSES[poi.recruit.classId].name}`;
     case 'cache':
       return 'Treasure claimed';
   }
+}
+
+function poiColor(poi: PoiDef): string {
+  if (poi.type === 'node') return ITEMS[poi.node.item].color ?? '#e8e2d6';
+  if (poi.type === 'recruit') return CLASSES[poi.recruit.classId].color;
+  return '#f2d479';
 }
 
 function CombatView(props: { state: GameState }) {
@@ -35,7 +49,7 @@ function CombatView(props: { state: GameState }) {
             return (
               <div class="unit">
                 <span>
-                  {CLASSES[m.classId].icon} {m.name}
+                  <Icon name={CLASSES[m.classId].icon} color={CLASSES[m.classId].color} /> {m.name}
                 </span>
                 <Bar kind="hp" value={m.hp} max={st.maxHp} label={`${Math.ceil(m.hp)}`} />
               </div>
@@ -47,7 +61,7 @@ function CombatView(props: { state: GameState }) {
           {c.enemies.map((e) => (
             <div class="unit">
               <span>
-                {e.icon} {e.name} <span class="muted small">Lv{e.level}</span>
+                <Icon name={e.icon} color={ENEMIES[e.defId]?.color} /> {e.name} <span class="muted small">Lv{e.level}</span>
               </span>
               <Bar kind="enemy" value={e.hp} max={e.maxHp} label={`${Math.max(0, Math.ceil(e.hp))}`} />
             </div>
@@ -90,7 +104,7 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
               disabled={!unlocked}
               onClick={() => act((s) => setExpeditionRegion(s, r.id))}
             >
-              <span class="region-icon">{unlocked ? r.icon : '🔒'}</span>
+              <Icon name={unlocked ? r.icon : UI.lock} color={unlocked ? r.color : undefined} class="region-icon" />
               <span class="region-name">{unlocked ? r.name : '???'}</span>
               <span class="muted small">Lv {r.level}+</span>
               {unlocked && <Bar value={st.progress} max={100} label={`${Math.floor(st.progress)}%${st.bossDefeated ? ' ✓' : ''}`} />}
@@ -99,7 +113,13 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
         })}
       </div>
 
-      <Panel title={`${region.icon} ${region.name}`}>
+      <Panel
+        title={
+          <>
+            <Icon name={region.icon} color={region.color} /> {region.name}
+          </>
+        }
+      >
         <p class="muted">{region.desc}</p>
         <div class="map-progress">
           <Bar value={rs.progress} max={100} label={`${rs.progress.toFixed(1)}% explored`} />
@@ -110,11 +130,11 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
                 style={{ left: `${p.at}%` }}
                 title={rs.discovered.includes(p.id) ? p.name : '???'}
               >
-                {rs.discovered.includes(p.id) ? p.icon : '?'}
+                <Icon name={rs.discovered.includes(p.id) ? p.icon : UI.unknown} color={rs.discovered.includes(p.id) ? poiColor(p) : undefined} />
               </span>
             ))}
             <span class={`marker boss ${rs.progress >= 100 ? 'found' : ''}`} style={{ left: '100%' }} title={rs.progress >= 100 ? boss.name : '???'}>
-              {rs.progress >= 100 ? boss.icon : '☠'}
+              <Icon name={rs.progress >= 100 ? boss.icon : UI.boss} color={rs.progress >= 100 ? boss.color : undefined} />
             </span>
           </div>
         </div>
@@ -126,12 +146,12 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
             {party.length} explorer{party.length === 1 ? '' : 's'}
             {party.length > 0 && rs.progress < 100 && ` · ${(rate * 60).toFixed(1)}% per minute · ~${fmtTime((100 - rs.progress) / rate)} to fully explore (not counting fights)`}
           </div>
-          {party.length === 0 && <div class="warn small">Set a party member's activity to 🧭 Explore to send them out.</div>}
+          {party.length === 0 && <div class="warn small">Set a party member's activity to Explore to send them out.</div>}
         </div>
 
         {rs.progress >= 100 && !rs.bossDefeated && (
           <div class="boss-box">
-            <span class="boss-icon">{boss.icon}</span>
+            <Icon name={boss.icon} color={boss.color} class="boss-icon" />
             <div>
               <b>{boss.name}</b> <span class="muted small">Lv {region.level + 4}</span>
               <div class="muted small">The region's guardian. Defeat it to open the way onward.</div>
@@ -145,7 +165,11 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
             </button>
           </div>
         )}
-        {rs.bossDefeated && <div class="boss-box done">🏆 {boss.name} defeated.</div>}
+        {rs.bossDefeated && (
+          <div class="boss-box done">
+            <Icon name={UI.trophy} color="#f2d479" class="boss-icon" /> {boss.name} defeated.
+          </div>
+        )}
 
         <CombatView state={state} />
       </Panel>
@@ -156,7 +180,7 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
             const found = rs.discovered.includes(p.id);
             return found ? (
               <li class={`poi poi-${p.type}`}>
-                <span class="poi-icon">{p.icon}</span>
+                <Icon name={p.icon} color={poiColor(p)} class="poi-icon" />
                 <div>
                   <b>{p.name}</b> <span class="muted small">{p.desc}</span>
                   <div class="small">{poiSummary(p)}</div>
@@ -164,7 +188,7 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
               </li>
             ) : (
               <li class="poi unknown">
-                <span class="poi-icon">❔</span>
+                <Icon name={UI.unknown} class="poi-icon" />
                 <div>
                   <b>Unexplored</b> <span class="muted small">Something lies around {p.at}% explored.</span>
                 </div>
