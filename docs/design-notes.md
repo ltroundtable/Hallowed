@@ -201,6 +201,25 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Class level = the average of the hero's six attribute levels, rounded down.** Every 6 attribute levels gained adds 1 class level. This is the hero level the ladder follows.
 - **Every hero starts with all six attributes at 1** (class level 1). Classes instead grant **bonus XP** to their class attributes.
 - **Gear is limited by class.** Each class has allowed gear types; specialisations can expand them.
+- **Level cap: 100** for everything: class level, attribute experience and mastery, and every combat, gathering and crafting skill.
+- **Rebirth is optional.** It basically restarts the game, keeping only mastery levels. So a class can go all the way to level 100.
+
+### Class ladder template
+
+Rewards come at **milestone levels**. Something small on every level may come later, once we see what's left.
+
+Ladder contents (no set levels yet, apart from level 1 and specialisation):
+
+- **Level 1:** class attributes (weights and bonus XP), allowed gear, threat modifier, a starting active ability.
+- **Level 10:** specialisation choice.
+- **Through the ladder:** maybe a second specialisation choice, a specialisation upgrade, more active abilities/spells, some passive abilities/spells.
+- **Capstone** at the top.
+- More rows can be added along the way.
+
+Decided by other things, not the ladder:
+
+- **Reach and triangle class:** by the equipped weapon *(conflicts with the earlier specialisation rule: see questions)*.
+- **Base cooldown reduction:** by attributes (haste).
 
 ### Base classes
 
@@ -217,7 +236,7 @@ One base class leans on each attribute.
 
 ### Specialisations
 
-- A **class ladder feature**: at a set class level, the hero picks a specialisation.
+- A **class ladder feature**: at **class level 10**, the hero picks a specialisation.
 - Specialisations follow **fighting style** (for example weapon and shield, bow, dual wielding, a type of magic) and make the hero better at the style they pick.
 - Two per class, maybe three if it makes sense.
 - A specialisation can expand allowed gear and sets the triangle class.
@@ -246,12 +265,10 @@ One base class leans on each attribute.
 
 ## Open questions
 
-Working on the **class ladder template** first, before filling in any class.
-
-1. **Ladder length:** how many class levels does a base class have before rebirth?
-2. **Specialisation level:** at what class level is the specialisation picked?
-3. **Pacing:** something on every level, or bigger rewards at milestone levels?
-4. **Ladder rows:** confirm the draft row list.
+1. **Triangle class source:** earlier the specialisation set the triangle class (a warlock with a blade stays magic); now the equipped weapon sets it. Which wins?
+2. **Level 100 means every attribute at 100:** since class level is the average of six attributes capped at 100. Intended?
+3. **Second specialisation:** a second choice later (picking another style, or a branch of the first), or only upgrades to the first?
+4. **Milestone layout:** draft one reward every 10 levels (in chat).
 
 ---
 
