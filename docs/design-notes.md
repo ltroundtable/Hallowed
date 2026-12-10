@@ -366,6 +366,7 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
   - **No tag:** normal damage.
 - Example: a skeleton is resistant to piercing, neutral to slashing and weak to bludgeoning.
 - **Heroes get tags too**, mainly through class or specialisation upgrades (and gear).
+- **Two damage types on one attack** (for example a flaming sword): the hit is split **half and half**, each half checked against its own tag. For now.
 - **Tags stack with the triangle modifier** by multiplying: weak and favoured = 2 × 1.15 = 2.3× damage. (Like a double weakness in Pokémon.)
 
 ---
@@ -389,8 +390,11 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 ## Open questions
 
-1. **Next topic:** weapon and armour types?
-2. **Two damage types on one attack:** can an attack carry two damage types (for example a flaming sword: slashing + fire)? If so, how do two tags combine?
+**Order from here:** weapon and armour types → fighting-style gap check → base classes.
+
+1. **Weapon list:** user to describe the weapon types.
+2. **Armour:** user to describe armour types; one armour slot or several (head, chest, legs and so on)?
+3. **Armour weight classes:** light / medium / heavy with trade-offs?
 
 ---
 
