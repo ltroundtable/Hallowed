@@ -219,9 +219,13 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Combat passives**, including party auras.
 - **Skill passives:** perks for exploring, gathering and crafting.
 - **Specialisation:** a choice and an upgrade.
-- **Tactics:** some form of tactics system, inspired by Dragon Age: Origins but probably simpler for an idle game. Being workshopped.
+- **Tactics:** a **priority list** (simpler than Dragon Age: Origins).
+  - Each hero has an ordered list of their abilities, each with one condition picked from a short menu (for example "Heal: ally below 50%", "Taunt: an ally is being attacked"). The hero uses the first one whose condition is met.
+  - Every class comes with sensible default tactics, so players never have to touch them.
+  - The **ladder unlocks more slots**: a seasoned fighter has more combat knowledge to draw on.
+  - A few **party orders** as well (party-wide instructions). Which ones is still open.
 - **Capstone**, and possibly a capstone upgrade.
-- **Class skill strengths:** each class is better at a few skills. Examples: an Initiate is better at enchanting than a Squire; a Scout is better at hunting or thieving. (Enchanting, hunting and thieving are future skills.)
+- **Class skill strengths:** each class is better at a few skills. They **start small and grow** through skill passives along the ladder. Examples: an Initiate is better at enchanting than a Squire; a Scout is better at hunting or thieving. (Enchanting, hunting and thieving are future skills.)
 
 **Draft milestone layout** (from earlier; to theorycraft once the blueprint is settled):
 
@@ -295,11 +299,10 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Tactics depth:** presets, a short priority list, or full Dragon Age-style rules? (Options in chat.)
-2. **What the ladder unlocks for tactics:** slots, conditions, or both?
-3. **Per hero or party-wide:** are tactics set per hero, with any party-wide orders (like a focus target)?
-4. **Class skill strengths:** fixed from level 1, or growing along the ladder through skill passives?
-5. **Combat level split:** 60% class level, 40% attribute average. Right balance?
+1. **Party orders:** which orders, and are they unlocked or available from the start?
+2. **Slot counts:** how many tactic slots at level 1, and how many at most?
+3. **Condition menu:** are all conditions available from the start (since the ladder unlocks slots, not conditions)?
+4. **Combat level split:** 60% class level, 40% attribute average. Right balance?
 
 ---
 
