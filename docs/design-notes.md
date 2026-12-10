@@ -214,24 +214,17 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 **Blueprint contents** (what goes on every ladder; where each sits comes later):
 
-- **Level 1:** class attributes (weights and bonus XP), allowed gear, threat modifier, first active ability.
-- **Active abilities/spells.**
-- **Combat passives**, including party auras.
-- **Skill passives:** perks for exploring, gathering and crafting.
-- **Specialisation:** a choice and an upgrade.
-- **Tactics:** a **priority list** (simpler than Dragon Age: Origins).
-  - Each hero has an ordered list of their abilities, each with one condition picked from a short menu (for example "Heal: ally below 50%", "Taunt: an ally is being attacked"). The hero uses the first one whose condition is met.
-  - Every class comes with sensible default tactics, so players never have to touch them.
-  - **Slots:** 2 at level 1, rising to 10 through the ladder. A seasoned fighter has more combat knowledge to draw on.
-  - **Conditions:** heroes start with a set of basic conditions. More unlock through progress and achievements, not the ladder.
-  - **Party orders** (party-wide instructions), all available from the start:
-    - **Focus target:** everyone attacks a chosen enemy type first (for example casters, or the weakest).
-    - **Protect:** heroes guard a chosen ally, such as the healer.
-    - **Retreat:** pull back when a condition is met (the tank goes down, average HP drops below a set point).
-    - **Hold back:** save big cooldowns for elites and bosses.
-    - More orders unlock through progress and achievements.
-- **Capstone**, and possibly a capstone upgrade.
-- **Class skill strengths:** each class is better at a few skills. They **start small and grow** through skill passives along the ladder. Examples: an Initiate is better at enchanting than a Squire; a Scout is better at hunting or thieving. (Enchanting, hunting and thieving are future skills.)
+- **Level 1:** class attributes (weights and bonus XP), allowed gear, threat modifier.
+- **Signature mechanic:** one per class. Either it is the level 1 active, or it replaces it and active 1 moves later.
+- **Actives:** four per class. Each gets an **upgrade choice** (pick one of the options) **10 levels after** the active is gained.
+- **Combat passives:** three per class (party auras count here), plus **one choice to upgrade one of them**.
+- **Skill passives:** two or three, for exploring, gathering and crafting. They **upgrade automatically**, with no choices. They also grow the class's skill strengths.
+- **Specialisation:** the hero's style of fighting.
+  - Mostly built around weapons or schools of magic. Some revolve around armour, shields, threat or holding enemies.
+  - Preferred: **two specialisation choices and one upgrade**. Fallback: one choice and one upgrade.
+- **Tactics:** slots unlock as the hero levels (2 at level 1, up to 10).
+- **Capstone:** a **mid-ladder capstone** and a **capstone upgrade**.
+- **Class skill strengths:** each class is better at a few skills (for example an Initiate at enchanting, a Scout at hunting or thieving). They start small and grow through the skill passives. (Enchanting, hunting and thieving are future skills.)
 
 **Draft milestone layout** (from earlier; to theorycraft once the blueprint is settled):
 
@@ -306,7 +299,11 @@ One base class leans on each attribute.
 
 ## Open questions
 
-None right now. Next: place the blueprint items on the ladder.
+1. **Signature mechanic:** is it the level 1 active, or separate, with active 1 moving later?
+2. **Two specialisation choices:** two picks at different levels (for example a weapon style, then an armour/threat style), or one pick between two options?
+3. **Skill passive upgrades:** do they upgrade at set milestones, or scale smoothly with level?
+4. **Capstone levels:** mid capstone around 50 and the upgrade at 100?
+5. **Spacing:** the blueprint has roughly 18–20 milestone rewards plus 8 tactic slots, more than one every 10 levels allows. Every 5 levels, or several rewards on the same level?
 
 ---
 
