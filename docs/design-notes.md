@@ -322,8 +322,8 @@ One base class leans on each attribute.
 | **Radiant** | Light magic |
 | **Shadowed** | Dark magic |
 | **Telekinesis** | Psychic magic (probably class-based) |
-| **Evasive** *(name to confirm)* | Dodging hits |
-| **Mending** *(name to confirm)* | Pure healing |
+| **Evasive** | Dodging hits |
+| **Mending** | Pure healing |
 
 ### Mechanics
 
@@ -348,23 +348,31 @@ Each specialisation gives **one rule that changes how the hero fights**. The upg
 | Radiant | Heals and smites; cleanses debuffs. | Overhealing becomes shields. |
 | Shadowed | Drains life and lays curses. Fear is a mental debuff (resisted by tenacity's Charisma half). | Curses spread to nearby enemies. |
 | Telekinesis | Control: shoves enemies out of holds, confuses them into hitting each other, toys with threat. | Briefly takes over an enemy's mind. |
-| Evasive | *Draft:* each dodge sets up a quick counter-attack; hard to pin, so it draws less threat. | Several dodges in a row guarantee a crit. |
-| Mending | *Draft:* heals leave lingering regeneration; can revive a downed ally once per fight. | Heals also remove a debuff. |
+| Evasive | Each dodge sets up a quick counter-attack; hard to pin, so it draws less threat. | Several dodges in a row guarantee a crit. |
+| Mending | Heals leave lingering regeneration; can revive a downed ally once per fight. | Heals also remove a debuff. |
 
 The four defensive styles are separated as: **Taunting** makes enemies want you; **Protection** gets between enemies and allies; **Shielded** stops hits outright; **Defensive** survives the hits that land.
 
-### Elemental tags
+### Damage tags
 
 - Magic attacks go against magic resistance as usual. No separate rating per element.
-- Combatants can carry simple tags per element, applied **after** the normal damage calculation:
-  - **Resistant to X:** half damage.
-  - **Immune to Y:** no damage.
-  - **Weak to Z:** double damage.
+- **Damage types:**
+  - **Physical:** bludgeoning, piercing, slashing (D&D-style).
+  - **Magical:** earth, water, air, fire, light, dark, psychic.
+- Combatants can carry simple tags per damage type, applied **after** the normal damage calculation:
+  - **Resistant:** half damage.
+  - **Immune:** no damage.
+  - **Weak:** double damage.
   - **No tag:** normal damage.
+- Example: a skeleton is resistant to piercing, neutral to slashing and weak to bludgeoning.
+- **Heroes get tags too**, mainly through class or specialisation upgrades (and gear).
+- **Tags stack with the triangle modifier** by multiplying: weak and favoured = 2 × 1.15 = 2.3× damage. (Like a double weakness in Pokémon.)
 
 ---
 
 ## Parked
+
+- **Fighting style gaps.** Come back and look for missing specialisations once weapon and armour types are worked out.
 
 - **Weapon types.** Every type plays differently. Specific weapons get designed later.
 - **Morale.** Ideas so far:
@@ -381,10 +389,8 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 ## Open questions
 
-1. **New styles:** names (Evasive, Mending) and draft mechanics OK?
-2. **Physical tags:** do tags also cover physical damage (for example skeletons resisting arrows), or elements only?
-3. **Heroes and tags:** can heroes get tags too, from gear or specialisations (for example fire-resistant armour)?
-4. **Stacking with the triangle:** tags multiply with the ±15% triangle modifier (weak and favoured = ×2 × 1.15)?
+1. **Next topic:** weapon and armour types?
+2. **Two damage types on one attack:** can an attack carry two damage types (for example a flaming sword: slashing + fire)? If so, how do two tags combine?
 
 ---
 
