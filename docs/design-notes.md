@@ -169,9 +169,13 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - **Holding attackers.** Each melee fighter can hold a limited number of melee attackers: one to start, raised to two or three by tank armour and skills. Anyone beyond the limit is free to go after ranged targets.
   - An enemy that slips through draws more threat from the ranged heroes and melee damage dealers, so they turn on it.
 - **Combat triangle (rock, paper, scissors):** melee beats ranged, ranged beats magic, magic beats melee.
-  - In a favoured matchup you **deal more damage and take less**. In an unfavoured one you deal less and take more. Example: a melee fighter takes more damage from magic and less from ranged.
+  - **15% to start.** A hit from the favoured side does +15% damage; a hit from the unfavoured side does −15%. One modifier per hit, so "deal more, take less" is the same rule seen from both sides. Tune in playtesting.
+  - Example: a melee fighter takes more damage from magic and less from ranged.
   - Each style has natural strengths, weaknesses and targets it tends to focus.
-  - **Triangle class is separate from attack reach.** The class build sets the triangle class: a warlock with a blade is still magic; a rogue with a bow is ranged. A paladin could be melee or magic depending on build.
+  - **Two separate tags per combatant:**
+    - **Attack reach** (melee or ranged attacks) decides holding and whether a fighter makes melee-level or ranged-level threat.
+    - **Triangle class** (melee, ranged or magic) decides the damage matchups. It comes from the class's **specialisation**, not the weapon: a warlock with a blade is still magic and gets held by tanks; a rogue with a bow is ranged.
+  - **Specialisations.** Each class has specialisation choices, and the specialisation sets the triangle class. A paladin could specialise into melee or magic.
   - Healing and support count as **magic** for now. Watch healers and supports in playtesting.
 - **Picking a target:** a weighted pick from each combatant's tracker. The top target is most likely, but others can be chosen.
 - Classes and equipment will mean revisiting threat and combat automation often as each section is built.
@@ -196,7 +200,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
-- **Classes.** Class weights, Holy's two class options, which classes use Charisma.
+- **Classes.** Class weights, specialisation choices for each class, Holy's two class options, which classes use Charisma.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
 
@@ -204,9 +208,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 ## Open questions
 
-1. **Two axes:** attack reach (melee or ranged attacks) drives holding and the melee-vs-ranged threat difference; triangle class drives damage matchups. Is that the split?
-2. **Hybrid builds:** what sets a hybrid class's triangle class (for example a paladin): a chosen specialisation, the weapon, or the main attribute?
-3. **Triangle strength:** starting size of the bonus and penalty (for example 20%), to tune in playtesting.
+None right now.
 
 ---
 
