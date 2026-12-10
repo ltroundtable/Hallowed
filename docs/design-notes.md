@@ -198,10 +198,13 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 - Develop each class on its own first, then assign its class attributes. Don't build classes around attributes.
 - Build one **class ladder** template: what a class starts with at level 1 and what it gains as it levels. Then fill in the ladder for each class.
 - Start with the **base classes**. Rebirth classes come later, when we playtest rebirth.
-- **Two levels (proposed):**
+- **Two levels:**
   - **Class level** has its own experience track. The ladder follows class level.
-  - **Combat level** is the average of the six attributes and shows how strong the hero is in combat.
-  - This replaces the earlier idea of class level as a weighted attribute average (main attribute ×2, others ×0.8), which still made level 100 need every attribute at 100.
+    - Class XP is a share of all the attribute XP the hero earns, with extra for the class's main attribute. Starting numbers (to tune): every attribute XP point gives 1 class XP; main-attribute XP gives 1.5.
+    - Class level resets on rebirth. Whether classes have mastery is undecided.
+  - **Combat level** shows how strong the hero is in a fight. It blends class level and the average of the six attributes, with class level counting more.
+    - Formula: combat level = 0.6 × class level + 0.4 × attribute average, rounded down. Both run 1–100, so combat level does too.
+    - Examples: a new hero (class 1, attributes 1) = 1. Class 50, attributes averaging 30 = 42. Class 100, attributes averaging 60 = 84.
 - **Every hero starts with all six attributes at 1** (class level 1). Classes instead grant **bonus XP** to their class attributes.
 - **Gear is limited by class.** Each class has allowed gear types; specialisations can expand them.
 - **Level cap: 100** for everything: class level, attribute experience and mastery, and every combat, gathering and crafting skill.
@@ -226,7 +229,7 @@ Rewards come at **milestone levels**. Something small on every level may come la
 | 100 | Capstone |
 
 - A passive always comes before the second active.
-- **Being considered:** a milder capstone at level 50 with the ladder shifted to fit, and a capstone upgrade at 100.
+- **Idea for later:** a mid-point capstone around level 50, alongside the capstone at 100. To theorycraft once the rest is settled; the ladder itself stays 1–100.
 - **One specialisation upgrade** is wanted. A second specialisation choice waits until we see how specialisations play.
 - More rows can be added along the way.
 
@@ -279,10 +282,7 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Class XP source:** what earns class XP?
-2. **Combat level:** plain average of the six attributes, or weighted by class?
-3. **Ladder shape:** keep the ladder to 100 with the capstone at 100, or a milder capstone at 50 and a capstone upgrade at 100?
-4. **Class level and rebirth:** does class level have mastery too, and does class XP reset on rebirth?
+1. **Combat level split:** 60% class level, 40% attribute average. Right balance?
 
 ---
 
