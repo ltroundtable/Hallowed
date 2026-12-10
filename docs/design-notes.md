@@ -308,8 +308,12 @@ One base class leans on each attribute.
 
 ## Open questions
 
-1. **Specialisation options:** how many specialisations does each class offer to choose from at level 10?
-2. **Second specialisation upgrade:** does the second specialisation ever get an upgrade (maybe a later system), or is the first the only one upgraded?
+Next topic: **specialisations**.
+
+1. **Shared pool or class lists:** do specialisations come from one pool of fighting styles that several classes can reach, or does each class have its own list?
+2. **Specialisation options:** how many does each class offer at level 10? (Two, maybe three.)
+3. **Second specialisation upgrade:** is the first specialisation the only one ever upgraded?
+4. **Triangle class:** does each specialisation set exactly one triangle class?
 
 ---
 
