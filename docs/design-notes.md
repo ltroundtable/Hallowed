@@ -50,39 +50,40 @@ Renamed along the way: Agility → Dexterity, Vitality → Endurance, Perception
 
 ## Combat stats: settled (some splits may be readjusted)
 
-Some stats come from a main attribute plus a minor one. The starting split is ⅔ / ⅓, to be tuned in playtesting; some stats may get their own mix.
+Some stats come from two attributes. The default split is ⅔ / ⅓; some stats have their own mix. All numbers get tuned in playtesting.
 
-| Combat stat | Main | Minor |
-| --- | --- | --- |
-| Physical damage | Strength / Dexterity, by class + weapon weights | — |
-| Physical attack speed | Dexterity | — |
-| Critical strike chance | Awareness | — |
-| Critical strike damage | Strength | — |
-| Armour pen | Strength | — |
-| HP | Endurance | — |
-| HP regen | Endurance | — |
-| Tenacity | Endurance | Charisma *(open: see questions)* |
-| Magical attack power | Intellect | — |
-| Magic pen | Awareness | Intellect |
-| Magic resistance | Endurance | Intellect |
-| Evasion | Dexterity | Awareness |
-| Accuracy | Awareness | Dexterity |
-| Armour | Gear | — |
-| Cooldowns | Class and gear | — |
+| Combat stat | Attributes |
+| --- | --- |
+| Physical damage | Strength / Dexterity, by class + weapon weights |
+| Physical attack speed | Dexterity |
+| Critical strike chance | Awareness ⅔, Dexterity ⅓ |
+| Critical strike damage | Strength |
+| Armour pen | Strength ⅔, Dexterity ⅓ |
+| HP | Endurance |
+| HP regen | Endurance |
+| Tenacity | Endurance ½, Charisma ½ (one combined stat) |
+| Haste | Dexterity ½, Intellect ½ *(open: what it speeds up)* |
+| Magical attack power | Intellect |
+| Magic pen | Awareness ⅔, Intellect ⅓ |
+| Magic resistance | Endurance ⅔, Intellect ⅓ |
+| Evasion | Dexterity ⅔, Awareness ⅓ |
+| Accuracy | Awareness ⅔, Dexterity ⅓ |
+| Armour | Gear |
+| Cooldowns | Class and gear (haste may also apply: see questions) |
 
 - **No mana.** Spells and abilities run on cooldowns.
 - **Physical vs magical damage.** Armour reduces physical damage and magic resistance reduces magical damage.
 - **Armour** comes from gear. **Magic resistance** comes mostly from gear, plus the attributes above.
-- **Tenacity** resists debuffs. Charisma's part is a strong will against mental debuffs.
+- **Tenacity** resists all debuffs. Endurance is a hardy body; Charisma is a strong will against mental debuffs.
 
 ### Attribute summary
 
-- **Strength:** physical damage, crit damage, armour pen.
-- **Dexterity:** physical damage, attack speed, evasion, some accuracy.
-- **Endurance:** HP, HP regen, tenacity, most magic resistance.
-- **Intellect:** magical attack power, some magic resistance and magic pen.
-- **Awareness:** crit chance, accuracy, most magic pen, some evasion.
-- **Charisma:** some tenacity. Otherwise social, unless a class uses it.
+- **Strength:** physical damage, crit damage, most armour pen.
+- **Dexterity:** physical damage, attack speed, most evasion, half of haste, some crit chance, armour pen and accuracy.
+- **Endurance:** HP, HP regen, half of tenacity, most magic resistance.
+- **Intellect:** magical attack power, half of haste, some magic resistance and magic pen.
+- **Awareness:** most crit chance, accuracy and magic pen, some evasion.
+- **Charisma:** half of tenacity. Otherwise social, unless a class uses it.
 
 ---
 
@@ -146,8 +147,7 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ## Open questions
 
-1. **Tenacity:** should Charisma be the minor part of one tenacity stat, or should tenacity split into physical (Endurance) and mental (Charisma) resistance?
-2. **Combined-stat splits:** which stats should move away from the ⅔ / ⅓ split?
+1. **Haste:** what does it speed up? Cooldowns for all abilities and spells, cast speed, or both? Does it overlap with attack speed (Dexterity)?
 
 ---
 
