@@ -545,17 +545,17 @@ Family idea: crossbows have **high base damage but low attribute scaling (under 
 
 - **Hand crossbow** can go in the off hand beside a melee weapon. Reach still comes from the main-hand weapon.
 
-### Launchers: draft (list drafted by Claude)
+### Launchers (agreed)
 
 Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (slings) and **crowd control** (blowgun). Bows stay the main ranged family.
 
 | Launcher | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sling | One, ranged, **common?** | Bludgeoning | Low–medium | Normal | STR 40 / DEX 60 (100%) | **Cracking shot:** crits interrupt casts. |
+| Sling | One, ranged, **common** | Bludgeoning | Low–medium | Normal | STR 40 / DEX 60 (100%) | **Cracking shot:** crits interrupt casts. |
 | Staff sling | Two, ranged | Bludgeoning | Medium–high | Slow | STR 70 / DEX 50 (120%) | **Splash:** each hit also strikes a second enemy for half damage. |
 | Blowgun | Two, ranged | Piercing | Very low | Fast | DEX 100 (100%) | **Sleep dart:** every few shots puts an enemy to sleep until something hits it. |
 
-Possible special ammo (one or two): clay fire pots for slings, venom darts for blowguns.
+- **Special ammo:** clay fire pots for slings (fire damage that splashes); venom darts for blowguns (poison that also reduces healing on the target).
 
 ### Armour
 
@@ -592,9 +592,9 @@ Possible special ammo (one or two): clay fire pots for slings, venom darts for b
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Launcher list:** sling, staff sling, blowgun OK?
-2. **Sling common?**
-3. **Launcher special ammo:** fire pots and venom darts, or others?
+1. **Casting weapon stat sheet** for staffs and implements (draft in chat).
+2. **Caster basic attack:** what does a caster do between spells?
+3. **Staff list:** user to describe.
 
 ---
 
