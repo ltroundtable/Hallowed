@@ -439,10 +439,35 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
 - **Crafting:** cooking, woodworking, leatherworking, smithing, tailoring, alchemy, jewelcrafting, engineering, enchanting, construction.
 - **Other:** astrology (studying the planets and constellations), exploring.
 
-**Draft attribute for each skill:**
+**Attribute for each skill** (one each for now; the backup is a possible second attribute if we ever let skills feed two):
 
-| Attribute | Skills |
-| --- | --- |
+| Skill | Attribute | Backup |
+| --- | --- | --- |
+| Woodcutting | Strength | Endurance |
+| Mining | Strength | Endurance |
+| Smithing | Strength | Endurance |
+| Salvaging | Strength | Dexterity |
+| Thieving | Dexterity | Awareness |
+| Woodworking | Dexterity | Strength |
+| Leatherworking | Dexterity | Strength |
+| Tailoring | Dexterity | Charisma |
+| Fishing | Endurance | Awareness |
+| Farming | Endurance | Strength |
+| Construction | Endurance | Strength |
+| Siphoning | Intellect | Awareness |
+| Alchemy | Intellect | Awareness |
+| Engineering | Intellect | Dexterity |
+| Enchanting | Intellect | Charisma |
+| Archeology | Intellect | Awareness |
+| Foraging | Awareness | Endurance |
+| Hunting | Awareness | Dexterity |
+| Exploring | Awareness | Endurance |
+| Jewelcrafting | Awareness | Dexterity |
+| Astrology | Awareness | Intellect |
+| Husbandry | Charisma | Endurance |
+| Cooking | Charisma | Awareness |
+
+--- | --- |
 | Strength | Woodcutting, mining, smithing, salvaging |
 | Dexterity | Thieving, woodworking, leatherworking, tailoring |
 | Endurance | Fishing, farming, construction |
@@ -742,6 +767,7 @@ Named types with a trait each, so light-armour classes don't all wear the same r
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
 - **Combat training map.** Everything in combat trains an attribute, from attacking to dodging. Map which action trains what after equipment.
+- **Charisma outside combat.** Ideas: better shop prices; a set of general skills tied to each attribute (would expand Charisma a lot, but adds many smaller skills to track). Back burner.
 - **Achievements and progress unlocks.** Unlock extra tactic conditions and party orders. Not designed yet.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
@@ -750,11 +776,9 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: skills, then the next base class.**
+**Now: base classes.** Squire done.
 
-1. **One attribute per skill**, or can some skills feed two?
-2. **Skill → attribute draft:** what to move?
-3. **Charisma** has only two skills. Add a social skill (for example trading or performance), or leave Charisma to town social situations later?
+1. **Next class:** Scout?
 
 ---
 
