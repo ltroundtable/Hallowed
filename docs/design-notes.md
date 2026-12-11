@@ -485,6 +485,20 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 - The gonfalon is a holy banner. Its aura is not tied to morale.
 
+### Fist weapons: draft
+
+Drafted as a pair worn on both hands (see questions).
+
+| Fist weapon | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hand wraps | Both (pair), **common?** | Bludgeoning | Very low | Very fast | STR 40 / DEX 60 (100%) | **Flow:** every fourth hit strikes twice. |
+| Brass knuckles | Both (pair) | Bludgeoning | Low | Fast | STR 70 / DEX 30 (100%) | **Haymaker:** crits knock the enemy down. |
+| Cestus | Both (pair) | Bludgeoning | Low–medium | Normal | STR 60 / DEX 40 (100%) | **Guarded fists:** blocks some melee hits, like a small shield. |
+| Claws | Both (pair) | Slashing | Low | Very fast | STR 20 / DEX 80 (100%) | **Frenzy:** attacks come faster while the wielder is below half HP. |
+| Katar | Both (pair) | Piercing | Low–medium | Fast | STR 40 / DEX 60 (100%) | **Split blade:** crits strike twice. |
+
+Suggested additions (to confirm): Spiked gauntlets, Spirit wraps.
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -520,8 +534,9 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Gonfalon:** piercing attack with Charisma weights and the Rallying standard aura OK?
-2. **Next family:** fist weapons.
+1. **Fist weapon hands:** a pair on both hands (one item), or one per hand so they can be mixed?
+2. **Hand wraps:** common, like club and dagger?
+3. **Suggested fist weapons:** spiked gauntlets, spirit wraps?
 
 ---
 
