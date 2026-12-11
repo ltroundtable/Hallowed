@@ -404,7 +404,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Sword | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
 | Shortsword | One | Piercing | Low | Fast | STR 40 / DEX 60 (100%) | **Light:** strikes at full speed in the off hand. |
-| Longsword | One or two | Slashing | Medium | Normal | One hand: STR 60 / DEX 40 (100%). Two hands: STR 80 / DEX 40 (120%), a little slower. | **Versatile:** switches grip depending on whether the off hand is free. |
+| Longsword | One or two, **versatile** | Slashing | Medium | Normal | One hand: STR 60 / DEX 40 (100%). Two hands: STR 80 / DEX 40 (120%), a little slower. | **Measured:** every few swings can't be dodged. |
 | Broadsword | One | Slashing | High for one hand | Slow | STR 90 / DEX 20 (110%) | **Wide blade:** its hits can't be parried. |
 | Greatsword | Two | Slashing | High | Slow | STR 100 / DEX 30 (130%) | **Sweep:** every third swing hits all enemies engaging the wielder. |
 | Rapier | One | Piercing | Low–medium | Fast | STR 20 / DEX 80 (100%) | **Precise:** its crits ignore armour. |
@@ -412,7 +412,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Estoc | Two | Piercing | Medium–high | Slow | STR 70 / DEX 50 (120%) | **Armour-breaker:** ignores the armour of heavy-armoured targets. |
 | Runeblade | One | Half slashing, half an element (set by its rune) | Medium | Normal | STR 40 / INT 60 (100%) | **Spell-channel:** each hit shortens the wielder's spell cooldowns a little. |
 
-- **Grip toggle:** weapons that can be held in one or two hands (Versatile) have a toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
+- **Versatile** is a weapon property (like thrown and common), not a trait. Versatile weapons have a grip toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
 - Runeblade: the slashing half goes against armour, the element half against magic resistance.
 
 ### Knives (agreed)
@@ -440,7 +440,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Handaxe | One | Slashing | Low–medium | Normal | STR 60 / DEX 40 (100%) | **Notch:** repeated hits on the same target wear its armour down; resets when switching target. |
 | Throwing axe | One, thrown (ranged) | Slashing | Medium | Slow | STR 70 / DEX 50 (120%) | **Tomahawk:** thrown hits stagger, interrupting casts. |
 | Bearded axe | One | Slashing | Medium | Normal | STR 70 / DEX 30 (100%) | **Hook:** drags a shield aside; the next hit on that enemy can't be blocked. |
-| Battleaxe | One or two | Slashing | Medium–high | Slow | One hand: STR 80 / DEX 20 (100%). Two hands: STR 100 / DEX 20 (120%), a little slower. | **Versatile:** grip toggle. |
+| Battleaxe | One or two, **versatile** | Slashing | Medium–high | Slow | One hand: STR 80 / DEX 20 (100%). Two hands: STR 100 / DEX 20 (120%), a little slower. | **Cleave-through:** a kill carries leftover damage into the next enemy. |
 | Greataxe | Two | Slashing | Very high | Very slow | STR 120 / DEX 20 (140%) | **Rampage:** killing an enemy makes the next swing come at once. |
 | Double axe | Two | Slashing | Medium per strike | Slow | STR 100 / DEX 30 (130%) | **Twin blades:** every swing strikes twice at reduced damage. |
 | War pick | One | Piercing | Medium | Normal | STR 80 / DEX 20 (100%) | **Puncture:** hits on armoured enemies leave a bleed that ignores armour. |
@@ -466,24 +466,24 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Maul | Two | Bludgeoning | Very high | Very slow | STR 120 / DEX 10 (130%) | **Earthshaker:** every few swings knocks down every enemy engaging the wielder. |
 
 - **Common** is a weapon property (like thrown), not a trait: every class can use common weapons regardless of gear limits. Club and dagger so far; more may get it.
-- **Morningstar exception:** uses whichever of its two types the target is weaker to, instead of splitting the hit.
+- **Morningstar rule:** uses whichever of its two types the target is weaker to, instead of splitting the hit. The halberd uses it too.
 - **Holy pair:** ceremonial mace (Awareness, reading the signs) and sceptre (Charisma, communing).
 - Bo staff stays in bludgeons; the staffs family is for magic staves.
 
-### Polearms: draft
+### Polearms (agreed)
 
 | Polearm | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
-| Spear | One or two | Piercing | Medium | Normal | One hand: STR 50 / DEX 50 (100%). Two hands: STR 60 / DEX 60 (120%). | **Reach:** can attack enemies engaging any ally, not only its own attackers. *(Versatile grip; see questions.)* |
+| Spear | One or two, **versatile** | Piercing | Medium | Normal | One hand: STR 50 / DEX 50 (100%). Two hands: STR 60 / DEX 60 (120%). | **Reach:** can attack enemies engaging any ally, not only its own attackers. |
 | Javelin | One, thrown (ranged) | Piercing | Medium | Slow | STR 60 / DEX 60 (120%) | **Pin:** hits stop the enemy switching targets for a moment. |
 | Trident | One | Piercing | Medium | Normal | STR 50 / DEX 50 (100%) | **Skewer:** double damage against slowed enemies. |
 | Glaive | Two | Slashing | Medium–high | Normal | STR 70 / DEX 50 (120%) | **Long sweep:** each hit also strikes one enemy engaging an ally. |
 | Scythe | Two | Slashing | High | Slow | STR 70 / DEX 50 (120%) | **Reap:** kills restore some of the wielder's HP. |
 | Pike | Two | Piercing | High | Slow | STR 80 / DEX 40 (120%) | **Wall of points:** holds one extra melee attacker. |
-| Halberd | Two | Half slashing, half piercing | High | Slow | STR 100 / DEX 30 (130%) | **Hook and pull:** drags a ranged enemy into melee with the wielder. |
-| Gonfalon | Two | None (no attacks) | — | — | *To decide* | **Banner:** makes no attacks; grants the party an aura instead. |
+| Halberd | Two | Slashing or piercing (whichever hurts more) | High | Slow | STR 100 / DEX 30 (130%) | **Hook and pull:** drags a ranged enemy into melee with the wielder. |
+| Gonfalon | Two | Piercing | Low–medium | Slow | STR 30 / CHA 80 (110%) | **Rallying standard (aura):** debuffs on allies wear off faster. |
 
-Suggested additions (to confirm): Partisan, Boar spear.
+- The gonfalon is a holy banner. Its aura is not tied to morale.
 
 ### Armour
 
@@ -520,10 +520,8 @@ Suggested additions (to confirm): Partisan, Boar spear.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Gonfalon:** which aura (home for morale?), which attribute weights, and how it trains attributes without attacking?
-2. **Versatile as a property:** make the grip toggle a property like thrown and common, freeing a trait slot for longsword, battleaxe and spear?
-3. **Halberd damage:** half-and-half split, or a morningstar-style "whichever hurts more"?
-4. **Suggested polearms:** partisan, boar spear?
+1. **Gonfalon:** piercing attack with Charisma weights and the Rallying standard aura OK?
+2. **Next family:** fist weapons.
 
 ---
 
