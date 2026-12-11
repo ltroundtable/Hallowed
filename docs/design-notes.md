@@ -470,6 +470,21 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 - **Holy pair:** ceremonial mace (Awareness, reading the signs) and sceptre (Charisma, communing).
 - Bo staff stays in bludgeons; the staffs family is for magic staves.
 
+### Polearms: draft
+
+| Polearm | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Spear | One or two | Piercing | Medium | Normal | One hand: STR 50 / DEX 50 (100%). Two hands: STR 60 / DEX 60 (120%). | **Reach:** can attack enemies engaging any ally, not only its own attackers. *(Versatile grip; see questions.)* |
+| Javelin | One, thrown (ranged) | Piercing | Medium | Slow | STR 60 / DEX 60 (120%) | **Pin:** hits stop the enemy switching targets for a moment. |
+| Trident | One | Piercing | Medium | Normal | STR 50 / DEX 50 (100%) | **Skewer:** double damage against slowed enemies. |
+| Glaive | Two | Slashing | Medium–high | Normal | STR 70 / DEX 50 (120%) | **Long sweep:** each hit also strikes one enemy engaging an ally. |
+| Scythe | Two | Slashing | High | Slow | STR 70 / DEX 50 (120%) | **Reap:** kills restore some of the wielder's HP. |
+| Pike | Two | Piercing | High | Slow | STR 80 / DEX 40 (120%) | **Wall of points:** holds one extra melee attacker. |
+| Halberd | Two | Half slashing, half piercing | High | Slow | STR 100 / DEX 30 (130%) | **Hook and pull:** drags a ranged enemy into melee with the wielder. |
+| Gonfalon | Two | None (no attacks) | — | — | *To decide* | **Banner:** makes no attacks; grants the party an aura instead. |
+
+Suggested additions (to confirm): Partisan, Boar spear.
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -505,8 +520,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **New bludgeon details:** club's new trait (Clobber), sceptre, nunchaku OK?
-2. **Next family:** polearms.
+1. **Gonfalon:** which aura (home for morale?), which attribute weights, and how it trains attributes without attacking?
+2. **Versatile as a property:** make the grip toggle a property like thrown and common, freeing a trait slot for longsword, battleaxe and spear?
+3. **Halberd damage:** half-and-half split, or a morningstar-style "whichever hurts more"?
+4. **Suggested polearms:** partisan, boar spear?
 
 ---
 
