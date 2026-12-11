@@ -278,21 +278,50 @@ One base class leans on each attribute.
 | Awareness | **Acolyte** | A magic user learning the fundamentals of healing and aiding allies. |
 | Charisma | **Songweaver** | Casts through instruments or singing: damage, heal, buff or debuff as the moment calls for. |
 
-### Squire: in progress
+### Squire: draft ladder
 
-| Ladder item | Squire |
+**Identity: the weapon master.** Fights with more weapon families than anyone, and switches weapons mid-fight to hit whatever the enemy is weak to.
+
+**Level 1**
+
+| Item | Draft |
 | --- | --- |
-| Concept | The generic fighter/warrior. Focuses on weapons, mainly melee. |
 | Main attribute | Strength |
-| Class attribute weights and bonus XP | *Open* |
-| Allowed gear (weapon families, armour weight) | *Open* |
-| Threat modifier | *Open* |
-| Signature mechanic | *Open* |
-| Actives 1–4 (+ upgrade choices) | *Open* |
-| Combat passives 1–3 (+ one upgrade choice) | *Open* |
-| Skill passives 1–3 and skill strengths | *Open* |
-| Specialisation options | *Open* |
-| Capstone (75) and upgrade (100) | *Open* |
+| Class attribute weights | STR 100% |
+| Bonus XP | Strength +25%, Endurance +10% |
+| Allowed weapons | Swords, axes, bludgeons, polearms, knives, shields (thrown weapons in those families included) |
+| Allowed armour | Medium and heavy |
+| Threat modifier | Normal. High Charisma raises it (a squire who stands out draws the eye). |
+| Signature mechanic | **Arsenal:** carries a second weapon set and can swap mid-fight. Swaps are set through tactics (for example "enemy weak to bludgeoning → swap to the mace"). |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Power Strike:** a heavy blow for 150% weapon damage. |
+| 10 | Specialisation 1 | Choose from Heavy Weapons, Duelist or Lancer. |
+| 15 | Active 1 upgrade (pick one) | **Crushing:** also wears down the target's armour for a while. **Swift:** shorter wind-up and cooldown. |
+| 20 | Combat passive 1 | **Shoulder to Shoulder (aura):** allies attacking the same enemy as the Squire hit it harder. |
+| 25 | Skill passive 1 | **Strong Back:** better woodcutting and mining yields, growing every level. |
+| 30 | Active 2 | **Cleave:** hits the target and every enemy fighting the Squire up close for 80% weapon damage. |
+| 35 | Combat passive 2 | **Battle-hardened:** the first hit each fight that would drop the Squire below half HP is halved. |
+| 40 | Active 2 upgrade (pick one) | **Wide Arc:** hits every enemy. **Rending:** leaves a bleed. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Second Wind:** the Squire recovers a chunk of HP. Long cooldown. |
+| 55 | Skill passive 2 | **Weapon Care:** crafting weapons and armour goes faster, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Rally:** also heals the party a little. **Fury:** the next three attacks come faster. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Weapon Master:** the first hit after swapping weapon sets always crits. |
+| 75 | **Capstone** | **Master-at-Arms:** swaps are instant, and every swap unleashes a free Power Strike. |
+| 80 | Active 4 | **Arsenal Strike:** strikes once with each weapon set in a single move, each with its own damage type. |
+| 85 | Skill passive 3 | **Trailbreaker:** the expedition explores faster while the Squire is in it, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Toppling:** ends with a knockdown. **Spread:** each strike hits a different enemy. |
+| 95 | Combat passive upgrade (pick one) | **Shoulder to Shoulder:** allies also take less damage from that enemy. **Battle-hardened:** triggers twice per fight. **Weapon Master:** the swap crit also staggers. |
+| 100 | **Capstone upgrade** | **Third Set:** carries a third weapon set. |
+
+Tactic slots follow the standard schedule (2 at level 1, one more every 10 levels from 20 to 90).
+
+**Skill strengths:** woodcutting, mining, and weapon and armour crafting.
 
 ### Specialisations
 
@@ -698,13 +727,12 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Squire.**
+**Now: the Squire (draft ladder above).**
 
-1. **Identity:** what sets the Squire apart from the Guard and Scout?
-2. **Allowed gear:** which weapon families and armour weights?
-3. **Specialisation options** at level 10.
-4. **Signature mechanic** idea?
-5. **Process:** user describes, or Claude drafts the ladder to react to?
+1. **Arsenal:** a second weapon set (an extra gear slot only Squires get), swapped through tactics. Right signature?
+2. **Gear:** weapon families and medium/heavy armour OK?
+3. **Specialisation options:** Heavy Weapons, Duelist, Lancer (Warleader and Dual Wielder as alternatives)?
+4. **Actives, passives, capstone:** what to change?
 
 ---
 
