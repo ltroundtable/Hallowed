@@ -278,6 +278,22 @@ One base class leans on each attribute.
 | Awareness | **Acolyte** | A magic user learning the fundamentals of healing and aiding allies. |
 | Charisma | **Songweaver** | Casts through instruments or singing: damage, heal, buff or debuff as the moment calls for. |
 
+### Squire: in progress
+
+| Ladder item | Squire |
+| --- | --- |
+| Concept | The generic fighter/warrior. Focuses on weapons, mainly melee. |
+| Main attribute | Strength |
+| Class attribute weights and bonus XP | *Open* |
+| Allowed gear (weapon families, armour weight) | *Open* |
+| Threat modifier | *Open* |
+| Signature mechanic | *Open* |
+| Actives 1–4 (+ upgrade choices) | *Open* |
+| Combat passives 1–3 (+ one upgrade choice) | *Open* |
+| Skill passives 1–3 and skill strengths | *Open* |
+| Specialisation options | *Open* |
+| Capstone (75) and upgrade (100) | *Open* |
+
 ### Specialisations
 
 - A **class ladder feature**: at **class level 10**, the hero picks a specialisation.
@@ -682,9 +698,13 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Next: base classes.**
+**Now: the Squire.**
 
-1. **First base class to fill in:** which one?
+1. **Identity:** what sets the Squire apart from the Guard and Scout?
+2. **Allowed gear:** which weapon families and armour weights?
+3. **Specialisation options** at level 10.
+4. **Signature mechanic** idea?
+5. **Process:** user describes, or Claude drafts the ladder to react to?
 
 ---
 
