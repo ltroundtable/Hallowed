@@ -696,6 +696,15 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 Every skill feeds an attribute (attributes grow by use). Cap 100 for experience and mastery.
 
+### Skill template: settled so far
+
+- **Levels unlock, nothing else.** A gathering skill's level unlocks its next resource. A crafting skill's level unlocks more recipes. Levels don't make a skill faster or better (for now).
+- **Attributes don't help skills.** Attributes already do a lot. If skills get bonuses later, they could come from the skill's own level or mastery instead.
+- **Each skill has its own tab** (woodcutting in one, woodworking in another).
+- **One skill at a time.** A hero works one skill at a time.
+- **Gathering feeds crafting.** Woodcutting logs go to woodworking; hunting gives animal parts for leatherworking and a few other skills. Each skill's inputs and outputs are defined when we go over it.
+- **Plan first, build later.** All skills are planned before building; the build can come in batches.
+
 **Skill list (from the user):**
 
 - **Gathering:** woodcutting, mining, foraging, fishing, siphoning (drawing magic out of the world), hunting, thieving, archeology, salvaging, farming, husbandry.
