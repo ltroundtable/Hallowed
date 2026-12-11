@@ -704,12 +704,22 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
 - **One skill at a time.** A hero works one skill at a time.
 - **Gathering feeds crafting.** Woodcutting logs go to woodworking; hunting gives animal parts for leatherworking and a few other skills. Each skill's inputs and outputs are defined when we go over it.
 - **Plan first, build later.** All skills are planned before building; the build can come in batches.
-- **Exploring opens gathering.** A gathering spot is found by exploring. It can't be gathered until a hero has the skill level it needs. Once it can be gathered, it has to be worked a set amount before it unlocks for idle gathering in the skill's tab. After that it can be farmed idly from the tab. Exploring feeds almost everything, but nobody has to wait for exploring to turn up enough of an item to craft with.
+- **Exploring opens gathering.**
+  - Exploring runs on a timer with the whole party. When the timer runs down, a random event from that area happens. (This is part of the exploring design, which is still to come.)
+  - In a gathering event, the hero with the highest level in that skill does the gathering. It gives skill XP and resources, as long as someone in the party has the level.
+  - Each resource has to be gathered through exploring a set number of times before it unlocks for idle gathering in its skill's tab: **10 times at tier 1, plus 5 per tier after that.**
+  - Exploring feeds almost everything, but nobody has to wait for exploring to turn up enough of an item to craft with.
+- **The tab lists resources, not spots.** Idle gathering is a little faster than gathering while exploring. A hero needs the resource's level to gather it idly.
 - **Skill XP has its own curve.** Skills level faster than attributes, because everything feeds into attributes. Gathering levels slower than crafting, since crafting is already held back by the resources it needs.
 - **Crafting repeats one recipe.** A crafter picks a recipe and keeps making it. A queue may come later, once we see how this plays.
-- **Several heroes can work the same skill**, and the same resource.
-- **Speed bonuses:** tools make gathering faster; crafting-station upgrades make crafting faster.
-- **Two tabs, Gathering and Crafting**, both collapsible. Astrology goes under Gathering.
+- **Several heroes can work the same skill and the same resource or recipe.** Extra heroes could cut the time, or give a chance to save resources or make an extra item. Not decided yet.
+- **Tools:**
+  - A hero can gather without one.
+  - Tools are upgrades, not items. Once a tool is built, everyone doing that skill uses it.
+  - They only speed up idle gathering. Gathering while exploring always takes the normal time.
+- **Crafting stations:** one per crafting skill. Upgrading a station speeds up its craft.
+- **Construction** builds and upgrades both tools and stations, using materials. Camp upgrades move to construction too; that waits until we design construction.
+- **Two tabs, Gathering and Crafting.** Each opens into a list of its skills, and each skill has its own page. Astrology goes under Gathering.
 
 **Skill list (from the user):**
 
