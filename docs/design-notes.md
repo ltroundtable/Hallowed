@@ -172,11 +172,13 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
   - **15% to start.** A hit from the favoured side does +15% damage; a hit from the unfavoured side does −15%. One modifier per hit, so "deal more, take less" is the same rule seen from both sides. Tune in playtesting.
   - Example: a melee fighter takes more damage from magic and less from ranged.
   - Each style has natural strengths, weaknesses and targets it tends to focus.
-  - **Two separate tags per combatant:**
-    - **Attack reach** (melee or ranged attacks) decides holding and whether a fighter makes melee-level or ranged-level threat.
-    - **Triangle class** (melee, ranged or magic) decides the damage matchups. It comes from the class's **specialisation**, not the weapon: a warlock with a blade is still magic and gets held by tanks; a rogue with a bow is ranged.
-  - **Specialisations.** Each class has specialisation choices, and the specialisation sets the triangle class. A paladin could specialise into melee or magic.
-  - Healing and support count as **magic** for now. Watch healers and supports in playtesting.
+  - **The main-hand weapon sets both tags, per hero:**
+    - **Reach** (melee or ranged) decides holding and whether a fighter makes melee-level or ranged-level threat.
+    - **Triangle class** (melee, ranged or magic) decides the damage matchups, for everything the hero deals and takes.
+    - Melee weapons are melee; bows, crossbows, launchers and thrown weapons are ranged; staffs and main-hand implements are magic.
+    - **Caster melee weapons** (runeblade, kris, sickle, ritual blade, totem axe, ceremonial mace, sceptre) are **magic with melee reach**: a warlock with a runeblade is magic but gets held by tanks.
+  - Swapping weapons can win a matchup (for example a bow against enemy casters). Enemies work the same way: their weapon decides how they fight.
+  - *Replaces the earlier rule that the specialisation set the triangle class.*
 - **Picking a target:** a weighted pick from each combatant's tracker. The top target is most likely, but others can be chosen.
 - Classes and equipment will mean revisiting threat and combat automation often as each section is built.
 - **Skills can steer targeting.** Examples: a tank skill that forces enemies onto the tank; a rogue "dueling" status that locks a rogue and one enemy onto each other.
@@ -260,7 +262,7 @@ Threat decides who each combatant attacks. It is the whole fight as the sum of i
 
 Decided by other things, not the ladder:
 
-- **Reach:** by the equipped weapon. **Triangle class:** each class has a natural triangle class until level 10; the specialisation sets it from then on.
+- **Reach and triangle class:** both set by the main-hand weapon.
 - **Base cooldown reduction:** by attributes (haste).
 
 ### Base classes
@@ -281,7 +283,7 @@ One base class leans on each attribute.
 - A **class ladder feature**: at **class level 10**, the hero picks a specialisation.
 - Specialisations follow **fighting style** (for example weapon and shield, bow, dual wielding, a type of magic) and make the hero better at the style they pick.
 - Two per class, maybe three if it makes sense.
-- A specialisation can expand allowed gear and sets the triangle class.
+- A specialisation can expand allowed gear. It does not set the triangle class.
 
 ### Class changes and rebirth
 
@@ -298,10 +300,7 @@ One base class leans on each attribute.
 - **Mostly a shared list** of fighting styles. Some classes also get **unique specialisations** (the Songweaver is the clearest case; Telekinesis is probably class-based too).
 - **No stacking numbers on numbers.** A specialisation should feel like the hero *picks a way of fighting*, not like a stat bonus.
 - **Magic elements:** earth, water, air, fire, light, dark and psychic. Other magic damage falls into one of these (lightning is air, frost is water, and so on).
-- **Triangle class per specialisation** (proposed):
-  - **Melee:** Duelist, Dual Wielder, Heavy Weapons, Unarmed, Shielded, Taunting, Protection, Defensive, Evasive, Lancer, Ambusher, Warleader. *(Lancer, Ambusher, Warleader agreed.)*
-  - **Ranged:** Sharpshooter, Thrower.
-  - **Magic:** Fiery, Torrent, Grounded, Galed, Radiant, Shadowed, Telekinesis, Mending, Spellblade, Arcanist. *(Spellblade, Arcanist agreed.)*
+- Specialisations are purely about playstyle; the weapon sets the triangle class.
 - How many options each class offers, and whether the second specialisation can be upgraded: decided as we design them.
 
 ### The styles
@@ -685,8 +684,7 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 **Next: base classes.**
 
-1. **Triangle class for the original specialisations:** confirm the proposed list.
-2. **First base class to fill in:** which one?
+1. **First base class to fill in:** which one?
 
 ---
 
