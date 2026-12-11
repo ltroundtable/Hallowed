@@ -415,18 +415,23 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 - **Grip toggle:** weapons that can be held in one or two hands (Versatile) have a toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
 - Runeblade: the slashing half goes against armour, the element half against magic resistance.
 
-### Knives: draft
+### Knives (agreed)
 
 | Knife | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
 | Dagger | One | Piercing | Low | Fast | STR 20 / DEX 80 (100%) | **Opportunist:** more likely to crit against enemies fighting someone else. |
 | Throwing knife | One, thrown (ranged) | Piercing | Low | Very fast | STR 10 / DEX 90 (100%) | **Fan of knives:** every few throws hits every enemy. |
 | Stiletto | One | Piercing | Low | Fast | STR 10 / DEX 90 (100%) | **Coup de grâce:** always crits enemies below a quarter of their HP. |
-| Sword breaker | Off hand | Piercing | Low | Normal | STR 30 / DEX 70 (100%) | **Catch blade:** can catch an enemy's melee weapon, weakening their attacks for a few seconds. |
-| Kris | One | Half piercing, half an element (set by the kris) | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Ritual mark:** hits mark the enemy; the wielder's spells crit marked enemies. |
-| Kukri | One | Slashing | Low–medium | Normal | STR 50 / DEX 50 (100%) | **Woodsman:** also works as a woodcutting and foraging tool. |
+| Sword breaker | Off hand only | Piercing | Low | Normal | STR 30 / DEX 70 (100%) | **Catch blade:** can catch an enemy's melee weapon, weakening their attacks for a few seconds. |
+| Kris | One | Half piercing, half an element (set by the kris) | Low | Normal | DEX 30 / CHA 70 (100%), also adds spell power | **Ritual mark:** hits mark the enemy; the wielder's spells crit marked enemies. |
+| Kukri | One | Slashing | Low–medium | Normal | STR 50 / DEX 50 (100%) | **Hamstring:** hits slow the enemy's attacks for a moment. |
+| Karambit | One | Slashing | Low | Fast | STR 20 / DEX 80 (100%) | **Rending crits:** crits leave a bleed. |
+| Darts | One, thrown (ranged) | Piercing | Very low | Very fast | STR 10 / DEX 90 (100%) | **Poisoned tips:** hits poison the target, damaging it over time (stacks). |
+| Sickle | One | Half slashing, half an element (set by the sickle) | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Reaping arc:** hits heal the wielder's most-hurt ally a little. |
 
-Suggested additions (to confirm): Karambit, Darts, Sickle.
+- **Weapons and tools stay separate.** No weapon doubles as a gathering tool.
+- Kris suits Charisma casters (pacts); sickle suits Awareness casters (primal).
+- Poison from darts deals the dart's damage type (piercing) over time; no new damage type.
 
 ### Armour
 
@@ -463,10 +468,8 @@ Suggested additions (to confirm): Karambit, Darts, Sickle.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Sword breaker:** off hand only?
-2. **Kris attribute:** Awareness (spirits), Charisma (pacts), or another?
-3. **Kukri as a tool:** may some weapons double as gathering tools?
-4. **Suggested knives:** karambit, darts, sickle?
+1. **New knives:** kukri trait, karambit, darts, sickle OK?
+2. **Next family:** axes.
 
 ---
 
