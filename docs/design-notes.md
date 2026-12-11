@@ -414,7 +414,7 @@ Tactic slots follow the standard schedule.
 
 **Skill strengths:** construction, farming and exploring (safety).
 
-### Initiate: draft ladder
+### Initiate (agreed)
 
 **Identity: the student of magic.** Learns how magic and enemies work, then turns that understanding into damage. Starts with force; turns force into whatever an enemy is weakest to.
 
@@ -435,7 +435,7 @@ Tactic slots follow the standard schedule.
 | Level | Reward | Draft |
 | --- | --- | --- |
 | 5 | Active 1 | **Force Lance:** a strong single-target force spell. |
-| 10 | Specialisation 1 | **Magic:** Fiery, Torrent, Grounded, Galed, Shadowed, Arcanist, Telekinesis. **Hybrid:** Spellblade (opens swords for runeblades). |
+| 10 | Specialisation 1 | **Magic:** Fiery, Torrent, Grounded, Galed, Shadowed, Arcanist, Telekinesis (the Initiate's class-based specialisation). **Hybrid:** Spellblade (opens swords for runeblades). |
 | 15 | Active 1 upgrade (pick one) | **Piercing:** passes through to a second enemy. **Quickened:** shorter cast time. |
 | 20 | Combat passive 1 | **Composure:** spells can't be interrupted while no enemy is attacking the Initiate. |
 | 25 | Skill passive 1 | **Ley Lines:** better siphoning yields, growing every level. |
@@ -458,6 +458,51 @@ Tactic slots follow the standard schedule.
 Tactic slots follow the standard schedule.
 
 **Skill strengths:** siphoning, enchanting and archeology.
+
+### Acolyte: draft ladder
+
+**Identity: the reader of signs.** A healer who keeps the party alive by seeing harm coming before it lands.
+
+**Level 1**
+
+| Item | Draft |
+| --- | --- |
+| Main attribute | Awareness |
+| Class attribute weights | AWA 100% |
+| Bonus XP | Awareness +25%, Charisma +10% |
+| Allowed weapons | Staffs, implements (wands, orbs, spellbooks, holy symbols), bludgeons |
+| Allowed armour | Light and medium |
+| Threat modifier | Low (healing still raises it). High Charisma lowers it (a calming presence). |
+| Signature mechanic | **Omens:** the Acolyte reads the fight. When an enemy starts a big attack or ability, the Acolyte may see it coming and shield its target before it lands. The chance grows as the Acolyte levels. |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Mend:** heals the most-hurt ally. |
+| 10 | Specialisation 1 | **Healing and support:** Mending, Radiant, Torrent, Grounded. **Defensive:** Protection. **Hybrid:** Spellblade (ceremonial mace). |
+| 15 | Active 1 upgrade (pick one) | **Renew:** also leaves regeneration. **Swift Mend:** shorter cast time. |
+| 20 | Combat passive 1 | **Triage:** heals on allies below a quarter of their HP are instant. |
+| 25 | Skill passive 1 | **Herbalist:** better foraging yields, growing every level. |
+| 30 | Active 2 | **Ward:** shields an ally. |
+| 35 | Combat passive 2 | **Blessed Presence (aura):** the party slowly regains HP during fights. |
+| 40 | Active 2 upgrade (pick one) | **Lasting Ward:** the shield lasts longer. **Cleansing Ward:** also removes a debuff. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Smite:** a force spell that heals the most-hurt ally for part of the damage dealt. |
+| 55 | Skill passive 2 | **Stargazer:** faster astrology, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Judgement:** also stuns. **Absolution:** heals for all of the damage dealt. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Guardian Spirit:** once per fight, an ally who would drop is kept at 1 HP. |
+| 75 | **Capstone** | **Prophet:** Omens always trigger. |
+| 80 | Active 4 | **Prayer of Healing:** heals the whole party. |
+| 85 | Skill passive 3 | **Field Medic:** the expedition recovers faster when resting, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Sheltering Prayer:** also shields the party. **Resurgence:** also revives one downed ally. |
+| 95 | Combat passive upgrade (pick one) | **Triage:** works below half HP. **Blessed Presence:** also clears a debuff every so often. **Guardian Spirit:** works twice per fight. |
+| 100 | **Capstone upgrade** | **Divine Foresight:** Omen shields also turn the blocked attack back on the attacker. |
+
+Tactic slots follow the standard schedule.
+
+**Skill strengths:** foraging, astrology and exploring (recovery).
 
 ### Specialisations
 
@@ -912,11 +957,11 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Initiate (draft ladder above).** Squire, Scout and Guard done.
+**Now: the Acolyte (draft ladder above).** Squire, Scout, Guard and Initiate done.
 
-1. **Analysis:** right signature?
-2. **Gear:** staffs, implements, knives; light armour?
-3. **Specialisation options:** Telekinesis as the Initiate's class-based specialisation? Add or cut others?
+1. **Omens:** right signature?
+2. **Gear:** staffs, implements, bludgeons; light and medium armour?
+3. **Specialisation options:** six listed. Add or cut?
 4. **Actives, passives, capstone:** what to change?
 
 ---
