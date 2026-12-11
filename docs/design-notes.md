@@ -368,7 +368,7 @@ Tactic slots follow the standard schedule.
 
 **Skill strengths:** hunting, thieving and exploring.
 
-### Guard: draft ladder
+### Guard (agreed)
 
 **Identity: the wall.** Heavy armour and shields, soaking up threat and damage so nobody else has to. Gets stronger the more it is hit.
 
@@ -413,6 +413,51 @@ Tactic slots follow the standard schedule.
 Tactic slots follow the standard schedule.
 
 **Skill strengths:** construction, farming and exploring (safety).
+
+### Initiate: draft ladder
+
+**Identity: the student of magic.** Learns how magic and enemies work, then turns that understanding into damage. Starts with force; turns force into whatever an enemy is weakest to.
+
+**Level 1**
+
+| Item | Draft |
+| --- | --- |
+| Main attribute | Intellect |
+| Class attribute weights | INT 100% |
+| Bonus XP | Intellect +25%, Awareness +10% |
+| Allowed weapons | Staffs, implements (wands, orbs, spellbooks), knives |
+| Allowed armour | Light |
+| Threat modifier | Low. High Charisma raises it (a showy caster draws attention). |
+| Signature mechanic | **Analysis:** the Initiate studies one enemy at a time. Once an enemy is analysed, the Initiate's force spells against it count as the element it is weakest to (if it has a weakness). Analysed enemies stay analysed for the fight. |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Force Lance:** a strong single-target force spell. |
+| 10 | Specialisation 1 | **Magic:** Fiery, Torrent, Grounded, Galed, Shadowed, Arcanist, Telekinesis. **Hybrid:** Spellblade (opens swords for runeblades). |
+| 15 | Active 1 upgrade (pick one) | **Piercing:** passes through to a second enemy. **Quickened:** shorter cast time. |
+| 20 | Combat passive 1 | **Composure:** spells can't be interrupted while no enemy is attacking the Initiate. |
+| 25 | Skill passive 1 | **Ley Lines:** better siphoning yields, growing every level. |
+| 30 | Active 2 | **Force Wave:** hits every enemy and interrupts casts. |
+| 35 | Combat passive 2 | **Shared Insight (aura):** the party's magic against analysed enemies also uses their weakness. |
+| 40 | Active 2 upgrade (pick one) | **Shockwave:** also knocks enemies down. **Lingering Field:** leaves a field that slows enemies. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Barrier:** shields the ally under the most threat. |
+| 55 | Skill passive 2 | **Enchanter:** better, faster enchanting, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Reflective:** the barrier sends some magic damage back. **Widened:** a smaller barrier on every ally. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Counterspell:** the first enemy spell each fight is cancelled. |
+| 75 | **Capstone** | **Grand Analysis:** every enemy is analysed the moment a fight starts. |
+| 80 | Active 4 | **Disintegrate:** a slow, huge force beam on one target. |
+| 85 | Skill passive 3 | **Antiquarian:** archeology turns up more, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Chain:** the beam jumps to more enemies. **Annihilate:** ignores all resistances and shields. |
+| 95 | Combat passive upgrade (pick one) | **Composure:** spells can never be interrupted. **Shared Insight:** also applies to the party's physical hits. **Counterspell:** cancels one enemy spell every so often, not just the first. |
+| 100 | **Capstone upgrade** | **Perfect Understanding:** weaknesses the Initiate exploits take triple damage instead of double. |
+
+Tactic slots follow the standard schedule.
+
+**Skill strengths:** siphoning, enchanting and archeology.
 
 ### Specialisations
 
@@ -867,13 +912,12 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Guard (draft ladder above).** Squire and Scout done.
+**Now: the Initiate (draft ladder above).** Squire, Scout and Guard done.
 
-1. **Resolve:** right signature?
-2. **Class weights:** END 60 / STR 40, so the Guard's hits scale partly off Endurance?
-3. **Gear:** swords, axes, bludgeons, polearms, shields; medium and heavy armour?
-4. **Specialisation options:** seven listed. Add or cut?
-5. **Actives, passives, capstone:** what to change?
+1. **Analysis:** right signature?
+2. **Gear:** staffs, implements, knives; light armour?
+3. **Specialisation options:** Telekinesis as the Initiate's class-based specialisation? Add or cut others?
+4. **Actives, passives, capstone:** what to change?
 
 ---
 
