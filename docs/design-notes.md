@@ -397,7 +397,7 @@ Weapons come in **families**. **Each weapon sets everything itself** (attribute 
 - **Weapon batches:** the user drafts the weapons in each family, **one family at a time**. Claude then writes stats for them and suggests a few that may be missing.
 - **Weapon stat sheet** (draft fields): family, handedness, reach, damage type(s), base damage, attack speed, attribute weights, thrown or not, and a trait that makes it play differently.
 
-### Swords: draft
+### Swords (agreed)
 
 Relative values for now; exact numbers get tuned in playtesting. Weights are Strength / Dexterity.
 
@@ -408,8 +408,12 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Broadsword | One | Slashing | High for one hand | Slow | STR 90 / DEX 20 (110%) | **Wide blade:** its hits can't be parried. |
 | Greatsword | Two | Slashing | High | Slow | STR 100 / DEX 30 (130%) | **Sweep:** every third swing hits all enemies engaging the wielder. |
 | Rapier | One | Piercing | Low–medium | Fast | STR 20 / DEX 80 (100%) | **Precise:** its crits ignore armour. |
+| Sabre | One | Slashing | Low–medium | Fast | STR 30 / DEX 70 (100%) | **Bleeding cuts:** hits can leave a bleed. |
+| Estoc | Two | Piercing | Medium–high | Slow | STR 70 / DEX 50 (120%) | **Armour-breaker:** ignores the armour of heavy-armoured targets. |
+| Runeblade | One | Half slashing, half an element (set by its rune) | Medium | Normal | STR 40 / INT 60 (100%) | **Spell-channel:** each hit shortens the wielder's spell cooldowns a little. |
 
-Suggested additions (to confirm): Sabre, Estoc, Runeblade.
+- **Grip toggle:** weapons that can be held in one or two hands (Versatile) have a toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
+- Runeblade: the slashing half goes against armour, the element half against magic resistance.
 
 ### Armour
 
@@ -446,10 +450,8 @@ Suggested additions (to confirm): Sabre, Estoc, Runeblade.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Broadsword and greatsword:** keep both (heavy one-hander and two-hander)?
-2. **Longsword grip:** two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist?
-3. **Sword traits:** OK?
-4. **Suggested swords:** Sabre, Estoc, Runeblade?
+1. **New swords:** sabre, estoc and runeblade stats OK?
+2. **Next family:** knives.
 
 ---
 
