@@ -529,7 +529,21 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 
 - **Ammunition (hybrid):** bows shoot ordinary arrows for free (piercing). **Special arrows** are tracked by quantity and can add magic damage, debuffs or conditions.
   - Special arrows are **fired through tactics** (for example "fire arrows: enemy is weak to fire"). No quiver or ammo slot.
+  - Special ammo is **crafted and found as loot**.
   - **Crossbows** get special bolts the same way. **Launchers** may get one or two special ammo types; bows stay the main special-ammo weapon.
+
+### Crossbows: draft (list drafted by Claude)
+
+Family idea: crossbows have **high base damage but low attribute scaling (under 100%)**, and slow reloads. Strong early and easy for anyone to use; bows overtake them as attributes grow.
+
+| Crossbow | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hand crossbow | One, ranged | Piercing | Low–medium | Normal | STR 10 / DEX 60 (70%) | **Off-hand shot:** can be held in the off hand beside a melee weapon, firing between swings. |
+| Light crossbow | Two, ranged | Piercing | Medium–high | Slow | STR 20 / DEX 60 (80%) | **Loaded:** the first shot of each fight fires at once. |
+| Repeating crossbow | Two, ranged | Piercing | Low | Fast bursts, long reload | STR 10 / DEX 60 (70%) | **Magazine:** fires a burst of three, then reloads. |
+| Heavy crossbow | Two, ranged | Piercing | Very high | Very slow | STR 40 / DEX 50 (90%) | **Impact:** hits stagger, interrupting casts. |
+
+Optional extra: Arbalest.
 
 ### Armour
 
@@ -566,8 +580,9 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Where special ammo comes from:** crafted, looted, or both?
-2. **Next family:** crossbows.
+1. **Crossbow family idea:** high base damage, under-100% scaling, slow reloads?
+2. **Hand crossbow in the off hand** beside a melee weapon?
+3. **Crossbow list:** add, cut or change any (arbalest)?
 
 ---
 
