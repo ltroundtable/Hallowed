@@ -393,13 +393,14 @@ Weapons come in **families**. **Each weapon sets everything itself** (attribute 
 | Implements | Wands, orbs, spellbooks, holy symbols, **instruments** and so on |
 
 - **Thrown weapons** are not a family: they sit in the family they belong to (throwing knives are knives, javelins are polearms).
-- **Family mastery:** each hero has a mastery track for each weapon family. It grants bonuses that **last through rebirth**.
-- Next: design a small batch of weapons for each family. Weapons and families can be added as we go.
+- **Family mastery:** each hero has a mastery track for each weapon family. It grants bonuses that **last through rebirth**. Bonuses designed in the mastery pass.
+- **Weapon batches:** the user drafts the weapons in each family, **one family at a time**. Claude then writes stats for them and suggests a few that may be missing.
+- **Weapon stat sheet** (draft fields): family, handedness, reach, damage type(s), base damage, attack speed, attribute weights, thrown or not, and a trait that makes it play differently.
 
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
-- **Accessory slots:** head, hands, feet, neck, rings, cloak and belt. They hold special or magical items and can stay empty until such items are found.
+- **Accessory slots:** head, hands, feet, neck, **one ring**, cloak and belt. They hold special or magical items and can stay empty until such items are found.
 - **Weights** (agreed):
 
 | Weight | Gives | Costs |
@@ -431,9 +432,8 @@ Weapons come in **families**. **Each weapon sets everything itself** (attribute 
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Rings:** one ring slot or two?
-2. **Family mastery:** design now, or with the mastery pass?
-3. **Weapon batches:** user describes weapons per family, or Claude drafts a starter batch to react to?
+1. **Weapon stat sheet:** are the draft fields right?
+2. **First family:** which one?
 
 ---
 
