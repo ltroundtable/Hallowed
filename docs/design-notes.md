@@ -557,6 +557,25 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 - **Special ammo:** clay fire pots for slings (fire damage that splashes); venom darts for blowguns (poison that also reduces healing on the target).
 
+### Casting weapons (staffs and implements)
+
+Stat sheet (agreed): hands, spell power, healing power, attribute weights, element (optional), trait.
+
+**Between spells, the weapon decides what a caster does:**
+- With a **staff** (or implement): a basic magic attack set by the staff.
+- With a **caster melee weapon** (runeblade, kris, sickle, ritual blade and so on): a melee attack with that weapon.
+
+### Staffs: draft (one basic staff per type of magic)
+
+| Staff | Weights | Spell power | Healing power | Basic attack | Trait |
+| --- | --- | --- | --- | --- | --- |
+| Arcane staff | INT 100% | Medium | Low | Psychic bolt | **Arcane surge:** every few bolts, the next spell casts instantly. |
+| Prayer staff (Holy, reading the signs) | AWA 100% | Low | Medium | Light bolt | **Benediction:** heals cast with it also remove a debuff. |
+| Crozier (Holy, communing) | CHA 100% | Medium | Medium | Light bolt | **Zeal:** after each spell, the next bolt hits twice. |
+| Druid's staff (Primal) | AWA 100% | Medium | Low | Earth bolt | **Wild call:** every few bolts, a spirit beast appears and attacks once. |
+| Pact rod (Pact) | CHA 100% | Medium | Low | Dark bolt | **Bargain:** can cast a spell before its cooldown ends by paying HP. |
+| Birthright staff (Birthright) | CHA 50% / INT 50% | Medium | Low | Bolt of a random element | **Wild magic:** each bolt is a random element. |
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -592,9 +611,8 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Casting weapon stat sheet** for staffs and implements (draft in chat).
-2. **Caster basic attack:** what does a caster do between spells?
-3. **Staff list:** user to describe.
+1. **Staff themes:** one per magic school (as drafted), or one per element?
+2. **Staff drafts:** names, bolt elements and traits OK?
 
 ---
 
