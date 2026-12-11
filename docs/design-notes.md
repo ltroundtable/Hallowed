@@ -278,7 +278,7 @@ One base class leans on each attribute.
 | Awareness | **Acolyte** | A magic user learning the fundamentals of healing and aiding allies. |
 | Charisma | **Songweaver** | Casts through instruments or singing: damage, heal, buff or debuff as the moment calls for. |
 
-### Squire: draft ladder
+### Squire (agreed)
 
 **Identity: the weapon master.** Fights with more weapon families than anyone, and switches weapons mid-fight to hit whatever the enemy is weak to.
 
@@ -308,7 +308,7 @@ One base class leans on each attribute.
 | 40 | Active 2 upgrade (pick one) | **Wide Arc:** hits every enemy. **Rending:** leaves a bleed. |
 | 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
 | 50 | Active 3 | **Second Wind:** the Squire recovers a chunk of HP. Long cooldown. |
-| 55 | Skill passive 2 | **Weapon Care:** crafting weapons and armour goes faster, growing every level. |
+| 55 | Skill passive 2 | **Weapon Care:** smithing goes faster, growing every level. |
 | 60 | Active 3 upgrade (pick one) | **Rally:** also heals the party a little. **Fury:** the next three attacks come faster. |
 | 65 | Specialisation 3 | Whichever wasn't taken at 45. |
 | 70 | Combat passive 3 | **Weapon Master:** the first hit after swapping weapon sets always crits. |
@@ -321,9 +321,7 @@ One base class leans on each attribute.
 
 Tactic slots follow the standard schedule (2 at level 1, one more every 10 levels from 20 to 90).
 
-**Skill strengths:** woodcutting, mining, and weapon and armour crafting.
-
-*Skill passives and skill strengths wait for the full gathering and crafting skill list.*
+**Skill strengths:** woodcutting, mining and smithing. (Strong Back covers woodcutting and mining; Weapon Care is smithing; Trailbreaker is exploring.)
 
 ### Specialisations
 
@@ -428,6 +426,29 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 - **Category tags:** a combatant can also resist or be immune to **all magical damage** (the only way force is resisted).
 - **Two damage types on one attack** (for example a flaming sword): the hit is split **half and half**, each half checked against its own tag. For now.
 - **Tags stack with the triangle modifier** by multiplying: weak and favoured = 2 × 1.15 = 2.3× damage. (Like a double weakness in Pokémon.)
+
+---
+
+## Skills: in progress
+
+Every skill feeds an attribute (attributes grow by use). Cap 100 for experience and mastery.
+
+**Skill list (from the user):**
+
+- **Gathering:** woodcutting, mining, foraging, fishing, siphoning (drawing magic out of the world), hunting, thieving, archeology, salvaging, farming, husbandry.
+- **Crafting:** cooking, woodworking, leatherworking, smithing, tailoring, alchemy, jewelcrafting, engineering, enchanting, construction.
+- **Other:** astrology (studying the planets and constellations), exploring.
+
+**Draft attribute for each skill:**
+
+| Attribute | Skills |
+| --- | --- |
+| Strength | Woodcutting, mining, smithing, salvaging |
+| Dexterity | Thieving, woodworking, leatherworking, tailoring |
+| Endurance | Fishing, farming, construction |
+| Intellect | Siphoning, alchemy, engineering, enchanting, archeology |
+| Awareness | Foraging, hunting, exploring, jewelcrafting, astrology |
+| Charisma | Husbandry, cooking |
 
 ---
 
@@ -729,11 +750,11 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Squire (draft ladder above).**
+**Now: skills, then the next base class.**
 
-1. **Gathering and crafting skill list:** user to list, so skill passives and skill strengths use up-to-date skills.
-2. **Squire specialisation list:** the ten options OK?
-3. **Actives, passives, capstone:** what to change?
+1. **One attribute per skill**, or can some skills feed two?
+2. **Skill → attribute draft:** what to move?
+3. **Charisma** has only two skills. Add a social skill (for example trading or performance), or leave Charisma to town social situations later?
 
 ---
 
