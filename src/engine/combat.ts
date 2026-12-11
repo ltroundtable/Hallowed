@@ -57,21 +57,27 @@ function memberOf(state: GameState, f: Fighter): Member | undefined {
 export function enemyFighter(state: GameState, defId: string, level: number): Fighter {
   const d = ENEMIES[defId];
   const p = enemyProfile(defId, level);
-  return {
+  const f: Fighter = {
     uid: state.nextId++, side: 'enemy', defId, name: d.name, icon: d.icon, level, hp: p.maxHp, maxHp: p.maxHp, attrs: p.attrs,
     swing: rand(state) * 0.8 + 0.3, offSwing: 1, cast: null,
     cds: d.ability ? { [d.ability.id]: d.ability.cooldown * (0.3 + 0.5 * rand(state)) } : {},
     statuses: [], ev: {}, dmgDone: 0, target: null, n: {}, dead: false,
   };
+  f.swingMax = f.swing;
+  f.offSwingMax = f.offSwing;
+  return f;
 }
 
 function heroFighter(state: GameState, m: Member): Fighter {
   const p = heroProfile(m);
-  return {
+  const f: Fighter = {
     uid: state.nextId++, side: 'hero', memberId: m.id, name: m.name, icon: CLASSES[m.classId].icon, level: combatLevel(m),
     hp: Math.min(m.hp, p.maxHp), maxHp: p.maxHp, attrs: p.attrs, swing: rand(state) * 0.6 + 0.2, offSwing: 1, cast: null, cds: {},
     statuses: [], ev: {}, dmgDone: 0, target: null, n: {}, dead: false,
   };
+  f.swingMax = f.swing;
+  f.offSwingMax = f.offSwing;
+  return f;
 }
 
 /** Members currently fighting: started the fight, still assigned to explore, still standing. */
@@ -2225,14 +2231,26 @@ function swingTimers(state: GameState, c: Combat, f: Fighter, dt: number) {
   if (f.swing <= 0) {
     basicAttack(state, c, f, 'main');
     f.swing = Math.max(0.05, f.swing + basicInterval(state, f, 'main'));
+    f.swingMax = f.swing;
+    f.n.mainSwings = (f.n.mainSwings ?? 0) + 1;
   }
   if (prof(state, f).off && !f.dead) {
     f.offSwing -= dt;
     if (f.offSwing <= 0) {
       basicAttack(state, c, f, 'off');
       f.offSwing = Math.max(0.05, f.offSwing + basicInterval(state, f, 'off'));
+      f.offSwingMax = f.offSwing;
+      f.n.offSwings = (f.n.offSwings ?? 0) + 1;
     }
   }
+}
+
+/** What a fighter's basic attack is called on its timer bar: casting weapons cast, everything else attacks. */
+export function basicKind(state: GameState, f: Fighter, hand: 'main' | 'off'): { label: string; magic: boolean; active: boolean; interval: number } {
+  const p = prof(state, f);
+  const held = hand === 'off' ? p.off : p.main;
+  const magic = !!held && held.base.style === 'magic' && held.base.reach === 'ranged';
+  return { label: hand === 'off' ? 'Off hand' : magic ? 'Cast' : 'Attack', magic, active: hand === 'main' || !!held, interval: basicInterval(state, f, hand) };
 }
 
 function enemyTick(state: GameState, c: Combat, e: Fighter, dt: number) {

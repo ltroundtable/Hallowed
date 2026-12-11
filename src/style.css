@@ -61,6 +61,11 @@ textarea.save-io { width: 100%; min-height: 70px; margin-top: 8px; font-family: 
 .bar-xp { height: 5px; }
 .bar-xp .bar-fill { background: var(--xp); }
 .bar-craft .bar-fill { background: var(--good); }
+.bar-swing, .bar-cast { margin: 2px 0; }
+.bar-swing:has(.bar-label), .bar-cast:has(.bar-label) { height: 13px; }
+.bar-swing .bar-label, .bar-cast .bar-label { font-size: 10px; line-height: 13px; }
+.bar-swing .bar-fill { background: #b08a3e; }
+.bar-cast .bar-fill { background: #4f7fc4; }
 .bar-label { position: absolute; inset: 0; font-size: 11px; line-height: 16px; text-align: center; color: #fff; text-shadow: 0 1px 2px #000; }
 
 /* Party */

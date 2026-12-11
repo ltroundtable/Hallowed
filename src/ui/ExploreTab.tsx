@@ -5,6 +5,7 @@ import { REGIONS, REGION_MAP } from '../data/regions';
 import { ABILITIES } from '../data/abilities';
 import { FOCUS_RULES, RETREAT_RULES } from '../data/tactics';
 import { setChallengeBoss, setExpeditionRegion, setOrders } from '../engine/actions';
+import { basicKind } from '../engine/combat';
 import { encounterRate, exploreRate, explorers } from '../engine/explore';
 import { isRegionUnlocked } from '../engine/state';
 import type { Fighter, FocusRule, GameState, PoiDef, RetreatRule } from '../engine/types';
@@ -45,6 +46,21 @@ const STATUS_LABEL: Partial<Record<string, string>> = {
 };
 const GOOD = new Set(['regen', 'shield', 'fortify', 'oath', 'haste', 'empower', 'last_stand', 'hidden']);
 
+/** The basic-attack timer: fills up until the next weapon swing, shot or staff cast. */
+function SwingBar(props: { state: GameState; f: Fighter; hand: 'main' | 'off' }) {
+  const { f, hand } = props;
+  const kind = basicKind(props.state, f, hand);
+  if (!kind.active) return null;
+  const left = Math.max(0, hand === 'main' ? f.swing : f.offSwing);
+  const max = Math.max(left, (hand === 'main' ? f.swingMax : f.offSwingMax) ?? kind.interval, 0.05);
+  // Keyed by attack count so the bar restarts empty instead of sliding back.
+  return (
+    <div key={`${hand}${f.n[hand === 'main' ? 'mainSwings' : 'offSwings'] ?? 0}`}>
+      <Bar kind={kind.magic ? 'cast' : 'swing'} value={max - left} max={max} label={`${kind.label} ${left.toFixed(1)}s`} />
+    </div>
+  );
+}
+
 function Unit(props: { state: GameState; f: Fighter }) {
   const { f } = props;
   const color = f.side === 'hero' ? CLASSES[props.state.members.find((m) => m.id === f.memberId)?.classId ?? 'squire'].color : ENEMIES[f.defId!]?.color;
@@ -56,7 +72,9 @@ function Unit(props: { state: GameState; f: Fighter }) {
         <Icon name={f.icon} color={color} /> {f.name} <span class="muted small">Lv{f.level}</span>
       </span>
       <Bar kind={f.side === 'hero' ? 'hp' : 'enemy'} value={Math.max(0, f.hp)} max={f.maxHp} label={`${Math.max(0, Math.ceil(f.hp))}${shield >= 1 ? ` +${Math.round(shield)}` : ''}`} />
-      {f.cast && <Bar kind="craft" value={f.cast.total - f.cast.t} max={f.cast.total} label={castName} />}
+      {!f.dead && <SwingBar state={props.state} f={f} hand="main" />}
+      {!f.dead && <SwingBar state={props.state} f={f} hand="off" />}
+      {f.cast && <Bar kind="craft" value={f.cast.total - f.cast.t} max={f.cast.total} label={`${castName} ${Math.max(0, f.cast.t).toFixed(1)}s`} />}
       {f.statuses.length > 0 && (
         <div class="statuses">
           {[...new Set(f.statuses.map((x) => x.id))].filter((id) => STATUS_LABEL[id] && id !== 'shield').map((id) => (

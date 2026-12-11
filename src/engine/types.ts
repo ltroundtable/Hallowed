@@ -418,6 +418,9 @@ export interface Fighter {
   /** Seconds until the next basic attack, per hand. */
   swing: number;
   offSwing: number;
+  /** Full length of the current basic-attack timers, for the timer bars. */
+  swingMax?: number;
+  offSwingMax?: number;
   /** Wind-up or cast in progress. */
   cast: { ability: string; t: number; total: number; target: number } | null;
   cds: Record<string, number>;

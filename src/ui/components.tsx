@@ -45,7 +45,7 @@ export function fmtNum(n: number): string {
   return Math.floor(n).toLocaleString();
 }
 
-export function Bar(props: { value: number; max: number; kind?: 'hp' | 'xp' | 'progress' | 'enemy' | 'craft'; label?: string }) {
+export function Bar(props: { value: number; max: number; kind?: 'hp' | 'xp' | 'progress' | 'enemy' | 'craft' | 'swing' | 'cast'; label?: string }) {
   const pct = props.max > 0 ? Math.max(0, Math.min(100, (props.value / props.max) * 100)) : 0;
   return (
     <div class={`bar bar-${props.kind ?? 'progress'}`}>
