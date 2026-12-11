@@ -375,29 +375,38 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 ### Weapon families
 
-Weapons come in **families**. Weapons in the same family can have different attribute weights (a shortsword and a rapier are both swords).
+Weapons come in **families**. **Each weapon sets everything itself** (attribute weights, damage, damage type, speed, reach, handedness); the family groups them (a shortsword and a rapier are both swords).
 
 | Family | Notes |
 | --- | --- |
 | Swords | |
-| Knives | |
-| Axes | |
+| Knives | Includes throwing knives |
+| Axes | Includes throwing axes |
 | Bludgeons | |
-| Polearms | |
+| Polearms | Includes javelins |
+| Fist weapons | For unarmed / fist fighting |
+| Shields | Off hand |
 | Bows | |
 | Crossbows | |
-| Launchers | |
+| Launchers | Slings and blowguns. Firearms maybe later (leaning no for now) |
 | Staffs | |
-| Implements | Magical implements: wands, orbs, spellbooks, holy symbols and so on |
+| Implements | Wands, orbs, spellbooks, holy symbols, **instruments** and so on |
 
-- Check for missing families first, then design a small batch of weapons for each family.
-- Weapons and families can be added as we go.
+- **Thrown weapons** are not a family: they sit in the family they belong to (throwing knives are knives, javelins are polearms).
+- **Family mastery:** each hero has a mastery track for each weapon family. It grants bonuses that **last through rebirth**.
+- Next: design a small batch of weapons for each family. Weapons and families can be added as we go.
 
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
-- **Hands, feet, head and other slots** hold special or magical items. They can stay empty until such items are found.
-- **Weights:** light, medium and heavy, each with trade-offs.
+- **Accessory slots:** head, hands, feet, neck, rings, cloak and belt. They hold special or magical items and can stay empty until such items are found.
+- **Weights** (agreed):
+
+| Weight | Gives | Costs |
+| --- | --- | --- |
+| Light | Low armour, a bit more magic resistance, a bit more evasion | Least protection from physical hits |
+| Medium | Balanced armour and magic resistance | No extras either way |
+| Heavy | Most armour, more threat | Slower attack and cast times, lower evasion |
 
 ---
 
@@ -422,11 +431,9 @@ Weapons come in **families**. Weapons in the same family can have different attr
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Possible missing families:** thrown weapons, fist weapons, shields, instruments. Separate families or traits on existing ones?
-2. **Launchers:** what goes in this family?
-3. **What a family shares:** damage type, speed, handedness, or just feel?
-4. **Accessory slots:** which ones (head, hands, feet, neck, rings, cloak)?
-5. **Armour weight trade-offs:** draft in chat.
+1. **Rings:** one ring slot or two?
+2. **Family mastery:** design now, or with the mastery pass?
+3. **Weapon batches:** user describes weapons per family, or Claude drafts a starter batch to react to?
 
 ---
 
