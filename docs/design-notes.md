@@ -140,6 +140,31 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ---
 
+## Combat training map: draft
+
+Every combat action trains an attribute. Amounts are in relative units, multiplied by an enemy-level factor and the class's bonus XP; numbers get tuned in playtesting.
+
+| Action | Trains | Units |
+| --- | --- | --- |
+| Weapon hit (basic attack or martial ability) | Weapon weights, split by proportion | 1 per hit (2 for an ability) |
+| Spell or magic bolt that deals damage | Casting weapon weights, split by proportion | 1 per bolt (2 for a spell) |
+| Kill | Weapon weights | 5 |
+| Crit | Awareness | 0.5 extra |
+| Dodge | Dexterity ⅔, Awareness ⅓ (same as evasion) | 1.5 |
+| Block | Shield weights | 1.5 |
+| Taking a hit | Endurance | 1 per 5% of max HP lost |
+| Heal or shield cast | Awareness (healing power) | 1 per 5% of the target's max HP restored or shielded |
+| Resisting a debuff | Endurance ½, Charisma ½ (same as tenacity) | 2 |
+| Taunt or challenge | Charisma | 2 |
+| Using any ability or spell | Intellect | 0.5 extra ("the more you do something, the easier it gets") |
+
+- **Enemy-level factor:** XP × (enemy combat level ÷ hero combat level), capped, so farming weak enemies gives little.
+- **Weights over 100%** (heavy weapons) split XP by proportion; they don't give extra XP.
+- **Class bonus XP** multiplies XP for the class's attributes (for example Strength +25% for a Squire).
+- **Class XP** = all attribute XP earned, with main-attribute XP counting 1.5×.
+
+---
+
 ## Threat: in progress
 
 Threat decides who each combatant attacks. It is the whole fight as the sum of its parts: attack style, damage type, melee or ranged, armour, skills used, and who is hitting hardest.
@@ -504,7 +529,7 @@ Tactic slots follow the standard schedule.
 
 **Skill strengths:** foraging, astrology and exploring (recovery).
 
-### Songweaver: draft ladder
+### Songweaver (agreed)
 
 **Identity: the performer.** Casts through instruments and song, changing the tune to whatever the moment calls for: damage, healing, buffs or debuffs.
 
@@ -1001,7 +1026,6 @@ Named types with a trait each, so light-armour classes don't all wear the same r
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
-- **Combat training map.** Everything in combat trains an attribute, from attacking to dodging. Map which action trains what after equipment.
 - **Charisma outside combat.** Ideas: better shop prices; a set of general skills tied to each attribute (would expand Charisma a lot, but adds many smaller skills to track). Back burner.
 - **Achievements and progress unlocks.** Unlock extra tactic conditions and party orders. Not designed yet.
 - **Mastery and rebirth.**
@@ -1011,12 +1035,12 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Songweaver (draft ladder above).** Squire, Scout, Guard, Initiate and Acolyte done.
+**Now: combat training map (draft above).** All six base classes done.
 
-1. **Repertoire:** right signature?
-2. **Gear:** implements, knives, swords; light and medium armour?
-3. **Unique specialisations:** Battle Hymns, Lullabies, Dirges, Ballads?
-4. **Actives, passives, capstone:** what to change?
+1. **Heals and shields:** train Awareness (healing power), or the casting weapon's weights like damage spells?
+2. **Intellect from using abilities:** a little Intellect for every ability or spell used, so every class grows some Intellect?
+3. **Enemy-level factor:** scale XP by enemy level against hero level to stop farming weak enemies?
+4. **Anything missing** that should train an attribute (interrupts, stuns, accuracy, auras)?
 
 ---
 
