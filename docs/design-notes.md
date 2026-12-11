@@ -324,6 +324,11 @@ One base class leans on each attribute.
 | **Telekinesis** | Psychic magic (probably class-based) |
 | **Evasive** | Dodging hits |
 | **Mending** | Pure healing |
+| **Lancer** | Polearm reach: controls the space around allies |
+| **Spellblade** | Fighting and casting together (caster melee weapons) |
+| **Ambusher** | Striking unseen, low threat |
+| **Warleader** | Leading the party with auras and orders |
+| **Arcanist** | Pure force magic |
 
 ### Mechanics
 
@@ -350,6 +355,11 @@ Each specialisation gives **one rule that changes how the hero fights**. The upg
 | Telekinesis | Control: shoves enemies out of holds, confuses them into hitting each other, toys with threat. | Briefly takes over an enemy's mind. |
 | Evasive | Each dodge sets up a quick counter-attack; hard to pin, so it draws less threat. | Several dodges in a row guarantee a crit. |
 | Mending | Heals leave lingering regeneration; can revive a downed ally once per fight. | Heals also remove a debuff. |
+| Lancer | *Draft:* attacks enemies engaging any ally; enemies slipping past to the back line take a hit first. | Enemies it hits can't switch targets for a moment. |
+| Spellblade | *Draft:* each melee hit shortens the next spell's cast time; each spell makes the next melee hit add force damage. | Every few hits release a spell through the weapon without using its cooldown. |
+| Ambusher | *Draft:* starts each fight hidden (can't be targeted) until its first attack, which always crits. | After a kill, slips back into hiding for a moment. |
+| Warleader | *Draft:* the active party order also gives an aura (for example, under Focus target the party hits the focus harder; under Protect the protected ally takes less damage). | Enemy deaths shorten the party's cooldowns. |
+| Arcanist | *Draft:* force spells can't be resisted (even by all-magic resistance) or blocked. | Every few spells, the next one hits every enemy. |
 
 The four defensive styles are separated as: **Taunting** makes enemies want you; **Protection** gets between enemies and allies; **Shielded** stops hits outright; **Defensive** survives the hits that land.
 
@@ -652,7 +662,7 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Parked
 
-- **Fighting style gaps.** Come back and look for missing specialisations once weapon and armour types are worked out.
+- **Summoner class.** Summoning will be a class, not a specialisation.
 
 - **Weapon types.** Every type plays differently. Specific weapons get designed later.
 - **Morale.** Ideas so far:
@@ -670,9 +680,11 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Order from here:** ~~weapon types~~ → ~~armour types~~ → fighting-style gap check → base classes.
+**Order from here:** ~~weapon types~~ → ~~armour types~~ → ~~fighting-style gap check~~ → base classes.
 
-1. **Fighting-style gaps:** candidates in chat (reach/polearm, spellblade, ambusher, summoner, warleader, force).
+1. **New specialisation drafts:** Lancer, Spellblade, Ambusher, Warleader, Arcanist mechanics OK?
+2. **Triangle class for the new ones:** suggested Lancer melee, Spellblade magic, Ambusher melee, Warleader melee, Arcanist magic.
+3. **Summoner:** a base class or a rebirth class?
 
 ---
 
