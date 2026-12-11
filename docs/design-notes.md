@@ -589,7 +589,7 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 All deal **force** damage. Elemental versions come later.
 
-### Implements: draft (list drafted by Claude)
+### Implements (agreed)
 
 All deal **force** damage. Same parameters as every other weapon.
 
@@ -645,10 +645,9 @@ All deal **force** damage. Same parameters as every other weapon.
 
 ## Open questions
 
-**Order from here:** weapon and armour types → fighting-style gap check → base classes.
+**Order from here:** ~~weapon types~~ (done) → armour types → fighting-style gap check → base classes.
 
-1. **Implement hand rules:** main hand attacks, off hand adds power and a trait, two-handed instruments work like staffs?
-2. **Implement drafts:** add, cut or change any?
+1. **Armour types:** are light / medium / heavy enough for now, or list armour types within each weight?
 
 ---
 
