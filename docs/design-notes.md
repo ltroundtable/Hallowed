@@ -415,6 +415,19 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 - **Grip toggle:** weapons that can be held in one or two hands (Versatile) have a toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
 - Runeblade: the slashing half goes against armour, the element half against magic resistance.
 
+### Knives: draft
+
+| Knife | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Dagger | One | Piercing | Low | Fast | STR 20 / DEX 80 (100%) | **Opportunist:** more likely to crit against enemies fighting someone else. |
+| Throwing knife | One, thrown (ranged) | Piercing | Low | Very fast | STR 10 / DEX 90 (100%) | **Fan of knives:** every few throws hits every enemy. |
+| Stiletto | One | Piercing | Low | Fast | STR 10 / DEX 90 (100%) | **Coup de grâce:** always crits enemies below a quarter of their HP. |
+| Sword breaker | Off hand | Piercing | Low | Normal | STR 30 / DEX 70 (100%) | **Catch blade:** can catch an enemy's melee weapon, weakening their attacks for a few seconds. |
+| Kris | One | Half piercing, half an element (set by the kris) | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Ritual mark:** hits mark the enemy; the wielder's spells crit marked enemies. |
+| Kukri | One | Slashing | Low–medium | Normal | STR 50 / DEX 50 (100%) | **Woodsman:** also works as a woodcutting and foraging tool. |
+
+Suggested additions (to confirm): Karambit, Darts, Sickle.
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -450,8 +463,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **New swords:** sabre, estoc and runeblade stats OK?
-2. **Next family:** knives.
+1. **Sword breaker:** off hand only?
+2. **Kris attribute:** Awareness (spirits), Charisma (pacts), or another?
+3. **Kukri as a tool:** may some weapons double as gathering tools?
+4. **Suggested knives:** karambit, darts, sickle?
 
 ---
 
