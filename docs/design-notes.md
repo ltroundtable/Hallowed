@@ -433,7 +433,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 - Kris suits Charisma casters (pacts); sickle suits Awareness casters (primal).
 - Poison from darts deals the dart's damage type (piercing) over time; no new damage type.
 
-### Axes: draft
+### Axes (agreed)
 
 | Axe | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -442,8 +442,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Bearded axe | One | Slashing | Medium | Normal | STR 70 / DEX 30 (100%) | **Hook:** drags a shield aside; the next hit on that enemy can't be blocked. |
 | Battleaxe | One or two | Slashing | Medium–high | Slow | One hand: STR 80 / DEX 20 (100%). Two hands: STR 100 / DEX 20 (120%), a little slower. | **Versatile:** grip toggle. |
 | Greataxe | Two | Slashing | Very high | Very slow | STR 120 / DEX 20 (140%) | **Rampage:** killing an enemy makes the next swing come at once. |
+| Double axe | Two | Slashing | Medium per strike | Slow | STR 100 / DEX 30 (130%) | **Twin blades:** every swing strikes twice at reduced damage. |
+| War pick | One | Piercing | Medium | Normal | STR 80 / DEX 20 (100%) | **Puncture:** hits on armoured enemies leave a bleed that ignores armour. |
+| Totem axe | One | Half slashing, half an element (set by the axe) | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Ancestral call:** every few hits, the party gets a short burst of haste. |
 
-Suggested additions (to confirm): Double axe, War pick, Totem axe.
 
 ### Armour
 
@@ -480,9 +482,8 @@ Suggested additions (to confirm): Double axe, War pick, Totem axe.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Axe stats and traits:** OK?
-2. **Battleaxe:** versatile (one or two hands), as drafted?
-3. **Suggested axes:** double axe, war pick, totem axe?
+1. **New axes:** double axe, war pick, totem axe stats OK?
+2. **Next family:** bludgeons.
 
 ---
 
