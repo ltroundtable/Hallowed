@@ -500,11 +500,12 @@ Each fist weapon is a **pair worn on both hands** (one item).
 | Spiked gauntlets | Both (pair) | Bludgeoning or piercing (whichever hurts more) | Low–medium | Normal | STR 60 / DEX 40 (100%) | **Spiked guard:** enemies that hit the wielder in melee take a little damage back. |
 
 
-### Shields: draft
+### Shields (agreed)
 
 Shields go in the off hand only. Extra stats: **block chance** (how often a hit is blocked), **block strength** (how much of a blocked hit is stopped), and a **penalty** for heavy shields. Weights set what blocking trains.
 
-- Draft rule: shields block **physical** attacks only, unless a trait says otherwise.
+- Shields block **physical** attacks only, unless a trait says otherwise. Higher-tier magic-blocking shields can come later.
+- Shields don't attack on their own. **Shield bash is a class ability.**
 - The Shielded specialisation turns blocks into full blocks (see Specialisations).
 
 | Shield | Block chance | Block strength | Penalty | Weights (total) | Trait |
@@ -513,8 +514,8 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 | Round shield | Medium | Medium | None | STR 40 / END 60 (100%) | **Bash back:** blocks can stagger the attacker. |
 | Kite shield | Medium–high | Medium–high | Slightly lower evasion | STR 30 / END 70 (100%) | **Spellward:** can also block magical attacks. |
 | Tower shield | High | High | Slower attacks, lower evasion | STR 40 / END 80 (120%) | **Bulwark:** holds one extra melee attacker. |
+| Spiked shield | Medium | Low–medium | None | STR 60 / END 40 (100%) | **Barbed block:** blocks deal piercing damage back to the attacker. |
 
-Suggested additions (to confirm): Spiked shield, Pavise.
 
 ### Armour
 
@@ -551,10 +552,8 @@ Suggested additions (to confirm): Spiked shield, Pavise.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Shield stats:** block chance, block strength, penalty, weights for training. Right set?
-2. **Physical only:** shields block physical attacks by default; kite shield also blocks magic?
-3. **Shield bash:** do shields attack at all on their own, or only through the Shielded specialisation and abilities?
-4. **Suggested shields:** spiked shield, pavise?
+1. **Spiked shield** stats OK?
+2. **Next family:** bows.
 
 ---
 
