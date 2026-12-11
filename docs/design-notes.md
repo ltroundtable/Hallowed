@@ -528,6 +528,8 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 | Greatbow | Two, ranged | Piercing | Very high | Very slow | STR 80 / DEX 50 (130%) | **Knockdown:** hits knock the enemy down. |
 
 - **Ammunition (hybrid):** bows shoot ordinary arrows for free (piercing). **Special arrows** are tracked by quantity and can add magic damage, debuffs or conditions.
+  - Special arrows are **fired through tactics** (for example "fire arrows: enemy is weak to fire"). No quiver or ammo slot.
+  - **Crossbows** get special bolts the same way. **Launchers** may get one or two special ammo types; bows stay the main special-ammo weapon.
 
 ### Armour
 
@@ -564,10 +566,8 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Greatbow** stats OK?
-2. **Special arrows, how they're used:** loaded into a quiver until used up, or fired through tactics (for example "fire arrows: enemy is weak to fire")?
-3. **Special ammo for other families:** do crossbows (bolts) and launchers (stones, darts) get special ammo too?
-4. **Where special arrows come from:** crafted, looted, or both?
+1. **Where special ammo comes from:** crafted, looted, or both?
+2. **Next family:** crossbows.
 
 ---
 
