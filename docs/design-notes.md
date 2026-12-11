@@ -371,6 +371,36 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 ---
 
+## Weapons and armour: in progress
+
+### Weapon families
+
+Weapons come in **families**. Weapons in the same family can have different attribute weights (a shortsword and a rapier are both swords).
+
+| Family | Notes |
+| --- | --- |
+| Swords | |
+| Knives | |
+| Axes | |
+| Bludgeons | |
+| Polearms | |
+| Bows | |
+| Crossbows | |
+| Launchers | |
+| Staffs | |
+| Implements | Magical implements: wands, orbs, spellbooks, holy symbols and so on |
+
+- Check for missing families first, then design a small batch of weapons for each family.
+- Weapons and families can be added as we go.
+
+### Armour
+
+- **One armour set** (body armour) provides the main armour stat.
+- **Hands, feet, head and other slots** hold special or magical items. They can stay empty until such items are found.
+- **Weights:** light, medium and heavy, each with trade-offs.
+
+---
+
 ## Parked
 
 - **Fighting style gaps.** Come back and look for missing specialisations once weapon and armour types are worked out.
@@ -392,9 +422,11 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Weapon list:** user to describe the weapon types.
-2. **Armour:** user to describe armour types; one armour slot or several (head, chest, legs and so on)?
-3. **Armour weight classes:** light / medium / heavy with trade-offs?
+1. **Possible missing families:** thrown weapons, fist weapons, shields, instruments. Separate families or traits on existing ones?
+2. **Launchers:** what goes in this family?
+3. **What a family shares:** damage type, speed, handedness, or just feel?
+4. **Accessory slots:** which ones (head, hands, feet, neck, rings, cloak)?
+5. **Armour weight trade-offs:** draft in chat.
 
 ---
 
