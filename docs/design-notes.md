@@ -532,7 +532,7 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
   - Special ammo is **crafted and found as loot**.
   - **Crossbows** get special bolts the same way. **Launchers** may get one or two special ammo types; bows stay the main special-ammo weapon.
 
-### Crossbows: draft (list drafted by Claude)
+### Crossbows (agreed)
 
 Family idea: crossbows have **high base damage but low attribute scaling (under 100%)**, and slow reloads. Strong early and easy for anyone to use; bows overtake them as attributes grow.
 
@@ -543,7 +543,7 @@ Family idea: crossbows have **high base damage but low attribute scaling (under 
 | Repeating crossbow | Two, ranged | Piercing | Low | Fast bursts, long reload | STR 10 / DEX 60 (70%) | **Magazine:** fires a burst of three, then reloads. |
 | Heavy crossbow | Two, ranged | Piercing | Very high | Very slow | STR 40 / DEX 50 (90%) | **Impact:** hits stagger, interrupting casts. |
 
-Optional extra: Arbalest.
+- **Hand crossbow** can go in the off hand beside a melee weapon. Reach still comes from the main-hand weapon.
 
 ### Armour
 
@@ -580,9 +580,7 @@ Optional extra: Arbalest.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Crossbow family idea:** high base damage, under-100% scaling, slow reloads?
-2. **Hand crossbow in the off hand** beside a melee weapon?
-3. **Crossbow list:** add, cut or change any (arbalest)?
+1. **Next family:** launchers (slings and blowguns).
 
 ---
 
