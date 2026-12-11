@@ -289,17 +289,17 @@ One base class leans on each attribute.
 | Main attribute | Strength |
 | Class attribute weights | STR 100% |
 | Bonus XP | Strength +25%, Endurance +10% |
-| Allowed weapons | Swords, axes, bludgeons, polearms, knives, shields (thrown weapons in those families included) |
+| Allowed weapons | Swords, axes, bludgeons, polearms, knives (daggers), shields, **bows** (thrown weapons in those families included) |
 | Allowed armour | Medium and heavy |
 | Threat modifier | Normal. High Charisma raises it (a squire who stands out draws the eye). |
-| Signature mechanic | **Arsenal:** carries a second weapon set and can swap mid-fight. Swaps are set through tactics (for example "enemy weak to bludgeoning → swap to the mace"). |
+| Signature mechanic (agreed) | **Arsenal:** carries a second weapon set and can swap mid-fight. Swaps are set through tactics (for example "enemy weak to bludgeoning → swap to the mace"). |
 
 **Ladder**
 
 | Level | Reward | Draft |
 | --- | --- | --- |
 | 5 | Active 1 | **Power Strike:** a heavy blow for 150% weapon damage. |
-| 10 | Specialisation 1 | Choose from Heavy Weapons, Duelist or Lancer. |
+| 10 | Specialisation 1 | Choose from: **offensive** Heavy Weapons, Duelist, Dual Wielder, Lancer, Sharpshooter, Thrower, Warleader; **defensive** Shielded, Defensive, Protection. |
 | 15 | Active 1 upgrade (pick one) | **Crushing:** also wears down the target's armour for a while. **Swift:** shorter wind-up and cooldown. |
 | 20 | Combat passive 1 | **Shoulder to Shoulder (aura):** allies attacking the same enemy as the Squire hit it harder. |
 | 25 | Skill passive 1 | **Strong Back:** better woodcutting and mining yields, growing every level. |
@@ -322,6 +322,8 @@ One base class leans on each attribute.
 Tactic slots follow the standard schedule (2 at level 1, one more every 10 levels from 20 to 90).
 
 **Skill strengths:** woodcutting, mining, and weapon and armour crafting.
+
+*Skill passives and skill strengths wait for the full gathering and crafting skill list.*
 
 ### Specialisations
 
@@ -346,7 +348,7 @@ Tactic slots follow the standard schedule (2 at level 1, one more every 10 level
 - **No stacking numbers on numbers.** A specialisation should feel like the hero *picks a way of fighting*, not like a stat bonus.
 - **Magic elements:** earth, water, air, fire, light, dark and psychic. Other magic damage falls into one of these (lightning is air, frost is water, and so on).
 - Specialisations are purely about playstyle; the weapon sets the triangle class.
-- How many options each class offers, and whether the second specialisation can be upgraded: decided as we design them.
+- Classes can offer **a wide choice** of specialisations (the Squire draft has ten). Whether the second specialisation can be upgraded: decided later.
 
 ### The styles
 
@@ -729,10 +731,9 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 **Now: the Squire (draft ladder above).**
 
-1. **Arsenal:** a second weapon set (an extra gear slot only Squires get), swapped through tactics. Right signature?
-2. **Gear:** weapon families and medium/heavy armour OK?
-3. **Specialisation options:** Heavy Weapons, Duelist, Lancer (Warleader and Dual Wielder as alternatives)?
-4. **Actives, passives, capstone:** what to change?
+1. **Gathering and crafting skill list:** user to list, so skill passives and skill strengths use up-to-date skills.
+2. **Squire specialisation list:** the ten options OK?
+3. **Actives, passives, capstone:** what to change?
 
 ---
 
