@@ -447,6 +447,23 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Totem axe | One | Half slashing, half an element (set by the axe) | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Ancestral call:** every few hits, the party gets a short burst of haste. |
 
 
+### Bludgeons: draft
+
+| Bludgeon | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Club | One | Bludgeoning | Low | Normal | STR 60 / DEX 40 (100%) | **Common:** every class can use clubs. |
+| Light hammer | One, melee or thrown | Bludgeoning | Low | Fast | STR 50 / DEX 50 (100%) | **Hurl:** thrown when no enemy is in reach. |
+| Mace | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Concussive:** crits stun briefly. |
+| Flail | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Over the guard:** can't be blocked by shields. |
+| Morningstar | One | Bludgeoning or piercing | Medium | Normal | STR 70 / DEX 30 (100%) | **Spiked head:** each hit uses whichever of its two types the target is weaker to. |
+| Warhammer | One | Bludgeoning | Medium–high | Slow | STR 90 / DEX 20 (110%) | **Ringing blow:** hits daze, lowering the enemy's accuracy briefly. |
+| Bo staff | Two | Bludgeoning | Low | Fast | STR 40 / DEX 70 (110%) | **Deflect:** knocks aside some thrown and ranged attacks. |
+| Meteor hammer | Two | Bludgeoning | Medium | Normal | STR 50 / DEX 60 (110%) | **Whirling reach:** can strike any enemy, not only those engaging the wielder. |
+| Great club | Two | Bludgeoning | High | Slow | STR 110 / DEX 10 (120%) | **Shove:** hits knock the enemy back, breaking its hold on an ally. |
+| Maul | Two | Bludgeoning | Very high | Very slow | STR 120 / DEX 10 (130%) | **Earthshaker:** every few swings knocks down every enemy engaging the wielder. |
+
+Suggested additions (to confirm): Sceptre, Sap, Nunchaku.
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -482,8 +499,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **New axes:** double axe, war pick, totem axe stats OK?
-2. **Next family:** bludgeons.
+1. **Bo staff and the staffs family:** bo staff stays in bludgeons, and the staffs family is for magic staves?
+2. **Morningstar:** uses whichever type hurts more, instead of the half-and-half split. OK as an exception?
+3. **Club "Common":** every class can use clubs, despite class gear limits?
+4. **Suggested bludgeons:** sceptre, sap, nunchaku?
 
 ---
 
