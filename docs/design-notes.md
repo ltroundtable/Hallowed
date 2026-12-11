@@ -454,6 +454,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Club | One | Bludgeoning | Low | Normal | STR 60 / DEX 40 (100%) | **Common:** every class can use clubs. |
 | Light hammer | One, melee or thrown | Bludgeoning | Low | Fast | STR 50 / DEX 50 (100%) | **Hurl:** thrown when no enemy is in reach. |
 | Mace | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Concussive:** crits stun briefly. |
+| Ceremonial mace | One | Half bludgeoning, half light | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Blessing:** hits give the wielder's most-hurt ally a small shield. |
 | Flail | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Over the guard:** can't be blocked by shields. |
 | Morningstar | One | Bludgeoning or piercing | Medium | Normal | STR 70 / DEX 30 (100%) | **Spiked head:** each hit uses whichever of its two types the target is weaker to. |
 | Warhammer | One | Bludgeoning | Medium–high | Slow | STR 90 / DEX 20 (110%) | **Ringing blow:** hits daze, lowering the enemy's accuracy briefly. |
@@ -462,7 +463,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Great club | Two | Bludgeoning | High | Slow | STR 110 / DEX 10 (120%) | **Shove:** hits knock the enemy back, breaking its hold on an ally. |
 | Maul | Two | Bludgeoning | Very high | Very slow | STR 120 / DEX 10 (130%) | **Earthshaker:** every few swings knocks down every enemy engaging the wielder. |
 
-Suggested additions (to confirm): Sceptre, Sap, Nunchaku.
+Suggested additions (to confirm): Sceptre (Charisma, if ceremonial mace takes Awareness), Sap, Nunchaku.
 
 ### Armour
 
@@ -503,6 +504,7 @@ Suggested additions (to confirm): Sceptre, Sap, Nunchaku.
 2. **Morningstar:** uses whichever type hurts more, instead of the half-and-half split. OK as an exception?
 3. **Club "Common":** every class can use clubs, despite class gear limits?
 4. **Suggested bludgeons:** sceptre, sap, nunchaku?
+5. **Ceremonial mace:** Awareness and light damage, as drafted?
 
 ---
 
