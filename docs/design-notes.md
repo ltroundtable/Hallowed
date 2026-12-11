@@ -705,7 +705,8 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
 - **Gathering feeds crafting.** Woodcutting logs go to woodworking; hunting gives animal parts for leatherworking and a few other skills. Each skill's inputs and outputs are defined when we go over it.
 - **Plan first, build later.** All skills are planned before building; the build can come in batches.
 - **Exploring opens gathering.**
-  - **Exploring takes the whole party** (every unlocked hero). The party either explores together or each hero works an idle gathering or crafting skill. Clicking Explore pulls every hero out of whatever they're doing.
+  - **Exploring takes the whole party** (every unlocked hero). The party either explores together or each hero works an idle gathering or crafting skill. Clicking Explore pulls every hero out of whatever they're doing. When exploring ends, the party rests at camp; nobody goes back to their old job on their own.
+  - **Rested experience** (like WoW): resting at camp with full HP builds rested experience, which boosts experience earned. Details being worked out.
   - Exploring runs on a timer. When the timer runs down, a random event from that area happens. (This is part of the exploring design, which is still to come.)
   - In a gathering event, the hero with the highest level in that skill does the gathering. It gives skill XP and resources, as long as someone in the party has the level. If nobody does, the event is skipped and the log says no one is skilled enough.
   - Each resource has to be gathered through exploring a set number of times before it unlocks for idle gathering in its skill's tab: **10 times at tier 1, plus 5 per tier after that** (the resource's own tier: oak 1, pine 2, willow 3, ghostwood 4 → 10, 15, 20, 25). Gathers by any hero count for the whole party.
@@ -720,6 +721,8 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
   - They only speed up idle gathering. Gathering while exploring always takes the normal time.
 - **Crafting stations:** one per crafting skill. Upgrading a station speeds up its craft.
 - **Construction** builds and upgrades both tools and stations, using materials. Camp upgrades move to construction too; that waits until we design construction.
+- **Skill XP trains the skill's attribute** with a share of it: small for gathering, a bit more for crafting. Exact shares set later.
+- **Planning order:** tier 1 of every skill first, starting with woodcutting; later tiers after that.
 - **Two tabs, Gathering and Crafting.** Each opens into a list of its skills, and each skill has its own page. Astrology goes under Gathering.
 
 **Skill list (from the user):**
