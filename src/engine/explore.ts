@@ -3,7 +3,8 @@ import { ENEMIES } from '../data/enemies';
 import { ITEMS } from '../data/items';
 import { REGION_MAP } from '../data/regions';
 import { startCombat, tickCombat } from './combat';
-import { addItem, addLog, createMember, memberStats, rand, removeItem } from './state';
+import { maxHp } from './stats';
+import { addItem, addLog, bestPassive, createMember, rand, removeItem } from './state';
 import type { GameState, Member, PoiDef, RegionDef } from './types';
 
 /** Chance per second of an encounter while exploring. */
@@ -13,21 +14,29 @@ const REST_REGEN = 0.015;
 const REST_ENTER = 0.5;
 const REST_EXIT = 0.95;
 const FOOD_THRESHOLD = 0.6;
+/** Combat runs in steps no longer than this, so short casts and wind-ups resolve faithfully. */
+const COMBAT_STEP = 0.25;
 
 export function explorers(state: GameState): Member[] {
   return state.members.filter((m) => m.activity.type === 'explore' && !m.downed);
 }
 
 /** Percent of the region revealed per second. */
-export function exploreRate(state: GameState, partySize: number, region: RegionDef): number {
-  if (partySize === 0) return 0;
-  const sizeBonus = 1 + 0.2 * (partySize - 1);
+export function exploreRate(state: GameState, party: Member[], region: RegionDef): number {
+  if (party.length === 0) return 0;
+  const sizeBonus = 1 + 0.2 * (party.length - 1);
   const scout = 1 + 0.12 * (state.upgrades.scout ?? 0);
-  return (0.06 * sizeBonus * scout) / region.size;
+  const trail = 1 + bestPassive(party, 'trailbreaker');
+  return (0.06 * sizeBonus * scout * trail) / region.size;
+}
+
+/** Ambushes per second while exploring (Night Watch cuts them, up to 40%). */
+export function encounterRate(party: Member[]): number {
+  return ENCOUNTER_RATE * (1 - Math.min(0.4, bestPassive(party, 'night_watch')));
 }
 
 function hpRatio(m: Member) {
-  return m.hp / memberStats(m).maxHp;
+  return m.hp / maxHp(m);
 }
 
 function eat(state: GameState, party: Member[]) {
@@ -43,12 +52,12 @@ function eat(state: GameState, party: Member[]) {
     const food = foods.find((f) => f.consumable!.heal >= missing && (state.inventory[f.id] ?? 0) > 0)
       ?? [...foods].reverse().find((f) => (state.inventory[f.id] ?? 0) > 0);
     if (!food || !removeItem(state, food.id, 1)) return;
-    const max = memberStats(m).maxHp;
+    const max = maxHp(m);
     m.hp = Math.min(max, m.hp + max * food.consumable!.heal);
   }
 }
 
-function discover(state: GameState, region: RegionDef, poi: PoiDef) {
+function discover(state: GameState, region: RegionDef, poi: PoiDef, party: Member[]) {
   state.regions[region.id].discovered.push(poi.id);
   switch (poi.type) {
     case 'node':
@@ -61,12 +70,16 @@ function discover(state: GameState, region: RegionDef, poi: PoiDef) {
       break;
     }
     case 'cache': {
-      state.gold += poi.gold;
+      // Keen Eye finds more in caches.
+      const mult = 1 + bestPassive(party, 'keen_eye');
+      const gold = Math.round(poi.gold * mult);
+      state.gold += gold;
       const parts = Object.entries(poi.items).map(([id, q]) => {
-        addItem(state, id, q);
-        return `${q} ${ITEMS[id].name}`;
+        const n = Math.round(q * mult);
+        addItem(state, id, n);
+        return `${n} ${ITEMS[id].name}`;
       });
-      addLog(state, `Found ${poi.name}: ${[`${poi.gold} gold`, ...parts].join(', ')}.`, 'discover', poi.icon);
+      addLog(state, `Found ${poi.name}: ${[`${gold} gold`, ...parts].join(', ')}.`, 'discover', poi.icon);
       break;
     }
   }
@@ -75,7 +88,7 @@ function discover(state: GameState, region: RegionDef, poi: PoiDef) {
 export function tickExpedition(state: GameState, dt: number): void {
   const exp = state.expedition;
   if (exp.combat) {
-    tickCombat(state, dt);
+    for (let left = dt; left > 1e-9 && exp.combat; left -= COMBAT_STEP) tickCombat(state, Math.min(COMBAT_STEP, left));
     return;
   }
   const party = explorers(state);
@@ -86,9 +99,10 @@ export function tickExpedition(state: GameState, dt: number): void {
   const region = REGION_MAP[exp.regionId];
   const rs = state.regions[region.id];
 
+  const restRegen = REST_REGEN * (1 + bestPassive(party, 'field_medic'));
   for (const m of party) {
-    const max = memberStats(m).maxHp;
-    m.hp = Math.min(max, m.hp + max * (exp.status === 'resting' ? REST_REGEN : FIELD_REGEN) * dt);
+    const max = maxHp(m);
+    m.hp = Math.min(max, m.hp + max * (exp.status === 'resting' ? restRegen : FIELD_REGEN) * dt);
   }
   eat(state, party);
 
@@ -102,20 +116,22 @@ export function tickExpedition(state: GameState, dt: number): void {
   }
   exp.status = 'exploring';
 
-  if (exp.challengeBoss && rs.progress >= 100 && !rs.bossDefeated) {
+  // A boss challenge waits until nobody assigned to the expedition is still knocked out.
+  const waiting = state.members.some((m) => m.activity.type === 'explore' && m.downed);
+  if (exp.challengeBoss && rs.progress >= 100 && !rs.bossDefeated && !waiting) {
     startCombat(state, party, true);
     return;
   }
 
   if (rs.progress < 100) {
-    rs.progress = Math.min(100, rs.progress + exploreRate(state, party.length, region) * dt);
+    rs.progress = Math.min(100, rs.progress + exploreRate(state, party, region) * dt);
     for (const poi of region.pois) {
-      if (poi.at <= rs.progress && !rs.discovered.includes(poi.id)) discover(state, region, poi);
+      if (poi.at <= rs.progress && !rs.discovered.includes(poi.id)) discover(state, region, poi, party);
     }
     if (rs.progress >= 100) {
       addLog(state, `${region.name} fully explored! ${ENEMIES[region.boss].name} awaits — challenge it when ready.`, 'discover', 'treasure-map');
     }
   }
 
-  if (rand(state) < ENCOUNTER_RATE * dt) startCombat(state, party, false);
+  if (rand(state) < encounterRate(party) * dt) startCombat(state, party, false);
 }

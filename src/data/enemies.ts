@@ -1,30 +1,85 @@
 import type { EnemyDef } from '../engine/types';
 
-// Base stats are at level 1; units are scaled by their encounter level (see engine/combat.ts).
+// Enemies use the same six attributes and formulas as heroes. Their attribute budget at a level is
+// B.enemy.budget, spread by `spread`; their weapon (tier set by level) decides how they fight.
 const list: EnemyDef[] = [
-  // Whispering Woods
-  { id: 'wolf', name: 'Grey Wolf', icon: 'wolf-head', color: '#e3a3a3', hp: 34, atk: 9, def: 1, spd: 1.2, xp: 8, gold: 1, drops: [{ item: 'hide', chance: 0.5, min: 1, max: 1 }] },
-  { id: 'sprite', name: 'Bramble Sprite', icon: 'fairy', color: '#e3a3a3', hp: 25, atk: 10, def: 0, spd: 1.0, xp: 7, gold: 2, drops: [{ item: 'healroot', chance: 0.2, min: 1, max: 1 }, { item: 'berries', chance: 0.4, min: 1, max: 3 }] },
-  { id: 'bandit', name: 'Woodland Bandit', icon: 'bandit', color: '#e3a3a3', hp: 46, atk: 10, def: 3, spd: 0.9, xp: 12, gold: 6, drops: [{ item: 'copper_ore', chance: 0.25, min: 1, max: 2 }] },
-  { id: 'thornback', name: 'Old Thornback', icon: 'boar', color: '#ff7a66', hp: 620, atk: 20, def: 5, spd: 1.0, xp: 150, gold: 60, drops: [{ item: 'thornback_tusk', chance: 1, min: 1, max: 1 }, { item: 'hide', chance: 1, min: 3, max: 5 }] },
+  // ---------- Whispering Woods ----------
+  { id: 'wolf', name: 'Grey Wolf', icon: 'wolf-head', color: '#e3a3a3', spread: { str: 0.25, dex: 0.3, end: 0.25, awa: 0.2 }, hpMult: 0.9,
+    weights: { str: 0.5, dex: 0.5 }, weapon: 'bite', armour: 'hide_armour', tags: { fire: 'weak' },
+    xp: 8, gold: 1, drops: [{ item: 'hide', chance: 0.5, min: 1, max: 1 }] },
+  { id: 'sprite', name: 'Bramble Sprite', icon: 'fairy', color: '#e3a3a3', spread: { awa: 0.35, int: 0.25, dex: 0.25, end: 0.15 }, hpMult: 0.7,
+    weights: { awa: 1 }, weapon: 'thorn_spit', armour: 'robes', tags: { earth: 'resist', fire: 'weak' },
+    xp: 7, gold: 2, drops: [{ item: 'healroot', chance: 0.2, min: 1, max: 1 }, { item: 'berries', chance: 0.4, min: 1, max: 3 }] },
+  { id: 'bandit', name: 'Woodland Bandit', icon: 'bandit', color: '#e3a3a3', spread: { str: 0.3, dex: 0.3, end: 0.25, cha: 0.15 }, hpMult: 1,
+    weights: { str: 0.5, dex: 0.5 }, weapon: 'club', armour: 'leather_armour',
+    xp: 12, gold: 6, drops: [{ item: 'copper_ore', chance: 0.25, min: 1, max: 2 }] },
+  { id: 'bandit_archer', name: 'Bandit Archer', icon: 'bowman', color: '#e3a3a3', spread: { dex: 0.4, awa: 0.25, end: 0.2, str: 0.15 }, hpMult: 0.85,
+    weights: { dex: 1 }, weapon: 'shortbow', armour: 'leather_armour',
+    xp: 12, gold: 6, drops: [{ item: 'oak_log', chance: 0.3, min: 1, max: 2 }] },
+  { id: 'thornback', name: 'Old Thornback', icon: 'boar', color: '#ff7a66', boss: true, spread: { str: 0.35, end: 0.4, dex: 0.1, awa: 0.15 }, hpMult: 1,
+    weights: { str: 1 }, weapon: 'gore', armour: 'hide_armour', tags: { piercing: 'resist', fire: 'weak' },
+    ability: { id: 'charge', name: 'Trampling Charge', windup: 1.5, cooldown: 10, mult: 2.2 },
+    xp: 150, gold: 60, drops: [{ item: 'thornback_tusk', chance: 1, min: 1, max: 1 }, { item: 'hide', chance: 1, min: 3, max: 5 }] },
 
-  // Stonefall Hills
-  { id: 'goblin', name: 'Goblin Raider', icon: 'goblin-head', color: '#e3a3a3', hp: 39, atk: 11, def: 3, spd: 1.1, xp: 14, gold: 6, drops: [{ item: 'iron_ore', chance: 0.25, min: 1, max: 2 }, { item: 'coal', chance: 0.25, min: 1, max: 2 }] },
-  { id: 'crawler', name: 'Rock Crawler', icon: 'scorpion', color: '#e3a3a3', hp: 57, atk: 10, def: 8, spd: 0.7, xp: 16, gold: 3, drops: [{ item: 'hide', chance: 0.4, min: 1, max: 2 }] },
-  { id: 'harpy', name: 'Harpy', icon: 'harpy', color: '#e3a3a3', hp: 32, atk: 12, def: 2, spd: 1.5, xp: 15, gold: 4, drops: [{ item: 'harpy_feather', chance: 0.45, min: 1, max: 2 }] },
-  { id: 'golem', name: 'Stonefall Golem', icon: 'rock-golem', color: '#ff7a66', hp: 780, atk: 17, def: 12, spd: 0.6, aoe: true, xp: 400, gold: 150, drops: [{ item: 'golem_core', chance: 1, min: 1, max: 1 }, { item: 'iron_ore', chance: 1, min: 5, max: 10 }] },
+  // ---------- Stonefall Hills ----------
+  { id: 'goblin', name: 'Goblin Raider', icon: 'goblin-head', color: '#e3a3a3', spread: { dex: 0.35, str: 0.25, end: 0.2, awa: 0.2 }, hpMult: 0.9,
+    weights: { str: 0.5, dex: 0.5 }, weapon: 'handaxe', offhand: 'round_shield', armour: 'leather_armour',
+    xp: 14, gold: 6, drops: [{ item: 'iron_ore', chance: 0.25, min: 1, max: 2 }, { item: 'coal', chance: 0.25, min: 1, max: 2 }] },
+  { id: 'goblin_slinger', name: 'Goblin Slinger', icon: 'goblin', color: '#e3a3a3', spread: { dex: 0.4, awa: 0.3, end: 0.15, str: 0.15 }, hpMult: 0.8,
+    weights: { dex: 0.7, str: 0.3 }, weapon: 'sling', armour: 'padded_cloth',
+    xp: 14, gold: 6, drops: [{ item: 'coal', chance: 0.3, min: 1, max: 2 }] },
+  { id: 'crawler', name: 'Rock Crawler', icon: 'scorpion', color: '#e3a3a3', spread: { end: 0.4, str: 0.35, dex: 0.1, awa: 0.15 }, hpMult: 1.2,
+    weights: { str: 1 }, weapon: 'pincers', armour: 'scale_mail', tags: { slashing: 'resist', bludgeoning: 'weak' },
+    xp: 16, gold: 3, drops: [{ item: 'hide', chance: 0.4, min: 1, max: 2 }] },
+  { id: 'harpy', name: 'Harpy', icon: 'harpy', color: '#e3a3a3', spread: { dex: 0.45, awa: 0.3, str: 0.1, end: 0.15 }, hpMult: 0.8,
+    weights: { dex: 1 }, weapon: 'talons', armour: 'silk_garb', tags: { piercing: 'weak', air: 'resist' },
+    xp: 15, gold: 4, drops: [{ item: 'harpy_feather', chance: 0.45, min: 1, max: 2 }] },
+  { id: 'golem', name: 'Stonefall Golem', icon: 'rock-golem', color: '#ff7a66', boss: true, spread: { end: 0.45, str: 0.4, awa: 0.15 }, hpMult: 1.1,
+    weights: { str: 1, end: 0.3 }, weapon: 'slam', armour: 'plate_armour', tags: { piercing: 'resist', slashing: 'resist', bludgeoning: 'weak', water: 'weak' },
+    ability: { id: 'ground_slam', name: 'Ground Slam', windup: 2, cooldown: 12, mult: 1.2, aoe: true, status: { id: 'knockdown', dur: 1.5 } },
+    xp: 400, gold: 150, drops: [{ item: 'golem_core', chance: 1, min: 1, max: 1 }, { item: 'iron_ore', chance: 1, min: 5, max: 10 }] },
 
-  // Mirelake Fens
-  { id: 'lurker', name: 'Bog Lurker', icon: 'croc-jaws', color: '#e3a3a3', hp: 63, atk: 12, def: 5, spd: 0.9, xp: 24, gold: 8, drops: [{ item: 'hide', chance: 0.5, min: 1, max: 2 }, { item: 'mire_eel', chance: 0.2, min: 1, max: 1 }] },
-  { id: 'wisp', name: "Will-o'-Wisp", icon: 'lantern-flame', color: '#e3a3a3', hp: 34, atk: 11, def: 1, spd: 1.3, aoe: true, xp: 22, gold: 6, drops: [{ item: 'wisp_essence', chance: 0.5, min: 1, max: 2 }] },
-  { id: 'drowned', name: 'The Drowned', icon: 'shambling-zombie', color: '#e3a3a3', hp: 69, atk: 14, def: 4, spd: 0.8, xp: 26, gold: 12, drops: [{ item: 'silver_ore', chance: 0.25, min: 1, max: 2 }] },
-  { id: 'hag', name: 'Mire Hag', icon: 'witch-face', color: '#ff7a66', hp: 700, atk: 16, def: 10, spd: 0.8, aoe: true, xp: 900, gold: 400, drops: [{ item: 'hag_eye', chance: 1, min: 1, max: 1 }, { item: 'glowcap', chance: 1, min: 4, max: 8 }] },
+  // ---------- Mirelake Fens ----------
+  { id: 'lurker', name: 'Bog Lurker', icon: 'croc-jaws', color: '#e3a3a3', spread: { str: 0.35, end: 0.35, dex: 0.15, awa: 0.15 }, hpMult: 1.1,
+    weights: { str: 0.7, dex: 0.3 }, weapon: 'bite', armour: 'hide_armour', tags: { water: 'resist', air: 'weak' },
+    ability: { id: 'death_roll', name: 'Death Roll', windup: 1.2, cooldown: 14, mult: 2 },
+    xp: 24, gold: 8, drops: [{ item: 'hide', chance: 0.5, min: 1, max: 2 }, { item: 'mire_eel', chance: 0.2, min: 1, max: 1 }] },
+  { id: 'wisp', name: "Will-o'-Wisp", icon: 'lantern-flame', color: '#e3a3a3', spread: { int: 0.4, awa: 0.3, dex: 0.2, end: 0.1 }, hpMult: 0.7,
+    weights: { int: 1 }, weapon: 'wisp_flame', armour: 'robes', tags: { fire: 'immune', water: 'weak', piercing: 'resist', slashing: 'resist' },
+    xp: 22, gold: 6, drops: [{ item: 'wisp_essence', chance: 0.5, min: 1, max: 2 }] },
+  { id: 'drowned', name: 'The Drowned', icon: 'shambling-zombie', color: '#e3a3a3', spread: { str: 0.35, end: 0.4, dex: 0.1, cha: 0.15 }, hpMult: 1.1,
+    weights: { str: 0.7, dex: 0.3 }, weapon: 'drowned_grasp', armour: 'leather_armour', tags: { water: 'resist', fire: 'weak', light: 'weak' },
+    xp: 26, gold: 12, drops: [{ item: 'silver_ore', chance: 0.25, min: 1, max: 2 }] },
+  { id: 'cultist', name: 'Fen Cultist', icon: 'cultist', color: '#e3a3a3', spread: { int: 0.4, awa: 0.2, cha: 0.2, end: 0.2 }, hpMult: 0.8,
+    weights: { int: 1 }, weapon: 'apprentice_wand', armour: 'robes', element: 'dark', tags: { light: 'weak' },
+    ability: { id: 'hex_bolt', name: 'Hex Bolt', windup: 1.5, cooldown: 8, mult: 2, spell: true, type: 'dark' },
+    xp: 24, gold: 10, drops: [{ item: 'glowcap', chance: 0.3, min: 1, max: 1 }] },
+  { id: 'hag', name: 'Mire Hag', icon: 'witch-face', color: '#ff7a66', boss: true, spread: { int: 0.4, awa: 0.25, end: 0.25, cha: 0.1 }, hpMult: 1,
+    weights: { int: 1 }, weapon: 'hex', armour: 'robes', tags: { dark: 'resist', light: 'weak' },
+    ability: { id: 'mire_curse', name: 'Curse of the Mire', windup: 2.5, cooldown: 14, mult: 1.3, aoe: true, spell: true, type: 'dark', status: { id: 'weaken', dur: 6, val: 0.2 } },
+    xp: 900, gold: 400, drops: [{ item: 'hag_eye', chance: 1, min: 1, max: 1 }, { item: 'glowcap', chance: 1, min: 4, max: 8 }] },
 
-  // Hallowed Crypts
-  { id: 'skeleton', name: 'Skeleton Guard', icon: 'skeleton', color: '#e3a3a3', hp: 69, atk: 14, def: 8, spd: 0.9, xp: 36, gold: 14, drops: [{ item: 'moonstone', chance: 0.15, min: 1, max: 1 }] },
-  { id: 'wraith', name: 'Wraith', icon: 'floating-ghost', color: '#e3a3a3', hp: 52, atk: 15, def: 2, spd: 1.2, aoe: true, xp: 38, gold: 12, drops: [{ item: 'ectoplasm', chance: 0.5, min: 1, max: 2 }] },
-  { id: 'ghoul', name: 'Ghoul', icon: 'ogre', color: '#e3a3a3', hp: 80, atk: 15, def: 5, spd: 1.0, xp: 40, gold: 10, drops: [{ item: 'grave_moss', chance: 0.3, min: 1, max: 2 }] },
-  { id: 'hollow_king', name: 'The Hollow King', icon: 'crowned-skull', color: '#ff7a66', hp: 900, atk: 18, def: 12, spd: 0.9, aoe: true, xp: 3000, gold: 2000, drops: [{ item: 'hollow_crown', chance: 1, min: 1, max: 1 }] },
+  // ---------- Hallowed Crypts ----------
+  { id: 'skeleton', name: 'Skeleton Guard', icon: 'skeleton', color: '#e3a3a3', spread: { str: 0.35, end: 0.3, dex: 0.2, awa: 0.15 }, hpMult: 1,
+    weights: { str: 0.6, dex: 0.4 }, weapon: 'longsword', offhand: 'round_shield', armour: 'chain_mail', tags: { piercing: 'resist', bludgeoning: 'weak' }, parry: 0.1,
+    xp: 36, gold: 14, drops: [{ item: 'moonstone', chance: 0.15, min: 1, max: 1 }] },
+  { id: 'skeleton_archer', name: 'Skeleton Archer', icon: 'skeleton', color: '#e3c3a3', spread: { dex: 0.4, awa: 0.3, str: 0.15, end: 0.15 }, hpMult: 0.85,
+    weights: { dex: 1 }, weapon: 'longbow', armour: 'leather_armour', tags: { piercing: 'resist', bludgeoning: 'weak' },
+    xp: 34, gold: 12, drops: [{ item: 'ghostwood', chance: 0.2, min: 1, max: 1 }] },
+  { id: 'wraith', name: 'Wraith', icon: 'floating-ghost', color: '#e3a3a3', spread: { int: 0.35, awa: 0.3, dex: 0.2, end: 0.15 }, hpMult: 0.8,
+    weights: { int: 1 }, weapon: 'grave_touch', armour: 'robes', tags: { piercing: 'resist', slashing: 'resist', bludgeoning: 'resist', dark: 'immune', light: 'weak' },
+    ability: { id: 'wail', name: 'Wail', windup: 2, cooldown: 15, mult: 0.8, aoe: true, spell: true, type: 'dark', status: { id: 'fear', dur: 2 } },
+    xp: 38, gold: 12, drops: [{ item: 'ectoplasm', chance: 0.5, min: 1, max: 2 }] },
+  { id: 'ghoul', name: 'Ghoul', icon: 'shambling-zombie', color: '#e3a3a3', spread: { str: 0.35, dex: 0.3, end: 0.25, awa: 0.1 }, hpMult: 1,
+    weights: { str: 0.6, dex: 0.4 }, weapon: 'claws_n', armour: 'leather_armour', tags: { fire: 'weak', light: 'weak' },
+    ability: { id: 'rend', name: 'Rend', windup: 1, cooldown: 10, mult: 1.8, status: { id: 'bleed', dur: 6, val: 0.3 } },
+    xp: 40, gold: 10, drops: [{ item: 'grave_moss', chance: 0.3, min: 1, max: 2 }] },
+  { id: 'hollow_king', name: 'The Hollow King', icon: 'crowned-skull', color: '#ff7a66', boss: true, spread: { str: 0.3, int: 0.3, end: 0.3, cha: 0.1 }, hpMult: 1.1,
+    weights: { str: 0.5, int: 0.5 }, weapon: 'runeblade', armour: 'plate_armour', element: 'dark', parry: 0.15,
+    tags: { piercing: 'resist', slashing: 'resist', dark: 'immune', light: 'weak' },
+    ability: { id: 'hollow_cleave', name: 'Hollow Cleave', windup: 1.8, cooldown: 10, mult: 1.5, aoe: true },
+    xp: 3000, gold: 2000, drops: [{ item: 'hollow_crown', chance: 1, min: 1, max: 1 }] },
 ];
 
 export const ENEMIES: Record<string, EnemyDef> = Object.fromEntries(list.map((e) => [e.id, e]));
+export const ENEMY_LIST = list;

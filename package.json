@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "sim": "vite-node scripts/sim.ts",
-    "icons": "vite-node scripts/build-icons.ts"
+    "icons": "vite-node scripts/build-icons.ts",
+    "numbers": "vite-node scripts/numbers-doc.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"

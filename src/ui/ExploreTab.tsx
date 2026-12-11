@@ -2,11 +2,12 @@ import { CLASSES } from '../data/classes';
 import { ENEMIES } from '../data/enemies';
 import { ITEMS } from '../data/items';
 import { REGIONS, REGION_MAP } from '../data/regions';
-import { setChallengeBoss, setExpeditionRegion } from '../engine/actions';
-import { combatParty } from '../engine/combat';
-import { exploreRate, explorers } from '../engine/explore';
-import { isRegionUnlocked, memberStats } from '../engine/state';
-import type { GameState, PoiDef } from '../engine/types';
+import { ABILITIES } from '../data/abilities';
+import { FOCUS_RULES, RETREAT_RULES } from '../data/tactics';
+import { setChallengeBoss, setExpeditionRegion, setOrders } from '../engine/actions';
+import { encounterRate, exploreRate, explorers } from '../engine/explore';
+import { isRegionUnlocked } from '../engine/state';
+import type { Fighter, FocusRule, GameState, PoiDef, RetreatRule } from '../engine/types';
 import { Bar, Icon, Panel, fmtTime } from './components';
 import { UI } from './uiIcons';
 import type { ComponentChildren } from 'preact';
@@ -35,37 +36,51 @@ function poiColor(poi: PoiDef): string {
   return '#f2d479';
 }
 
+const STATUS_LABEL: Partial<Record<string, string>> = {
+  stun: 'Stunned', knockdown: 'Down', sleep: 'Asleep', fear: 'Afraid', charm: 'Charmed', silence: 'Silenced', slow: 'Slowed',
+  bleed: 'Bleeding', poison: 'Poisoned', burn: 'Burning', regen: 'Regen', shield: 'Shield', armour_break: 'Armour broken',
+  mr_strip: 'Unravelled', weaken: 'Weakened', blind: 'Blinded', daze: 'Dazed', curse: 'Cursed', venom: 'Venom', taunt: 'Taunted',
+  pin: 'Pinned', hidden: 'Hidden', fortify: 'Fortified', oath: 'Oath', haste: 'Haste', empower: 'Empowered', last_stand: 'Last stand',
+  hooked: 'Hooked', mark: 'Marked', freeze: 'Frozen', catch: 'Caught', lockout: 'Skips next attack',
+};
+const GOOD = new Set(['regen', 'shield', 'fortify', 'oath', 'haste', 'empower', 'last_stand', 'hidden']);
+
+function Unit(props: { state: GameState; f: Fighter }) {
+  const { f } = props;
+  const color = f.side === 'hero' ? CLASSES[props.state.members.find((m) => m.id === f.memberId)?.classId ?? 'squire'].color : ENEMIES[f.defId!]?.color;
+  const shield = f.statuses.filter((x) => x.id === 'shield').reduce((a, x) => a + x.v, 0);
+  const castName = f.cast ? (f.side === 'hero' ? ABILITIES[f.cast.ability]?.name : ENEMIES[f.defId!].ability?.name) ?? f.cast.ability : '';
+  return (
+    <div class={`unit ${f.dead ? 'dead' : ''}`}>
+      <span>
+        <Icon name={f.icon} color={color} /> {f.name} <span class="muted small">Lv{f.level}</span>
+      </span>
+      <Bar kind={f.side === 'hero' ? 'hp' : 'enemy'} value={Math.max(0, f.hp)} max={f.maxHp} label={`${Math.max(0, Math.ceil(f.hp))}${shield >= 1 ? ` +${Math.round(shield)}` : ''}`} />
+      {f.cast && <Bar kind="craft" value={f.cast.total - f.cast.t} max={f.cast.total} label={castName} />}
+      {f.statuses.length > 0 && (
+        <div class="statuses">
+          {[...new Set(f.statuses.map((x) => x.id))].filter((id) => STATUS_LABEL[id] && id !== 'shield').map((id) => (
+            <span class={`status ${GOOD.has(id) ? 'good' : 'bad'}`}>{STATUS_LABEL[id]}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function CombatView(props: { state: GameState }) {
   const { state } = props;
   const c = state.expedition.combat;
   if (!c) return null;
-  const party = combatParty(state, c);
   return (
     <div class={`combat ${c.boss ? 'boss' : ''}`}>
       <div class="combat-sides">
         <div class="side">
-          {party.map((m) => {
-            const st = memberStats(m);
-            return (
-              <div class="unit">
-                <span>
-                  <Icon name={CLASSES[m.classId].icon} color={CLASSES[m.classId].color} /> {m.name}
-                </span>
-                <Bar kind="hp" value={m.hp} max={st.maxHp} label={`${Math.ceil(m.hp)}`} />
-              </div>
-            );
-          })}
+          {c.fighters.filter((f) => f.side === 'hero').map((f) => <Unit state={state} f={f} />)}
         </div>
         <div class="vs">VS</div>
         <div class="side">
-          {c.enemies.map((e) => (
-            <div class="unit">
-              <span>
-                <Icon name={e.icon} color={ENEMIES[e.defId]?.color} /> {e.name} <span class="muted small">Lv{e.level}</span>
-              </span>
-              <Bar kind="enemy" value={e.hp} max={e.maxHp} label={`${Math.max(0, Math.ceil(e.hp))}`} />
-            </div>
-          ))}
+          {c.fighters.filter((f) => f.side === 'enemy').map((f) => <Unit state={state} f={f} />)}
         </div>
       </div>
       <ul class="feed">
@@ -77,13 +92,53 @@ function CombatView(props: { state: GameState }) {
   );
 }
 
+function OrdersPanel(props: { state: GameState; act: Act }) {
+  const { state, act } = props;
+  const o = state.orders;
+  const party = explorers(state);
+  return (
+    <Panel title="Party orders">
+      <div class="orders small">
+        <label title="Heroes pull more toward these enemies (+12 threat).">
+          Focus{' '}
+          <select class="tiny-select" value={o.focus} onChange={(e) => act((s) => setOrders(s, { focus: (e.currentTarget as HTMLSelectElement).value as FocusRule }))}>
+            {(Object.keys(FOCUS_RULES) as FocusRule[]).map((r) => (
+              <option value={r}>{FOCUS_RULES[r]}</option>
+            ))}
+          </select>
+        </label>
+        <label title="Heroes pull toward enemies attacking this hero (+15 threat).">
+          Protect{' '}
+          <select class="tiny-select" value={o.protect ?? ''} onChange={(e) => act((s) => setOrders(s, { protect: (e.currentTarget as HTMLSelectElement).value ? Number((e.currentTarget as HTMLSelectElement).value) : null }))}>
+            <option value="">Nobody</option>
+            {party.map((m) => (
+              <option value={m.id}>{m.name}</option>
+            ))}
+          </select>
+        </label>
+        <label title="Pull out of a fight when this happens.">
+          Retreat{' '}
+          <select class="tiny-select" value={o.retreat} onChange={(e) => act((s) => setOrders(s, { retreat: (e.currentTarget as HTMLSelectElement).value as RetreatRule }))}>
+            {(Object.keys(RETREAT_RULES) as RetreatRule[]).map((r) => (
+              <option value={r}>{RETREAT_RULES[r]}</option>
+            ))}
+          </select>
+        </label>
+        <label title="Save long-cooldown abilities for guardians.">
+          <input type="checkbox" checked={o.holdBack} onChange={(e) => act((s) => setOrders(s, { holdBack: (e.currentTarget as HTMLInputElement).checked }))} /> Hold back big abilities for bosses
+        </label>
+      </div>
+    </Panel>
+  );
+}
+
 export function ExploreTab(props: { state: GameState; act: Act }) {
   const { state, act } = props;
   const exp = state.expedition;
   const region = REGION_MAP[exp.regionId];
   const rs = state.regions[region.id];
   const party = explorers(state);
-  const rate = exploreRate(state, party.length, region);
+  const rate = exploreRate(state, party, region);
   const boss = ENEMIES[region.boss];
   const statusText = {
     idle: party.length ? 'Regrouping…' : 'No one is assigned to explore.',
@@ -145,6 +200,7 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
           <div class="muted small">
             {party.length} explorer{party.length === 1 ? '' : 's'}
             {party.length > 0 && rs.progress < 100 && ` · ${(rate * 60).toFixed(1)}% per minute · ~${fmtTime((100 - rs.progress) / rate)} to fully explore (not counting fights)`}
+            {party.length > 0 && ` · an ambush every ~${fmtTime(1 / encounterRate(party))}`}
           </div>
           {party.length === 0 && <div class="warn small">Set a party member's activity to Explore to send them out.</div>}
         </div>
@@ -173,6 +229,8 @@ export function ExploreTab(props: { state: GameState; act: Act }) {
 
         <CombatView state={state} />
       </Panel>
+
+      <OrdersPanel state={state} act={act} />
 
       <Panel title="Points of interest">
         <ul class="poi-list">

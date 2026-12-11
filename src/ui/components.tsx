@@ -1,7 +1,10 @@
 import type { ComponentChildren } from 'preact';
+import { ARMOUR_BASES } from '../data/armour';
+import { ATTRIBUTES } from '../data/attributes';
+import { B } from '../data/balance';
 import { ITEMS } from '../data/items';
-import { ATTRIBUTES, WEAPON_TYPES } from '../data/attributes';
-import type { ItemDef, Stats } from '../engine/types';
+import { FAMILY_NAMES, gripOf, WEAPON_BASES } from '../data/weapons';
+import type { AttributeId, ItemDef, Weights } from '../engine/types';
 import { ICONS } from './icons.generated';
 
 /** A game-icons.net icon, tinted with `color` (defaults to the text colour). Unknown names render as text. */
@@ -73,32 +76,61 @@ export function Item(props: { id: string; qty?: number; need?: number; have?: nu
   );
 }
 
-export function statText(st?: Stats, tool?: { skill: string; mult: number }): string {
-  const parts: string[] = [];
-  if (st?.atk) parts.push(`+${st.atk} ATK`);
-  if (st?.def) parts.push(`+${st.def} DEF`);
-  if (st?.hp) parts.push(`+${st.hp} HP`);
-  if (st?.spd) parts.push(`+${Math.round(st.spd * 100)}% SPD`);
-  if (st?.crit) parts.push(`+${Math.round(st.crit * 100)}% CRIT`);
-  if (tool) parts.push(`${tool.skill} ×${tool.mult}`);
-  return parts.join(', ');
+/** "STR 60% · DEX 40%". */
+export function weightsText(w: Weights): string {
+  return (Object.entries(w) as [AttributeId, number][])
+    .filter(([, v]) => v > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([a, v]) => `${ATTRIBUTES[a].short} ${Math.round(v * 100)}%`)
+    .join(' · ');
 }
 
-/** Weapon line: type, the attribute it attacks with, and its base damage. */
-export function weaponText(it?: ItemDef): string {
+const HANDS: Record<string, string> = { one: 'one-handed', two: 'two-handed', versatile: 'versatile', off: 'off hand', pair: 'pair' };
+
+/** Weapon line: family, grip, damage types, base damage, speed and attribute weights. */
+export function weaponText(it?: ItemDef, twoHand = false): string {
   if (!it?.weapon) return '';
-  const type = WEAPON_TYPES[it.weapon.type];
-  const attr = type.attribute ? ATTRIBUTES[type.attribute] : null;
-  const parts = [type.name];
-  if (attr) parts.push(attr.name, `${it.weapon.damage} dmg`);
-  if (type.speed !== 1) parts.push(`${type.speed < 1 ? 'slow' : 'fast'} ×${type.speed}`);
+  const base = WEAPON_BASES[it.weapon.base];
+  const g = gripOf(base, twoHand);
+  const tier = it.weapon.tier;
+  const bonus = it.weapon.bonus ?? 1;
+  const types = (it.weapon.element ? base.types.map((t) => (t === 'force' ? it.weapon!.element! : t)) : base.types).join('/');
+  const parts = [`${FAMILY_NAMES[base.family]} (${HANDS[base.hands]}, ${base.style})`];
+  if (base.block) parts.push(`blocks ${Math.round(base.block.chance * 100)}% for ${Math.round(base.block.strength * 100)}%`);
+  if (!base.noAttack && !base.block) parts.push(`${(B.tierDamage[tier] * g.dmg * bonus).toFixed(1)} ${types} every ${g.interval.toFixed(1)}s`);
+  if (base.spell) parts.push(`spell ${(base.spell * B.tierPower[tier] * bonus).toFixed(1)}`);
+  if (base.heal) parts.push(`heal ${(base.heal * B.tierPower[tier] * bonus).toFixed(1)}`);
+  parts.push(weightsText(g.weights));
   return parts.join(' · ');
 }
 
-/** Everything worth knowing about an equippable item in one line. */
+export function armourText(it?: ItemDef): string {
+  if (!it?.armour) return '';
+  const base = ARMOUR_BASES[it.armour.base];
+  const t = B.tierArmour[it.armour.tier] * (it.armour.bonus ?? 1);
+  return `${base.weight} armour · ${Math.round(base.armour * t)} armour · ${Math.round(base.mr * t)} magic resist`;
+}
+
+export function traitText(it?: ItemDef): string {
+  const base = it?.weapon ? WEAPON_BASES[it.weapon.base] : it?.armour ? ARMOUR_BASES[it.armour.base] : null;
+  return base && base.trait !== 'none' && base.traitName ? `${base.traitName}: ${base.traitDesc}` : '';
+}
+
+export function reqText(it?: ItemDef): string {
+  return it?.req ? `Needs ${it.req.attrs.map((a) => ATTRIBUTES[a].short).join(' or ')} ${it.req.value}` : '';
+}
+
+/** Everything worth knowing about an item in one line. */
 export function itemStatText(it?: ItemDef): string {
   if (!it) return '';
-  return [weaponText(it), statText(it.stats, it.tool)].filter(Boolean).join(', ');
+  const tool = it.tool ? `${it.tool.skill} ×${it.tool.mult}` : '';
+  return [weaponText(it), armourText(it), tool, reqText(it)].filter(Boolean).join(' · ');
+}
+
+/** Item tooltip: stats, trait and description. */
+export function itemTitle(it?: ItemDef): string {
+  if (!it) return '';
+  return [it.name, itemStatText(it), traitText(it), it.desc].filter(Boolean).join('\n');
 }
 
 export function Panel(props: { title?: ComponentChildren; children: ComponentChildren; class?: string; actions?: ComponentChildren }) {

@@ -5,7 +5,8 @@ import { activeJobIndex, crafters, craftingLevel, jobBlocker } from '../engine/c
 import { visibleRecipes } from '../engine/selectors';
 import { skillSpeed } from '../engine/state';
 import type { GameState, RecipeDef } from '../engine/types';
-import { Bar, Icon, Item, Panel, fmtTime, itemStatText } from './components';
+import { useState } from 'preact/hooks';
+import { Bar, Icon, Item, Panel, fmtTime, itemStatText, itemTitle } from './components';
 import { UI } from './uiIcons';
 import type { Act } from './useGame';
 
@@ -19,12 +20,13 @@ export function CraftTab(props: { state: GameState; act: Act }) {
   const speed = crew.reduce((a, m) => a + skillSpeed(state, m, 'crafting'), 0);
   const lvl = craftingLevel(state);
   const active = activeJobIndex(state);
-  const recipes = visibleRecipes(state);
-  const groups: [string, RecipeDef[]][] = [
-    ['Weapons & armor', recipes.filter((r) => ['weapon', 'armor'].includes(ITEMS[r.output].slot ?? ''))],
-    ['Tools', recipes.filter((r) => ITEMS[r.output].slot === 'tool')],
-    ['Food & salves', recipes.filter((r) => ITEMS[r.output].kind === 'consumable')],
-  ];
+  const [filter, setFilter] = useState('');
+  const [onlyCan, setOnlyCan] = useState(false);
+  const recipes = visibleRecipes(state).filter((r) => !onlyCan || maxCraftable(state, r) > 0);
+  const names = [...new Set(recipes.map((r) => r.group))];
+  const groups: [string, RecipeDef[]][] = names
+    .filter((g) => !filter || g === filter)
+    .map((g) => [g, recipes.filter((r) => r.group === g)]);
 
   return (
     <div class="craft">
@@ -57,6 +59,18 @@ export function CraftTab(props: { state: GameState; act: Act }) {
         )}
       </Panel>
 
+      <div class="craft-filter small">
+        <select class="tiny-select" value={filter} onChange={(e) => setFilter((e.currentTarget as HTMLSelectElement).value)}>
+          <option value="">All recipe groups ({recipes.length})</option>
+          {[...new Set(visibleRecipes(state).map((r) => r.group))].map((g) => (
+            <option value={g}>{g}</option>
+          ))}
+        </select>
+        <label>
+          <input type="checkbox" checked={onlyCan} onChange={(e) => setOnlyCan((e.currentTarget as HTMLInputElement).checked)} /> Only what I can make now
+        </label>
+        <span class="muted">Smithing trains Strength, woodworking Dexterity, cooking Charisma, salves and infusions Intellect.</span>
+      </div>
       {recipes.length === 0 && (
         <Panel title="Recipes">
           <p class="muted">You don't know any recipes yet. Gather or loot materials and recipes that use them will appear.</p>
@@ -73,7 +87,7 @@ export function CraftTab(props: { state: GameState; act: Act }) {
                 const tooHard = lvl > 0 && r.level > lvl;
                 return (
                   <div class={`recipe ${can > 0 ? 'can' : ''}`}>
-                    <div class="recipe-head">
+                    <div class="recipe-head" title={itemTitle(out)}>
                       <Icon name={out.icon} color={out.color} class="recipe-icon" />
                       <div>
                         <b>

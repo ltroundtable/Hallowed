@@ -1,11 +1,14 @@
-import { ATTRIBUTES, ATTRIBUTE_LIST, UNARMED_DAMAGE, WEAPON_TYPES } from '../data/attributes';
-import { CLASSES } from '../data/classes';
+import { ATTRIBUTE_IDS, ATTRIBUTES } from '../data/attributes';
+import { B } from '../data/balance';
+import { CLASSES, SKILL_PASSIVE_LEVELS, tacticSlots } from '../data/classes';
+import { SONGS } from '../data/abilities';
 import { ITEMS } from '../data/items';
 import { REGIONS, REGION_MAP } from '../data/regions';
 import { UPGRADE_LIST } from '../data/upgrades';
-import type { AttributeId, ClassId, GameState, LogKind, Member, SkillId, Stats, WeaponTypeDef } from './types';
+import { heroProfile, knownActives, setCount } from './stats';
+import type { AttributeId, ClassId, GameState, LogKind, Member, RecipeDef, SkillId, Tactic } from './types';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const SKILLS: SkillId[] = ['woodcutting', 'mining', 'foraging', 'fishing', 'crafting'];
 export const MAX_LOG = 120;
 
@@ -29,32 +32,45 @@ export function pick<T>(state: GameState, arr: readonly T[]): T {
 
 // ---------- Creation ----------
 
-export function createMember(state: GameState, name: string, classId: ClassId, level = 1): Member {
+/**
+ * New heroes start at class level 1 with every attribute at 1. Recruits found further out have
+ * already trained: class level and attributes in line with the region they're found in.
+ */
+export function createMember(state: GameState, name: string, classId: ClassId, regionLevel = 1): Member {
+  const cls = CLASSES[classId];
   const skills = Object.fromEntries(SKILLS.map((s) => [s, { level: 1, xp: 0 }])) as Member['skills'];
+  const L = Math.max(0, regionLevel - 1);
+  const attributes = Object.fromEntries(
+    ATTRIBUTE_IDS.map((a) => {
+      const share = a === cls.main ? 1.3 : (cls.bonusXp[a] ?? 0) > 0 ? 0.7 : 0.35;
+      return [a, { level: Math.min(B.cap, 1 + Math.round(share * L)), xp: 0 }];
+    }),
+  ) as Member['attributes'];
   const m: Member = {
     id: state.nextId++,
     name,
     classId,
-    level,
+    level: Math.min(B.cap, 1 + Math.round(L * 1.3)),
     xp: 0,
-    hp: CLASSES[classId].hp,
+    hp: 1,
     skills,
-    attributes: startingAttributes(classId, level),
-    equipment: { weapon: CLASSES[classId].starterWeapon },
+    attributes,
+    equipment: { main: cls.starter.main, armor: cls.starter.armor, ...(cls.starter.off ? { off: cls.starter.off } : {}) },
+    twoHand: [false, false, false],
+    activeSet: 0,
+    picks: { upgrades: [null, null, null, null], specs: [], specUpgraded: false, passiveUpgrade: null },
+    tactics: [],
+    tacticsAuto: true,
+    quarryRule: 'weakest',
+    song: 'valour',
+    song2: 'rest',
     activity: { type: 'rest' },
     gatherTimer: 0,
     downed: false,
   };
-  m.hp = memberStats(m).maxHp;
+  if (classId === 'squire') m.equipment.main2 = 'worn_club';
+  m.hp = heroProfile(m).maxHp;
   return m;
-}
-
-/** A hero's attributes when created: class base plus what a recruit of this level has already built up. */
-export function startingAttributes(classId: ClassId, level: number): Member['attributes'] {
-  const cls = CLASSES[classId];
-  return Object.fromEntries(
-    ATTRIBUTE_LIST.map((a) => [a.id, { level: cls.attributes[a.id] + Math.floor(cls.attributeGrowth[a.id] * (level - 1)), xp: 0 }]),
-  ) as Member['attributes'];
 }
 
 export function newGame(seed = Date.now()): GameState {
@@ -67,6 +83,9 @@ export function newGame(seed = Date.now()): GameState {
     nextId: 1,
     regions: Object.fromEntries(REGIONS.map((r) => [r.id, { progress: 0, discovered: [], bossDefeated: false }])),
     expedition: { regionId: REGIONS[0].id, status: 'idle', combat: null, challengeBoss: false },
+    orders: { focus: 'none', protect: null, retreat: 'off', holdBack: false },
+    known: [],
+    bestiary: {},
     inventory: {},
     seen: [],
     craftQueue: [],
@@ -77,9 +96,9 @@ export function newGame(seed = Date.now()): GameState {
     lastSaved: Date.now(),
   };
   const starters: [string, ClassId][] = [
-    ['Bram', 'warrior'],
-    ['Lyra', 'ranger'],
-    ['Ilsa', 'cleric'],
+    ['Bram', 'squire'],
+    ['Lyra', 'scout'],
+    ['Ilsa', 'acolyte'],
   ];
   for (const [name, cls] of starters) {
     const m = createMember(state, name, cls);
@@ -99,39 +118,60 @@ export function addLog(state: GameState, text: string, kind: LogKind = 'info', i
 
 // ---------- Progression ----------
 
-export function xpToNext(level: number): number {
-  return Math.floor(50 * Math.pow(1.3, level - 1));
+/** Attribute XP for the next point. */
+export function attrXpToNext(value: number): number {
+  return Math.round(B.attrXp.base + B.attrXp.mult * Math.pow(value, B.attrXp.pow));
+}
+
+/** Class XP for the next class level. */
+export function classXpToNext(level: number): number {
+  return Math.round(B.classXp.base + B.classXp.mult * Math.pow(level, B.classXp.pow));
 }
 
 export function skillXpToNext(level: number): number {
   return Math.floor(25 * Math.pow(1.25, level - 1));
 }
 
-export function gainXp(state: GameState, m: Member, amount: number): void {
-  m.xp += amount;
-  while (m.xp >= xpToNext(m.level)) {
-    m.xp -= xpToNext(m.level);
-    const before = memberStats(m).maxHp;
+/** Class XP. Levels unlock ladder rewards (see data/classes LADDER). */
+export function gainClassXp(state: GameState, m: Member, amount: number): void {
+  if (amount <= 0 || m.level >= B.cap) return;
+  m.xp += amount * (1 + 0.1 * (state.upgrades.training ?? 0));
+  while (m.level < B.cap && m.xp >= classXpToNext(m.level)) {
+    m.xp -= classXpToNext(m.level);
+    const before = heroProfile(m).maxHp;
     m.level++;
-    m.hp += memberStats(m).maxHp - before;
-    addLog(state, `${m.name} reached level ${m.level}!`, 'level');
+    m.hp += heroProfile(m).maxHp - before;
+    addLog(state, `${m.name} reached ${CLASSES[m.classId].name} level ${m.level}!`, 'level', CLASSES[m.classId].icon);
   }
+  if (m.level >= B.cap) m.xp = 0;
 }
 
-/** XP needed for the next point of an attribute. Each point costs more than the last. */
-export function attrXpToNext(value: number): number {
-  return Math.floor(20 * Math.pow(1.12, value - 1));
-}
-
+/**
+ * Attribute XP, with the class's bonus XP applied. A share also goes to class XP
+ * (main attribute counts 1.5×).
+ */
 export function gainAttrXp(state: GameState, m: Member, attr: AttributeId, amount: number): void {
   const a = m.attributes[attr];
   if (!a || amount <= 0) return;
-  a.xp += amount;
-  while (a.xp >= attrXpToNext(a.level)) {
+  const cls = CLASSES[m.classId];
+  const xp = amount * (1 + (cls.bonusXp[attr] ?? 0));
+  gainClassXp(state, m, xp * (attr === cls.main ? B.classShareMain : B.classShare));
+  if (a.level >= B.cap) return;
+  a.xp += xp;
+  while (a.level < B.cap && a.xp >= attrXpToNext(a.level)) {
     a.xp -= attrXpToNext(a.level);
+    const before = attr === 'end' ? heroProfile(m).maxHp : 0;
     a.level++;
-    addLog(state, `${m.name}'s ${ATTRIBUTES[attr].name} rose to ${a.level}.`, 'level', ATTRIBUTES[attr].icon);
+    if (attr === 'end') m.hp += heroProfile(m).maxHp - before;
+    if (a.level % 5 === 0) addLog(state, `${m.name}'s ${ATTRIBUTES[attr].name} rose to ${a.level}.`, 'level', ATTRIBUTES[attr].icon);
   }
+}
+
+/** Split XP across weights by proportion (weights over 100% don't give extra). */
+export function gainWeightedXp(state: GameState, m: Member, weights: Partial<Record<AttributeId, number>>, amount: number): void {
+  const total = Object.values(weights).reduce((s, v) => s + (v ?? 0), 0);
+  if (total <= 0) return;
+  for (const [a, v] of Object.entries(weights) as [AttributeId, number][]) gainAttrXp(state, m, a, (amount * v) / total);
 }
 
 export function gainSkillXp(state: GameState, m: Member, skill: SkillId, amount: number): void {
@@ -144,75 +184,64 @@ export function gainSkillXp(state: GameState, m: Member, skill: SkillId, amount:
   }
 }
 
-// ---------- Derived stats ----------
+// ---------- Tactics ----------
 
-export interface DerivedStats {
-  maxHp: number;
-  atk: number;
-  def: number;
-  spd: number;
-  crit: number;
+export function actionKnown(m: Member, action: string): boolean {
+  if (action.startsWith('swap:')) return setCount(m) > 1;
+  if (action.startsWith('song:')) {
+    const song = SONGS[action.slice(5)];
+    return m.classId === 'songweaver' && !!song && m.level >= song.unlock;
+  }
+  if (action.startsWith('ammo:')) return true;
+  return knownActives(m).includes(action);
 }
 
-export function memberStats(m: Member): DerivedStats {
+/** The rules in effect: class defaults (filtered to what's learned) or the player's own, cut to the slot count. */
+export function activeTactics(m: Member): Tactic[] {
+  const slots = tacticSlots(m.level);
+  if (!m.tacticsAuto) return m.tactics.slice(0, slots);
+  const list = CLASSES[m.classId].tactics.filter((t) => actionKnown(m, t.action));
+  // When slots are short, class defaults give up weapon-swap rules before abilities.
+  const isSwap = (t: Tactic) => t.action.startsWith('swap:');
+  let room = slots - list.filter((t) => !isSwap(t)).length;
+  return list.filter((t) => !isSwap(t) || room-- > 0).slice(0, slots);
+}
+
+
+// ---------- Skill passives ----------
+
+/** Strength of a skill passive (0 until gained), growing every class level after. */
+export function skillPassive(m: Member, id: string): number {
   const cls = CLASSES[m.classId];
-  const growth = 1 + 0.12 * (m.level - 1);
-  const s: DerivedStats = {
-    maxHp: Math.round(cls.hp * growth),
-    atk: cls.atk * growth,
-    def: cls.def * growth,
-    spd: cls.spd,
-    crit: cls.crit,
-  };
-  for (const itemId of Object.values(m.equipment)) {
-    const st: Stats | undefined = itemId ? ITEMS[itemId]?.stats : undefined;
-    if (!st) continue;
-    s.maxHp += st.hp ?? 0;
-    s.atk += st.atk ?? 0;
-    s.def += st.def ?? 0;
-    s.spd += st.spd ?? 0;
-    s.crit += st.crit ?? 0;
-  }
-  return s;
+  const i = cls.skillPassives.findIndex((p) => p.id === id);
+  if (i < 0 || m.level < SKILL_PASSIVE_LEVELS[i]) return 0;
+  const p = cls.skillPassives[i];
+  return p.base + p.perLevel * (m.level - SKILL_PASSIVE_LEVELS[i]);
 }
 
-/** How much each point of Strength adds to a Strength attack. */
-export const STR_DAMAGE_PER_POINT = 0.6;
-
-export interface AttackProfile {
-  /** Attribute the attack uses, or null for the legacy ATK stat (bows, staves). */
-  attribute: AttributeId | null;
-  weaponType: WeaponTypeDef | null;
-  /** Attack power before the target's armour. */
-  power: number;
-  /** Actions per 2 seconds. */
-  speed: number;
+/** The strongest copy of a skill passive among these members. */
+export function bestPassive(members: Member[], id: string): number {
+  return members.reduce((a, m) => Math.max(a, skillPassive(m, id)), 0);
 }
 
-/** How a member attacks with what they're holding. Unarmed counts as a weak Strength attack. */
-export function attackProfile(m: Member): AttackProfile {
-  const st = memberStats(m);
-  const weapon = m.equipment.weapon ? ITEMS[m.equipment.weapon]?.weapon : undefined;
-  const type = weapon ? WEAPON_TYPES[weapon.type] : null;
-  const attribute = type ? type.attribute : 'str';
-  if (attribute === 'str') {
-    const dmg = weapon ? weapon.damage : UNARMED_DAMAGE;
-    return { attribute, weaponType: type, power: dmg + m.attributes.str.level * STR_DAMAGE_PER_POINT, speed: st.spd * (type?.speed ?? 1) };
-  }
-  return { attribute: null, weaponType: type, power: st.atk, speed: st.spd * (type?.speed ?? 1) };
-}
-
-/** Speed multiplier for a member doing a skill (level, class, tool, camp upgrade). */
-export function skillSpeed(state: GameState, m: Member, skill: SkillId): number {
+/** Speed multiplier for a member doing a skill (level, tool, camp upgrade, skill passives). */
+export function skillSpeed(state: GameState, m: Member, skill: SkillId, recipe?: RecipeDef): number {
   const lvl = m.skills[skill].level;
   let mult = 1 + 0.05 * (lvl - 1);
-  mult *= CLASSES[m.classId].skillBonus[skill] ?? 1;
-  const tool = m.equipment.tool ? ITEMS[m.equipment.tool]?.tool : undefined;
+  const tool = m.equipment.tool ? ITEMS[m.equipment.tool]?.tool : null;
   if (tool && tool.skill === skill) mult *= tool.mult;
   if (skill === 'crafting') mult *= 1 + 0.2 * (state.upgrades.workshop ?? 0);
   else mult *= 1 + 0.08 * (state.upgrades.tools ?? 0);
+  if (skill === 'woodcutting' || skill === 'mining') mult *= 1 + skillPassive(m, 'strong_back');
+  if (skill === 'foraging') mult *= 1 + skillPassive(m, 'herbalist');
+  if (recipe) {
+    if (recipe.attr === 'str' && recipe.group !== 'Tools') mult *= 1 + skillPassive(m, 'weapon_care');
+    if (recipe.group === 'Food & salves' && recipe.attr === 'cha') mult *= 1 + skillPassive(m, 'hearth_songs');
+    if (recipe.group === 'Infusions') mult *= 1 + skillPassive(m, 'enchanter');
+  }
   return mult;
 }
+
 
 // ---------- Inventory ----------
 
