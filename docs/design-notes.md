@@ -459,7 +459,7 @@ Tactic slots follow the standard schedule.
 
 **Skill strengths:** siphoning, enchanting and archeology.
 
-### Acolyte: draft ladder
+### Acolyte (agreed)
 
 **Identity: the reader of signs.** A healer who keeps the party alive by seeing harm coming before it lands.
 
@@ -503,6 +503,60 @@ Tactic slots follow the standard schedule.
 Tactic slots follow the standard schedule.
 
 **Skill strengths:** foraging, astrology and exploring (recovery).
+
+### Songweaver: draft ladder
+
+**Identity: the performer.** Casts through instruments and song, changing the tune to whatever the moment calls for: damage, healing, buffs or debuffs.
+
+**Level 1**
+
+| Item | Draft |
+| --- | --- |
+| Main attribute | Charisma |
+| Class attribute weights | CHA 100% |
+| Bonus XP | Charisma +25%, Dexterity +10% |
+| Allowed weapons | Implements (instruments, wands, holy symbols), knives, swords |
+| Allowed armour | Light and medium |
+| Threat modifier | Normal. High Charisma raises it (the performer is the centre of attention). |
+| Signature mechanic | **Repertoire:** always plays one song, a party-wide aura. Tactics choose which song fits the moment. Starts with two: **Song of Valour** (the party hits harder) and **Song of Rest** (the party slowly heals). Switching songs takes a short pause. |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Discord:** a blast of sound (force) that interrupts the target. |
+| 10 | Specialisation 1 | **Unique:** Battle Hymns, Lullabies, Dirges, Ballads. **Shared:** Warleader, Spellblade (kris, rapier). |
+| 15 | Active 1 upgrade (pick one) | **Resonance:** hits every enemy. **Dissonance:** also silences the target. |
+| 20 | Combat passive 1 | **Crescendo:** songs grow stronger the longer they play; switching resets it. |
+| 25 | Skill passive 1 | **Hearth Songs:** better cooking, growing every level. |
+| 30 | Active 2 | **Rousing Chorus:** the party's next attacks come faster. |
+| 35 | Combat passive 2 | **Third Song:** learns **Song of Dread** (enemies deal less damage). |
+| 40 | Active 2 upgrade (pick one) | **Heroic:** also heals the party a little. **Rallying:** also removes a debuff from each ally. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Lullaby:** puts an enemy to sleep until something hits it. |
+| 55 | Skill passive 2 | **Animal Calls:** better husbandry, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Mass Lullaby:** puts several enemies to sleep. **Nightmare:** enemies wake up afraid. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Captivating:** the first enemy to target the Songweaver each fight is charmed and attacks another enemy for a moment. |
+| 75 | **Capstone** | **Duet:** plays two songs at once. |
+| 80 | Active 4 | **Grand Finale:** ends the current song with a big burst of its effect (Valour: a party damage surge; Rest: a big heal; Dread: enemies are weakened). |
+| 85 | Skill passive 3 | **Campfire Tales:** resting at camp also gives the party a little class XP, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Encore:** the song restarts at full Crescendo. **Standing Ovation:** shortens every ally's cooldowns. |
+| 95 | Combat passive upgrade (pick one) | **Crescendo:** builds twice as fast. **Third Song:** Dread also slows enemies. **Captivating:** works on the first two enemies. |
+| 100 | **Capstone upgrade** | **Symphony:** plays all of its songs at once. |
+
+Tactic slots follow the standard schedule.
+
+**Skill strengths:** cooking, husbandry and camp rest.
+
+**Unique Songweaver specialisations (draft):**
+
+| Specialisation | What changes how they fight | Upgrade idea |
+| --- | --- | --- |
+| Battle Hymns | Allies' crits give them a short burst of haste while a song plays. | When Crescendo peaks, every ally's next attack is instant. |
+| Lullabies | Every song also lulls: enemies sometimes skip attacks. | The hit that wakes a sleeping enemy deals extra damage. |
+| Dirges | Every song also deals force damage over time to every enemy. | Enemies killed during a dirge frighten the others, lowering their damage. |
+| Ballads | Every song also heals the party over time, growing with Crescendo. | Once per fight, the ballad revives an ally who drops. |
 
 ### Specialisations
 
@@ -957,11 +1011,11 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Acolyte (draft ladder above).** Squire, Scout, Guard and Initiate done.
+**Now: the Songweaver (draft ladder above).** Squire, Scout, Guard, Initiate and Acolyte done.
 
-1. **Omens:** right signature?
-2. **Gear:** staffs, implements, bludgeons; light and medium armour?
-3. **Specialisation options:** six listed. Add or cut?
+1. **Repertoire:** right signature?
+2. **Gear:** implements, knives, swords; light and medium armour?
+3. **Unique specialisations:** Battle Hymns, Lullabies, Dirges, Ballads?
 4. **Actives, passives, capstone:** what to change?
 
 ---
