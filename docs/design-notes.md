@@ -517,7 +517,7 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 | Spiked shield | Medium | Low–medium | None | STR 60 / END 40 (100%) | **Barbed block:** blocks deal piercing damage back to the attacker. |
 
 
-### Bows: draft
+### Bows (agreed)
 
 | Bow | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -525,8 +525,9 @@ Shields go in the off hand only. Extra stats: **block chance** (how often a hit 
 | Recurve bow | Two, ranged | Piercing | Medium | Fast | STR 30 / DEX 70 (100%) | **Steady aim:** can't miss enemies that are attacking someone else. |
 | Composite bow | Two, ranged | Piercing | Medium–high | Normal | STR 40 / DEX 70 (110%) | **Penetrating:** shots pass through and hit a second enemy. |
 | Longbow | Two, ranged | Piercing | High | Slow | STR 50 / DEX 70 (120%) | **Opening volley:** the first shot of each fight always crits. |
+| Greatbow | Two, ranged | Piercing | Very high | Very slow | STR 80 / DEX 50 (130%) | **Knockdown:** hits knock the enemy down. |
 
-Suggested additions (to confirm): Greatbow, Spirit bow.
+- **Ammunition (hybrid):** bows shoot ordinary arrows for free (piercing). **Special arrows** are tracked by quantity and can add magic damage, debuffs or conditions.
 
 ### Armour
 
@@ -563,9 +564,10 @@ Suggested additions (to confirm): Greatbow, Spirit bow.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Bow stats and traits:** OK?
-2. **Ammunition:** no ammo, or crafted arrows (which could also change damage type, like blunt arrows for skeletons)?
-3. **Suggested bows:** greatbow, spirit bow?
+1. **Greatbow** stats OK?
+2. **Special arrows, how they're used:** loaded into a quiver until used up, or fired through tactics (for example "fire arrows: enemy is weak to fire")?
+3. **Special ammo for other families:** do crossbows (bolts) and launchers (stones, darts) get special ammo too?
+4. **Where special arrows come from:** crafted, looted, or both?
 
 ---
 
