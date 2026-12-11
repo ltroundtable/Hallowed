@@ -140,7 +140,7 @@ Magic schools belong to classes. Each caster class takes spell damage from a mai
 
 ---
 
-## Combat training map: draft
+## Combat training map (agreed)
 
 Every combat action trains an attribute. Amounts are in relative units, multiplied by an enemy-level factor and the class's bonus XP; numbers get tuned in playtesting.
 
@@ -161,7 +161,10 @@ Every combat action trains an attribute. Amounts are in relative units, multipli
 - **Enemy-level factor:** XP × (enemy combat level ÷ hero combat level), capped, so farming weak enemies gives little.
 - **Weights over 100%** (heavy weapons) split XP by proportion; they don't give extra XP.
 - **Class bonus XP** multiplies XP for the class's attributes (for example Strength +25% for a Squire).
-- **Class XP** = all attribute XP earned, with main-attribute XP counting 1.5×.
+- **Class XP comes from two places:**
+  - A share of all attribute XP earned, with main-attribute XP counting 1.5×.
+  - **Winning a fight:** every hero in the fight gets class XP directly, scaled by the enemies' levels. Everyone shares it, so healers and tanks level as well as whoever lands the kills.
+- Heals and shields train Awareness. Every ability or spell used gives a little Intellect.
 
 ---
 
@@ -1035,12 +1038,7 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: combat training map (draft above).** All six base classes done.
-
-1. **Heals and shields:** train Awareness (healing power), or the casting weapon's weights like damage spells?
-2. **Intellect from using abilities:** a little Intellect for every ability or spell used, so every class grows some Intellect?
-3. **Enemy-level factor:** scale XP by enemy level against hero level to stop farming weak enemies?
-4. **Anything missing** that should train an attribute (interrupts, stuns, accuracy, auras)?
+**Next: exploring** (combat training map done).
 
 ---
 
