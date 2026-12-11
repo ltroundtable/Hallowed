@@ -619,7 +619,28 @@ All deal **force** damage. Same parameters as every other weapon.
 - **Weights** (agreed):
 
 | Weight | Gives | Costs |
-| --- | --- | --- |
+| 
+
+### Armour types: draft
+
+Named types with a trait each, so light-armour classes don't all wear the same robes. **Light = cloth, medium = leather-based, heavy = metal.**
+
+| Armour | Weight | Armour | Magic resistance | Trait |
+| --- | --- | --- | --- | --- |
+| Robes | Light (cloth) | Very low | High | **Arcane lining:** the wearer's first spell each fight casts instantly. |
+| Vestments | Light (cloth) | Very low | High | **Blessed:** the wearer's first heal each fight also shields. |
+| Performer's garb | Light (cloth) | Low | Medium | **Captivating:** the first enemy to target the wearer each fight skips its attack. |
+| Silk garb | Light (cloth) | Low | Medium | **Arrow-catcher:** resistant to piercing. |
+| Padded cloth | Light (cloth) | Low–medium | Low | **Padded:** resistant to bludgeoning. |
+| Leather armour | Medium (leather) | Medium | Medium | **Quiet:** lowers the wearer's threat. |
+| Studded leather | Medium (leather) | Medium | Medium | **Studs:** resistant to slashing. |
+| Hide armour | Medium (leather) | Medium | Medium–high | **Weatherproof:** resistant to water. |
+| Brigandine | Medium (leather, riveted plates) | Medium–high | Low | **Riveted:** resistant to piercing. |
+| Chain mail | Heavy (metal) | High | Low | **Mail:** resistant to slashing, weak to piercing. |
+| Scale mail | Heavy (metal) | High | Low | **Scales:** resistant to piercing. |
+| Plate armour | Heavy (metal) | Very high | Very low | **Plate:** resistant to slashing and piercing. |
+
+--- | --- | --- |
 | Light | Low armour, a bit more magic resistance, a bit more evasion | Least protection from physical hits |
 | Medium | Balanced armour and magic resistance | No extras either way |
 | Heavy | Most armour, more threat | Slower attack and cast times, lower evasion |
@@ -647,7 +668,9 @@ All deal **force** damage. Same parameters as every other weapon.
 
 **Order from here:** ~~weapon types~~ (done) → armour types → fighting-style gap check → base classes.
 
-1. **Armour types:** are light / medium / heavy enough for now, or list armour types within each weight?
+1. **Armour resistances:** a resistance halves damage, which is strong on armour. Keep, or use softer traits?
+2. **Armour and training:** does armour train attributes (for example taking hits in heavy armour trains Endurance)?
+3. **Armour list:** add, cut or change any?
 
 ---
 
