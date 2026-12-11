@@ -323,6 +323,51 @@ Tactic slots follow the standard schedule (2 at level 1, one more every 10 level
 
 **Skill strengths:** woodcutting, mining and smithing. (Strong Back covers woodcutting and mining; Weapon Care is smithing; Trailbreaker is exploring.)
 
+### Scout: draft ladder
+
+**Identity: the hunter.** Elusive and precise, up close with nimble weapons or from the back with a bow. Picks out one enemy and takes it apart.
+
+**Level 1**
+
+| Item | Draft |
+| --- | --- |
+| Main attribute | Dexterity |
+| Class attribute weights | DEX 100% |
+| Bonus XP | Dexterity +25%, Awareness +10% |
+| Allowed weapons | Knives, swords, bows, crossbows, launchers (thrown weapons in those families included) |
+| Allowed armour | Light and medium |
+| Threat modifier | Low. High Charisma lowers it further (charming, not threatening). |
+| Signature mechanic | **Quarry:** each fight the Scout picks a quarry (chosen through tactics: weakest, caster, highest threat and so on). The Scout crits the quarry more often and reveals its weaknesses to the party. When the quarry dies, a new one is picked and the Scout's next attack comes at once. |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Aimed Strike:** a precise attack that can't miss and always crits the quarry. |
+| 10 | Specialisation 1 | **Offensive:** Duelist, Dual Wielder, Sharpshooter, Thrower, Ambusher, Unarmed (opens fist weapons). **Defensive:** Evasive. |
+| 15 | Active 1 upgrade (pick one) | **Hamstring:** also slows the target. **Double Tap:** hits twice. |
+| 20 | Combat passive 1 | **Slippery:** the first attack from each enemy that reaches the Scout misses. |
+| 25 | Skill passive 1 | **Tracker:** better hunting yields, growing every level. |
+| 30 | Active 2 | **Flurry:** three quick hits at 60% weapon damage, each on a different enemy if possible. |
+| 35 | Combat passive 2 | **Quick Recovery:** after dodging, the Scout's next attack comes at once. |
+| 40 | Active 2 upgrade (pick one) | **Envenomed:** each hit poisons. **Focused:** all three hits land on the quarry. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Vanish:** drops all threat and can't be targeted for a moment. |
+| 55 | Skill passive 2 | **Light Fingers:** better thieving, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Blinding Smoke:** nearby enemies' accuracy drops. **Reposition:** the next attack after Vanish crits. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Hunter's Focus:** the first hit on each new quarry always crits. |
+| 75 | **Capstone** | **Apex Predator:** the Scout keeps two quarries at once. |
+| 80 | Active 4 | **Deadeye:** a single strike on the quarry that hits harder the lower its HP. |
+| 85 | Skill passive 3 | **Keen Eye:** exploring finds more caches and hidden spots, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Mark Spreads:** if Deadeye kills, the next quarry is picked instantly and takes the next hit as a crit. **Pinning:** Deadeye stuns the target. |
+| 95 | Combat passive upgrade (pick one) | **Slippery:** works twice per enemy. **Quick Recovery:** the dodge also restores a little HP. **Hunter's Focus:** the crit also leaves a bleed. |
+| 100 | **Capstone upgrade** | **Kill Chain:** killing a quarry refreshes all of the Scout's cooldowns. |
+
+Tactic slots follow the standard schedule.
+
+**Skill strengths:** hunting, thieving and exploring.
+
 ### Specialisations
 
 - A **class ladder feature**: at **class level 10**, the hero picks a specialisation.
@@ -776,9 +821,12 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: base classes.** Squire done.
+**Now: the Scout (draft ladder above).**
 
-1. **Next class:** Scout?
+1. **Quarry:** right signature?
+2. **Gear:** knives, swords, bows, crossbows, launchers; light and medium armour?
+3. **Specialisation options:** seven listed. Add or cut?
+4. **Actives, passives, capstone:** what to change?
 
 ---
 
