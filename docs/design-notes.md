@@ -621,24 +621,27 @@ All deal **force** damage. Same parameters as every other weapon.
 | Weight | Gives | Costs |
 | 
 
-### Armour types: draft
+### Armour types (agreed)
 
 Named types with a trait each, so light-armour classes don't all wear the same robes. **Light = cloth, medium = leather-based, heavy = metal.**
+
+- Basic armour traits are **mild** ("sometimes glances off"). Full **resistances are saved for better, higher-tier armour**.
+- Armour only reduces damage taken; it doesn't train attributes by itself.
 
 | Armour | Weight | Armour | Magic resistance | Trait |
 | --- | --- | --- | --- | --- |
 | Robes | Light (cloth) | Very low | High | **Arcane lining:** the wearer's first spell each fight casts instantly. |
 | Vestments | Light (cloth) | Very low | High | **Blessed:** the wearer's first heal each fight also shields. |
 | Performer's garb | Light (cloth) | Low | Medium | **Captivating:** the first enemy to target the wearer each fight skips its attack. |
-| Silk garb | Light (cloth) | Low | Medium | **Arrow-catcher:** resistant to piercing. |
-| Padded cloth | Light (cloth) | Low–medium | Low | **Padded:** resistant to bludgeoning. |
+| Silk garb | Light (cloth) | Low | Medium | **Arrow-catcher:** piercing hits sometimes glance off for half damage. |
+| Padded cloth | Light (cloth) | Low–medium | Low | **Padded:** bludgeoning hits sometimes glance off for half damage. |
 | Leather armour | Medium (leather) | Medium | Medium | **Quiet:** lowers the wearer's threat. |
-| Studded leather | Medium (leather) | Medium | Medium | **Studs:** resistant to slashing. |
-| Hide armour | Medium (leather) | Medium | Medium–high | **Weatherproof:** resistant to water. |
-| Brigandine | Medium (leather, riveted plates) | Medium–high | Low | **Riveted:** resistant to piercing. |
-| Chain mail | Heavy (metal) | High | Low | **Mail:** resistant to slashing, weak to piercing. |
-| Scale mail | Heavy (metal) | High | Low | **Scales:** resistant to piercing. |
-| Plate armour | Heavy (metal) | Very high | Very low | **Plate:** resistant to slashing and piercing. |
+| Studded leather | Medium (leather) | Medium | Medium | **Studs:** slashing hits sometimes glance off for half damage. |
+| Hide armour | Medium (leather) | Medium | Medium–high | **Weatherproof:** water hits sometimes glance off for half damage. |
+| Brigandine | Medium (leather, riveted plates) | Medium–high | Low | **Riveted:** piercing hits sometimes glance off for half damage. |
+| Chain mail | Heavy (metal) | High | Low | **Mail:** slashing hits often glance off; piercing hits sometimes slip through for extra damage. |
+| Scale mail | Heavy (metal) | High | Low | **Scales:** piercing hits often glance off for half damage. |
+| Plate armour | Heavy (metal) | Very high | Very low | **Plate:** slashing and piercing hits often glance off for half damage. |
 
 --- | --- | --- |
 | Light | Low armour, a bit more magic resistance, a bit more evasion | Least protection from physical hits |
@@ -658,6 +661,7 @@ Named types with a trait each, so light-armour classes don't all wear the same r
   - Goes **up** on ally crits, kills and heals. Goes **down** on enemy crits and kills.
   - Which attribute (if any) feeds it is undecided.
 - **Exploring checks.** Exploring events have checks. Passing gives XP and bonuses. Waiting until we discuss Awareness. Open: whose attribute counts (best member, party average, or a chosen member).
+- **Combat training map.** Everything in combat trains an attribute, from attacking to dodging. Map which action trains what after equipment.
 - **Achievements and progress unlocks.** Unlock extra tactic conditions and party orders. Not designed yet.
 - **Mastery and rebirth.**
 - **Gathering and crafting skills** for each attribute.
@@ -666,11 +670,9 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Order from here:** ~~weapon types~~ (done) → armour types → fighting-style gap check → base classes.
+**Order from here:** ~~weapon types~~ → ~~armour types~~ → fighting-style gap check → base classes.
 
-1. **Armour resistances:** a resistance halves damage, which is strong on armour. Keep, or use softer traits?
-2. **Armour and training:** does armour train attributes (for example taking hits in heavy armour trains Endurance)?
-3. **Armour list:** add, cut or change any?
+1. **Fighting-style gaps:** candidates in chat (reach/polearm, spellblade, ambusher, summoner, warleader, force).
 
 ---
 
