@@ -559,22 +559,27 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 ### Casting weapons (staffs and implements)
 
-Stat sheet (agreed): hands, spell power, healing power, attribute weights, element (optional), trait.
+Stat sheet: hands, spell power, healing power, element, trait. (Attribute weights dropped for staffs: see below.)
 
 **Between spells, the weapon decides what a caster does:**
 - With a **staff** (or implement): a basic magic attack set by the staff.
 - With a **caster melee weapon** (runeblade, kris, sickle, ritual blade and so on): a melee attack with that weapon.
 
-### Staffs: draft (one basic staff per type of magic)
+### Staffs: draft (one per element)
 
-| Staff | Weights | Spell power | Healing power | Basic attack | Trait |
-| --- | --- | --- | --- | --- | --- |
-| Arcane staff | INT 100% | Medium | Low | Psychic bolt | **Arcane surge:** every few bolts, the next spell casts instantly. |
-| Prayer staff (Holy, reading the signs) | AWA 100% | Low | Medium | Light bolt | **Benediction:** heals cast with it also remove a debuff. |
-| Crozier (Holy, communing) | CHA 100% | Medium | Medium | Light bolt | **Zeal:** after each spell, the next bolt hits twice. |
-| Druid's staff (Primal) | AWA 100% | Medium | Low | Earth bolt | **Wild call:** every few bolts, a spirit beast appears and attacks once. |
-| Pact rod (Pact) | CHA 100% | Medium | Low | Dark bolt | **Bargain:** can cast a spell before its cooldown ends by paying HP. |
-| Birthright staff (Birthright) | CHA 50% / INT 50% | Medium | Low | Bolt of a random element | **Wild magic:** each bolt is a random element. |
+**Magic weapons have flat values; the class decides the scaling.** A staff has a flat spell power (and healing power). The class's **spellcasting attribute** decides how that scales: the same fire staff scales off Intellect for an Initiate and off Charisma for a Charisma caster. Staffs have no attribute weights of their own.
+
+| Staff | Element | Spell power | Healing power | Trait |
+| --- | --- | --- | --- | --- |
+| Ember staff | Fire | High | Low | **Kindling:** bolts can set the target burning. |
+| Tide staff | Water | Medium | Medium | **Cleansing tide:** heals cast with it also remove a debuff. |
+| Stone staff | Earth | Medium | Medium | **Stoneskin:** every few bolts give the most-hurt ally a small stone shield. |
+| Storm staff | Air | Medium | Low | **Arc:** bolts jump to a second enemy. |
+| Sun staff | Light | Low–medium | High | **Dawn:** the wielder's first heal each fight is instant. |
+| Void staff | Dark | High | Low | **Siphon:** bolts drain a little life to the wielder. |
+| Mind staff | Psychic | Medium | Low | **Disrupt:** bolts interrupt casts. |
+
+The staff's basic magic attack (between spells) is a bolt of its element.
 
 ### Armour
 
@@ -611,8 +616,11 @@ Stat sheet (agreed): hands, spell power, healing power, attribute weights, eleme
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Staff themes:** one per magic school (as drafted), or one per element?
-2. **Staff drafts:** names, bolt elements and traits OK?
+1. **Training from spells:** casting trains the class's spellcasting attribute?
+2. **Implements:** same rule (flat values, class decides scaling)?
+3. **Caster melee weapons** (runeblade, kris, sickle, ritual blade, totem axe, ceremonial mace, sceptre, gonfalon): does their magic half scale off the class, with the physical half on the weapon's Strength/Dexterity weights?
+4. **Classes with no spellcasting attribute** (for example a Squire holding a staff): does the staff scale at all?
+5. **Staff drafts:** names and traits OK?
 
 ---
 
