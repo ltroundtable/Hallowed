@@ -397,6 +397,20 @@ Weapons come in **families**. **Each weapon sets everything itself** (attribute 
 - **Weapon batches:** the user drafts the weapons in each family, **one family at a time**. Claude then writes stats for them and suggests a few that may be missing.
 - **Weapon stat sheet** (draft fields): family, handedness, reach, damage type(s), base damage, attack speed, attribute weights, thrown or not, and a trait that makes it play differently.
 
+### Swords: draft
+
+Relative values for now; exact numbers get tuned in playtesting. Weights are Strength / Dexterity.
+
+| Sword | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
+| --- | --- | --- | --- | --- | --- | --- |
+| Shortsword | One | Piercing | Low | Fast | STR 40 / DEX 60 (100%) | **Light:** strikes at full speed in the off hand. |
+| Longsword | One or two | Slashing | Medium | Normal | One hand: STR 60 / DEX 40 (100%). Two hands: STR 80 / DEX 40 (120%), a little slower. | **Versatile:** switches grip depending on whether the off hand is free. |
+| Broadsword | One | Slashing | High for one hand | Slow | STR 90 / DEX 20 (110%) | **Wide blade:** its hits can't be parried. |
+| Greatsword | Two | Slashing | High | Slow | STR 100 / DEX 30 (130%) | **Sweep:** every third swing hits all enemies engaging the wielder. |
+| Rapier | One | Piercing | Low–medium | Fast | STR 20 / DEX 80 (100%) | **Precise:** its crits ignore armour. |
+
+Suggested additions (to confirm): Sabre, Estoc, Runeblade.
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -432,8 +446,10 @@ Weapons come in **families**. **Each weapon sets everything itself** (attribute 
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Weapon stat sheet:** are the draft fields right?
-2. **First family:** which one?
+1. **Broadsword and greatsword:** keep both (heavy one-hander and two-hander)?
+2. **Longsword grip:** two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist?
+3. **Sword traits:** OK?
+4. **Suggested swords:** Sabre, Estoc, Runeblade?
 
 ---
 
