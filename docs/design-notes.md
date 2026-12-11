@@ -366,6 +366,7 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
   - **No tag:** normal damage.
 - Example: a skeleton is resistant to piercing, neutral to slashing and weak to bludgeoning.
 - **Heroes get tags too**, mainly through class or specialisation upgrades (and gear).
+- **Category tags:** a combatant can also resist or be immune to **all magical damage** (the only way force is resisted).
 - **Two damage types on one attack** (for example a flaming sword): the hit is split **half and half**, each half checked against its own tag. For now.
 - **Tags stack with the triangle modifier** by multiplying: weak and favoured = 2 × 1.15 = 2.3× damage. (Like a double weakness in Pokémon.)
 
@@ -410,10 +411,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Rapier | One | Piercing | Low–medium | Fast | STR 20 / DEX 80 (100%) | **Precise:** its crits ignore armour. |
 | Sabre | One | Slashing | Low–medium | Fast | STR 30 / DEX 70 (100%) | **Bleeding cuts:** hits can leave a bleed. |
 | Estoc | Two | Piercing | Medium–high | Slow | STR 70 / DEX 50 (120%) | **Armour-breaker:** ignores the armour of heavy-armoured targets. |
-| Runeblade | One | Half slashing, half an element (set by its rune) | Medium | Normal | STR 40 / INT 60 (100%) | **Spell-channel:** each hit shortens the wielder's spell cooldowns a little. |
+| Runeblade | One | Half slashing, half force | Medium | Normal | STR 40 / INT 60 (100%) | **Spell-channel:** each hit shortens the wielder's spell cooldowns a little. |
 
 - **Versatile** is a weapon property (like thrown and common), not a trait. Versatile weapons have a grip toggle so the player picks the grip. Two-handed counts for Heavy Weapons; one-handed with an empty off hand counts for Duelist.
-- Runeblade: the slashing half goes against armour, the element half against magic resistance.
+- Runeblade: the slashing half goes against armour, the magic half against magic resistance.
 
 ### Knives (agreed)
 
@@ -423,12 +424,12 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Throwing knife | One, thrown (ranged) | Piercing | Low | Very fast | STR 10 / DEX 90 (100%) | **Fan of knives:** every few throws hits every enemy. |
 | Stiletto | One | Piercing | Low | Fast | STR 10 / DEX 90 (100%) | **Coup de grâce:** always crits enemies below a quarter of their HP. |
 | Sword breaker | Off hand only | Piercing | Low | Normal | STR 30 / DEX 70 (100%) | **Catch blade:** can catch an enemy's melee weapon, weakening their attacks for a few seconds. |
-| Kris | One | Half piercing, half an element (set by the kris) | Low | Normal | DEX 30 / CHA 70 (100%), also adds spell power | **Ritual mark:** hits mark the enemy; the wielder's spells crit marked enemies. |
+| Kris | One | Half piercing, half force | Low | Normal | DEX 30 / CHA 70 (100%), also adds spell power | **Ritual mark:** hits mark the enemy; the wielder's spells crit marked enemies. |
 | Kukri | One | Slashing | Low–medium | Normal | STR 50 / DEX 50 (100%) | **Hamstring:** hits slow the enemy's attacks for a moment. |
 | Karambit | One | Slashing | Low | Fast | STR 20 / DEX 80 (100%) | **Rending crits:** crits leave a bleed. |
 | Darts | One, thrown (ranged) | Piercing | Very low | Very fast | STR 10 / DEX 90 (100%) | **Poisoned tips:** hits poison the target, damaging it over time (stacks). |
-| Sickle | One | Half slashing, half an element (set by the sickle) | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Reaping arc:** hits heal the wielder's most-hurt ally a little. |
-| Ritual blade | One | Half piercing, half an element (set by the blade) | Low | Normal | DEX 30 / INT 70 (100%), also adds spell power | **Unravel:** hits strip the enemy's magic resistance for a moment. |
+| Sickle | One | Half slashing, half force | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Reaping arc:** hits heal the wielder's most-hurt ally a little. |
+| Ritual blade | One | Half piercing, half force | Low | Normal | DEX 30 / INT 70 (100%), also adds spell power | **Unravel:** hits strip the enemy's magic resistance for a moment. |
 
 - **Weapons and tools stay separate.** No weapon doubles as a gathering tool.
 - Caster knives: kris (Charisma, pacts), sickle (Awareness, primal), ritual blade (Intellect, arcane).
@@ -445,7 +446,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Greataxe | Two | Slashing | Very high | Very slow | STR 120 / DEX 20 (140%) | **Rampage:** killing an enemy makes the next swing come at once. |
 | Double axe | Two | Slashing | Medium per strike | Slow | STR 100 / DEX 30 (130%) | **Twin blades:** every swing strikes twice at reduced damage. |
 | War pick | One | Piercing | Medium | Normal | STR 80 / DEX 20 (100%) | **Puncture:** hits on armoured enemies leave a bleed that ignores armour. |
-| Totem axe | One | Half slashing, half an element (set by the axe) | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Ancestral call:** every few hits, the party gets a short burst of haste. |
+| Totem axe | One | Half slashing, half force | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Ancestral call:** every few hits, the party gets a short burst of haste. |
 
 
 ### Bludgeons (agreed)
@@ -455,8 +456,8 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Club | One, **common** | Bludgeoning | Low | Normal | STR 60 / DEX 40 (100%) | **Clobber:** hits on stunned or knocked-down enemies deal double damage. |
 | Light hammer | One, melee or thrown | Bludgeoning | Low | Fast | STR 50 / DEX 50 (100%) | **Hurl:** thrown when no enemy is in reach. |
 | Mace | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Concussive:** crits stun briefly. |
-| Ceremonial mace | One | Half bludgeoning, half light | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Blessing:** hits give the wielder's most-hurt ally a small shield. |
-| Sceptre | One | Half bludgeoning, half light | Low–medium | Normal | STR 30 / CHA 70 (100%), also adds spell power | **Edict:** every few hits, the enemy struck can't use abilities for a moment. |
+| Ceremonial mace | One | Half bludgeoning, half force | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Blessing:** hits give the wielder's most-hurt ally a small shield. |
+| Sceptre | One | Half bludgeoning, half force | Low–medium | Normal | STR 30 / CHA 70 (100%), also adds spell power | **Edict:** every few hits, the enemy struck can't use abilities for a moment. |
 | Nunchaku | One | Bludgeoning | Low | Very fast | STR 30 / DEX 70 (100%) | **Momentum:** each hit in a row comes a little faster; resets when the wielder is hit. |
 | Flail | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Over the guard:** can't be blocked by shields. |
 | Morningstar | One | Bludgeoning or piercing | Medium | Normal | STR 70 / DEX 30 (100%) | **Spiked head:** each hit uses whichever of its two types the target is weaker to. |
@@ -562,10 +563,15 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 **All weapons follow the same parameters**, whether melee, ranged or magic: attribute weights (added to the class's weights, and setting what each hit or cast trains), base damage, speed, damage type and a trait. Casting weapons add healing power. *(An earlier idea of flat values scaled only by the class was dropped.)*
 
 - **Force damage:** a new, neutral magical damage type. It is the **default damage type for casting weapons**.
-- **Elemental versions:** once specialisations kick in, the same weapons get **craftable elemental versions**. Themes and more elements can be expanded later.
+- **Force and resistance:** force is only resisted (or ignored) by combatants with a resistance or immunity to **all magical damage**.
+- **Elemental versions:** once specialisations kick in, the same weapons get **craftable elemental versions** that deal **only the element**.
+  - **Crafting** them is gated behind a skill level.
+  - **Using** them is gated behind attribute thresholds.
+  - Themes and more elements can be expanded later.
+- **Caster melee weapons** (runeblade, kris, sickle, ritual blade, totem axe, ceremonial mace, sceptre) keep their caster attributes in their weights. Their magic half **starts as force**; elemental (and holy) versions come through crafting.
 - **Between spells, the weapon decides what a caster does:** a staff or implement gives a basic magic attack; a caster melee weapon (runeblade, kris and so on) gives a melee attack.
 
-### Staffs: draft (force damage, different weight combinations)
+### Staffs (agreed; force damage, different weight combinations)
 
 | Staff | Weights (total) | Spell power | Healing power | Speed | Trait |
 | --- | --- | --- | --- | --- | --- |
@@ -614,10 +620,8 @@ All deal **force** damage. Elemental versions come later.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Force and tags:** does force mostly ignore tags (few enemies resist it), so elements are where weakness play starts?
-2. **Elemental versions:** what does an elemental version deal: fully the element, or half force and half element? Who can craft or use them: anyone, or heroes with an elemental specialisation?
-3. **Caster melee weapons** (runeblade, kris, sickle and so on) stay as drafted, with their caster attributes in their weights?
-4. **Staff drafts:** OK?
+1. **Attribute thresholds:** only for elemental versions, or do all weapons and armour have attribute requirements?
+2. **Next family:** implements (wands, orbs, spellbooks, holy symbols, instruments).
 
 ---
 
