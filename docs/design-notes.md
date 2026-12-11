@@ -559,27 +559,25 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 ### Casting weapons (staffs and implements)
 
-Stat sheet: hands, spell power, healing power, element, trait. (Attribute weights dropped for staffs: see below.)
+**All weapons follow the same parameters**, whether melee, ranged or magic: attribute weights (added to the class's weights, and setting what each hit or cast trains), base damage, speed, damage type and a trait. Casting weapons add healing power. *(An earlier idea of flat values scaled only by the class was dropped.)*
 
-**Between spells, the weapon decides what a caster does:**
-- With a **staff** (or implement): a basic magic attack set by the staff.
-- With a **caster melee weapon** (runeblade, kris, sickle, ritual blade and so on): a melee attack with that weapon.
+- **Force damage:** a new, neutral magical damage type. It is the **default damage type for casting weapons**.
+- **Elemental versions:** once specialisations kick in, the same weapons get **craftable elemental versions**. Themes and more elements can be expanded later.
+- **Between spells, the weapon decides what a caster does:** a staff or implement gives a basic magic attack; a caster melee weapon (runeblade, kris and so on) gives a melee attack.
 
-### Staffs: draft (one per element)
+### Staffs: draft (force damage, different weight combinations)
 
-**Magic weapons have flat values; the class decides the scaling.** A staff has a flat spell power (and healing power). The class's **spellcasting attribute** decides how that scales: the same fire staff scales off Intellect for an Initiate and off Charisma for a Charisma caster. Staffs have no attribute weights of their own.
+| Staff | Weights (total) | Spell power | Healing power | Speed | Trait |
+| --- | --- | --- | --- | --- | --- |
+| Scholar's staff | INT 100 (100%) | Medium | Low | Normal | **Arcane surge:** every few bolts, the next spell casts instantly. |
+| Pilgrim's staff | AWA 100 (100%) | Low–medium | Medium–high | Normal | **Benediction:** heals cast with it also remove a debuff. |
+| Orator's staff | CHA 100 (100%) | Medium | Medium | Normal | **Zeal:** after each spell, the next bolt hits twice. |
+| Sage's staff | INT 50 / AWA 50 (100%) | Medium | Medium | Normal | **Clarity:** every few bolts shorten all the wielder's spell cooldowns a little. |
+| Mystic's staff | AWA 50 / CHA 50 (100%) | Medium | Medium | Normal | **Wild call:** every few bolts, a spirit beast appears and attacks once. |
+| Sorcerer's staff | INT 50 / CHA 50 (100%) | Medium–high | Low | Normal | **Overflow:** crits splash to a second enemy. |
+| Elder staff | INT 60 / AWA 40 / CHA 30 (130%) | High | Medium | Slow | **Gathering power:** every third bolt is a big blast. |
 
-| Staff | Element | Spell power | Healing power | Trait |
-| --- | --- | --- | --- | --- |
-| Ember staff | Fire | High | Low | **Kindling:** bolts can set the target burning. |
-| Tide staff | Water | Medium | Medium | **Cleansing tide:** heals cast with it also remove a debuff. |
-| Stone staff | Earth | Medium | Medium | **Stoneskin:** every few bolts give the most-hurt ally a small stone shield. |
-| Storm staff | Air | Medium | Low | **Arc:** bolts jump to a second enemy. |
-| Sun staff | Light | Low–medium | High | **Dawn:** the wielder's first heal each fight is instant. |
-| Void staff | Dark | High | Low | **Siphon:** bolts drain a little life to the wielder. |
-| Mind staff | Psychic | Medium | Low | **Disrupt:** bolts interrupt casts. |
-
-The staff's basic magic attack (between spells) is a bolt of its element.
+All deal **force** damage. Elemental versions come later.
 
 ### Armour
 
@@ -616,11 +614,10 @@ The staff's basic magic attack (between spells) is a bolt of its element.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Training from spells:** casting trains the class's spellcasting attribute?
-2. **Implements:** same rule (flat values, class decides scaling)?
-3. **Caster melee weapons** (runeblade, kris, sickle, ritual blade, totem axe, ceremonial mace, sceptre, gonfalon): does their magic half scale off the class, with the physical half on the weapon's Strength/Dexterity weights?
-4. **Classes with no spellcasting attribute** (for example a Squire holding a staff): does the staff scale at all?
-5. **Staff drafts:** names and traits OK?
+1. **Force and tags:** does force mostly ignore tags (few enemies resist it), so elements are where weakness play starts?
+2. **Elemental versions:** what does an elemental version deal: fully the element, or half force and half element? Who can craft or use them: anyone, or heroes with an elemental specialisation?
+3. **Caster melee weapons** (runeblade, kris, sickle and so on) stay as drafted, with their caster attributes in their weights?
+4. **Staff drafts:** OK?
 
 ---
 
