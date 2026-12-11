@@ -428,9 +428,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Karambit | One | Slashing | Low | Fast | STR 20 / DEX 80 (100%) | **Rending crits:** crits leave a bleed. |
 | Darts | One, thrown (ranged) | Piercing | Very low | Very fast | STR 10 / DEX 90 (100%) | **Poisoned tips:** hits poison the target, damaging it over time (stacks). |
 | Sickle | One | Half slashing, half an element (set by the sickle) | Low | Normal | DEX 30 / AWA 70 (100%), also adds spell power | **Reaping arc:** hits heal the wielder's most-hurt ally a little. |
+| Ritual blade | One | Half piercing, half an element (set by the blade) | Low | Normal | DEX 30 / INT 70 (100%), also adds spell power | **Unravel:** hits strip the enemy's magic resistance for a moment. |
 
 - **Weapons and tools stay separate.** No weapon doubles as a gathering tool.
-- Kris suits Charisma casters (pacts); sickle suits Awareness casters (primal).
+- Caster knives: kris (Charisma, pacts), sickle (Awareness, primal), ritual blade (Intellect, arcane).
 - Poison from darts deals the dart's damage type (piercing) over time; no new damage type.
 
 ### Axes (agreed)
@@ -485,19 +486,19 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 - The gonfalon is a holy banner. Its aura is not tied to morale.
 
-### Fist weapons: draft
+### Fist weapons (agreed)
 
-Drafted as a pair worn on both hands (see questions).
+Each fist weapon is a **pair worn on both hands** (one item).
 
 | Fist weapon | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
-| Hand wraps | Both (pair), **common?** | Bludgeoning | Very low | Very fast | STR 40 / DEX 60 (100%) | **Flow:** every fourth hit strikes twice. |
+| Hand wraps | Both (pair), **common** | Bludgeoning | Very low | Very fast | STR 40 / DEX 60 (100%) | **Flow:** every fourth hit strikes twice. |
 | Brass knuckles | Both (pair) | Bludgeoning | Low | Fast | STR 70 / DEX 30 (100%) | **Haymaker:** crits knock the enemy down. |
 | Cestus | Both (pair) | Bludgeoning | Low–medium | Normal | STR 60 / DEX 40 (100%) | **Guarded fists:** blocks some melee hits, like a small shield. |
 | Claws | Both (pair) | Slashing | Low | Very fast | STR 20 / DEX 80 (100%) | **Frenzy:** attacks come faster while the wielder is below half HP. |
 | Katar | Both (pair) | Piercing | Low–medium | Fast | STR 40 / DEX 60 (100%) | **Split blade:** crits strike twice. |
+| Spiked gauntlets | Both (pair) | Bludgeoning or piercing (whichever hurts more) | Low–medium | Normal | STR 60 / DEX 40 (100%) | **Spiked guard:** enemies that hit the wielder in melee take a little damage back. |
 
-Suggested additions (to confirm): Spiked gauntlets, Spirit wraps.
 
 ### Armour
 
@@ -534,9 +535,8 @@ Suggested additions (to confirm): Spiked gauntlets, Spirit wraps.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Fist weapon hands:** a pair on both hands (one item), or one per hand so they can be mixed?
-2. **Hand wraps:** common, like club and dagger?
-3. **Suggested fist weapons:** spiked gauntlets, spirit wraps?
+1. **New weapons:** spiked gauntlets and ritual blade OK?
+2. **Next family:** shields.
 
 ---
 
