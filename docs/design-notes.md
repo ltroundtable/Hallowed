@@ -323,7 +323,7 @@ Tactic slots follow the standard schedule (2 at level 1, one more every 10 level
 
 **Skill strengths:** woodcutting, mining and smithing. (Strong Back covers woodcutting and mining; Weapon Care is smithing; Trailbreaker is exploring.)
 
-### Scout: draft ladder
+### Scout (agreed)
 
 **Identity: the hunter.** Elusive and precise, up close with nimble weapons or from the back with a bow. Picks out one enemy and takes it apart.
 
@@ -367,6 +367,52 @@ Tactic slots follow the standard schedule (2 at level 1, one more every 10 level
 Tactic slots follow the standard schedule.
 
 **Skill strengths:** hunting, thieving and exploring.
+
+### Guard: draft ladder
+
+**Identity: the wall.** Heavy armour and shields, soaking up threat and damage so nobody else has to. Gets stronger the more it is hit.
+
+**Level 1**
+
+| Item | Draft |
+| --- | --- |
+| Main attribute | Endurance |
+| Class attribute weights | END 60% / STR 40% |
+| Bonus XP | Endurance +25%, Strength +10% |
+| Allowed weapons | Swords, axes, bludgeons, polearms, shields (thrown weapons in those families included) |
+| Allowed armour | Medium and heavy |
+| Threat modifier | High. High Charisma raises it further. |
+| Holding | Holds one extra melee attacker. |
+| Signature mechanic | **Resolve:** hits taken and blocks build Resolve. Resolve slowly turns into a shield on the Guard, and the Guard's abilities can spend it for stronger effects. |
+
+**Ladder**
+
+| Level | Reward | Draft |
+| --- | --- | --- |
+| 5 | Active 1 | **Challenge:** forces one enemy to attack the Guard for a few seconds. |
+| 10 | Specialisation 1 | **Defensive:** Shielded, Taunting, Protection, Defensive. **Offensive:** Heavy Weapons, Lancer, Warleader. |
+| 15 | Active 1 upgrade (pick one) | **Bellow:** challenges every enemy. **Hook:** also drags a ranged enemy into melee. |
+| 20 | Combat passive 1 | **Heavy Footing:** can't be knocked down or knocked back. |
+| 25 | Skill passive 1 | **Builder:** faster construction, growing every level. |
+| 30 | Active 2 | **Shield Bash:** stuns and interrupts the target. Without a shield it becomes a shoulder charge. |
+| 35 | Combat passive 2 | **Shield Wall (aura):** allies take less damage while the Guard is holding at least one enemy. |
+| 40 | Active 2 upgrade (pick one) | **Concussion:** longer stun. **Resolve Bash:** spends Resolve for bonus damage. |
+| 45 | Specialisation 2 | Upgrade the first, or pick a second from the same list. |
+| 50 | Active 3 | **Fortify:** takes far less damage for a few seconds. |
+| 55 | Skill passive 2 | **Homestead:** better farming yields, growing every level. |
+| 60 | Active 3 upgrade (pick one) | **Share the Load:** the party also takes less damage during Fortify. **Unbreakable:** can't drop below 1 HP during Fortify. |
+| 65 | Specialisation 3 | Whichever wasn't taken at 45. |
+| 70 | Combat passive 3 | **Vengeful:** when an ally drops, the Guard gains full Resolve and challenges every enemy. |
+| 75 | **Capstone** | **Unbroken Line:** while the Guard stands, no melee enemy can slip past it to the back line. |
+| 80 | Active 4 | **Guardian's Oath:** for a while, the Guard takes every hit aimed at the most-hurt ally. |
+| 85 | Skill passive 3 | **Night Watch:** the expedition is ambushed less often, growing every level. |
+| 90 | Active 4 upgrade (pick one) | **Retaliate:** hits taken during the Oath strike back at the attacker. **Oath of All:** covers the whole party, taking a share of each hit. |
+| 95 | Combat passive upgrade (pick one) | **Heavy Footing:** also immune to stuns. **Shield Wall:** also cuts magic damage. **Vengeful:** also restores some of the Guard's HP. |
+| 100 | **Capstone upgrade** | **Aegis:** the Guard's Resolve shield also covers the whole party at half strength. |
+
+Tactic slots follow the standard schedule.
+
+**Skill strengths:** construction, farming and exploring (safety).
 
 ### Specialisations
 
@@ -821,12 +867,13 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 ## Open questions
 
-**Now: the Scout (draft ladder above).**
+**Now: the Guard (draft ladder above).** Squire and Scout done.
 
-1. **Quarry:** right signature?
-2. **Gear:** knives, swords, bows, crossbows, launchers; light and medium armour?
-3. **Specialisation options:** seven listed. Add or cut?
-4. **Actives, passives, capstone:** what to change?
+1. **Resolve:** right signature?
+2. **Class weights:** END 60 / STR 40, so the Guard's hits scale partly off Endurance?
+3. **Gear:** swords, axes, bludgeons, polearms, shields; medium and heavy armour?
+4. **Specialisation options:** seven listed. Add or cut?
+5. **Actives, passives, capstone:** what to change?
 
 ---
 
