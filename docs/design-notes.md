@@ -419,7 +419,7 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 
 | Knife | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dagger | One | Piercing | Low | Fast | STR 20 / DEX 80 (100%) | **Opportunist:** more likely to crit against enemies fighting someone else. |
+| Dagger | One, **common** | Piercing | Low | Fast | STR 20 / DEX 80 (100%) | **Opportunist:** more likely to crit against enemies fighting someone else. |
 | Throwing knife | One, thrown (ranged) | Piercing | Low | Very fast | STR 10 / DEX 90 (100%) | **Fan of knives:** every few throws hits every enemy. |
 | Stiletto | One | Piercing | Low | Fast | STR 10 / DEX 90 (100%) | **Coup de grâce:** always crits enemies below a quarter of their HP. |
 | Sword breaker | Off hand only | Piercing | Low | Normal | STR 30 / DEX 70 (100%) | **Catch blade:** can catch an enemy's melee weapon, weakening their attacks for a few seconds. |
@@ -447,14 +447,16 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Totem axe | One | Half slashing, half an element (set by the axe) | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Ancestral call:** every few hits, the party gets a short burst of haste. |
 
 
-### Bludgeons: draft
+### Bludgeons (agreed)
 
 | Bludgeon | Hands | Damage type | Base damage | Speed | Weights (total) | Trait |
 | --- | --- | --- | --- | --- | --- | --- |
-| Club | One | Bludgeoning | Low | Normal | STR 60 / DEX 40 (100%) | **Common:** every class can use clubs. |
+| Club | One, **common** | Bludgeoning | Low | Normal | STR 60 / DEX 40 (100%) | **Clobber:** hits on stunned or knocked-down enemies deal double damage. |
 | Light hammer | One, melee or thrown | Bludgeoning | Low | Fast | STR 50 / DEX 50 (100%) | **Hurl:** thrown when no enemy is in reach. |
 | Mace | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Concussive:** crits stun briefly. |
 | Ceremonial mace | One | Half bludgeoning, half light | Low–medium | Normal | STR 30 / AWA 70 (100%), also adds spell power | **Blessing:** hits give the wielder's most-hurt ally a small shield. |
+| Sceptre | One | Half bludgeoning, half light | Low–medium | Normal | STR 30 / CHA 70 (100%), also adds spell power | **Edict:** every few hits, the enemy struck can't use abilities for a moment. |
+| Nunchaku | One | Bludgeoning | Low | Very fast | STR 30 / DEX 70 (100%) | **Momentum:** each hit in a row comes a little faster; resets when the wielder is hit. |
 | Flail | One | Bludgeoning | Medium | Normal | STR 70 / DEX 30 (100%) | **Over the guard:** can't be blocked by shields. |
 | Morningstar | One | Bludgeoning or piercing | Medium | Normal | STR 70 / DEX 30 (100%) | **Spiked head:** each hit uses whichever of its two types the target is weaker to. |
 | Warhammer | One | Bludgeoning | Medium–high | Slow | STR 90 / DEX 20 (110%) | **Ringing blow:** hits daze, lowering the enemy's accuracy briefly. |
@@ -463,7 +465,10 @@ Relative values for now; exact numbers get tuned in playtesting. Weights are Str
 | Great club | Two | Bludgeoning | High | Slow | STR 110 / DEX 10 (120%) | **Shove:** hits knock the enemy back, breaking its hold on an ally. |
 | Maul | Two | Bludgeoning | Very high | Very slow | STR 120 / DEX 10 (130%) | **Earthshaker:** every few swings knocks down every enemy engaging the wielder. |
 
-Suggested additions (to confirm): Sceptre (Charisma, if ceremonial mace takes Awareness), Sap, Nunchaku.
+- **Common** is a weapon property (like thrown), not a trait: every class can use common weapons regardless of gear limits. Club and dagger so far; more may get it.
+- **Morningstar exception:** uses whichever of its two types the target is weaker to, instead of splitting the hit.
+- **Holy pair:** ceremonial mace (Awareness, reading the signs) and sceptre (Charisma, communing).
+- Bo staff stays in bludgeons; the staffs family is for magic staves.
 
 ### Armour
 
@@ -500,11 +505,8 @@ Suggested additions (to confirm): Sceptre (Charisma, if ceremonial mace takes Aw
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Bo staff and the staffs family:** bo staff stays in bludgeons, and the staffs family is for magic staves?
-2. **Morningstar:** uses whichever type hurts more, instead of the half-and-half split. OK as an exception?
-3. **Club "Common":** every class can use clubs, despite class gear limits?
-4. **Suggested bludgeons:** sceptre, sap, nunchaku?
-5. **Ceremonial mace:** Awareness and light damage, as drafted?
+1. **New bludgeon details:** club's new trait (Clobber), sceptre, nunchaku OK?
+2. **Next family:** polearms.
 
 ---
 
