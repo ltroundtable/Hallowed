@@ -710,6 +710,7 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
     - Every 10 minutes a hero rests at camp with full HP, they gain 1% rested, up to 50%.
     - Only resting builds it. Gathering, crafting and other idle skills don't count.
     - While a hero has rested, all their experience is earned at 1.5×, and the extra comes out of the pool until it runs out.
+    - 1% rested = 1% of the XP the hero needs for their next class level. Bonus XP from any source (class, attribute or skill) drains it.
   - Exploring runs on a timer. When the timer runs down, a random event from that area happens. (This is part of the exploring design, which is still to come.)
   - In a gathering event, the hero with the highest level in that skill does the gathering. It gives skill XP and resources, as long as someone in the party has the level. If nobody does, the event is skipped and the log says no one is skilled enough.
   - Each resource has to be gathered through exploring a set number of times before it unlocks for idle gathering in its skill's tab: **10 times at tier 1, plus 5 per tier after that** (the resource's own tier: oak 1, pine 2, willow 3, ghostwood 4 → 10, 15, 20, 25). Gathers by any hero count for the whole party.
@@ -726,7 +727,20 @@ Every skill feeds an attribute (attributes grow by use). Cap 100 for experience 
 - **Construction** builds and upgrades both tools and stations, using materials. Camp upgrades move to construction too; that waits until we design construction.
 - **Skill XP trains the skill's attribute** with a share of it: small for gathering, a bit more for crafting. Exact shares set later.
 - **Planning order:** tier 1 of every skill first, starting with woodcutting; later tiers after that.
+- **Tiers:** a new tier every 10 levels (tier 1 from level 1, tier 2 from 11, and so on). How many tiers there are is open.
+- **Each tier has a main resource and a rarer find.**
+- **Refining is done by the crafting skills.** Some recipes take raw resources (a handle takes a log); others need refined ones (construction mostly uses planks).
+- **Tools:**
+  - Every gathering skill starts with no tool.
+  - Tools are upgraded tier by tier with materials of that tier. Axes take metal for the head and wood for the handle.
+  - Each tool tier makes idle gathering faster, reaching +25% at tier 10.
 - **Two tabs, Gathering and Crafting.** Each opens into a list of its skills, and each skill has its own page. Astrology goes under Gathering.
+
+### Woodcutting (in progress)
+
+**Tier 1: Oak** (level 1, Whispering Woods)
+- Main resource: **Oak Log**.
+- Rarer find: **Bird's Nest**, opened like a chest. It gives seeds for farming (later), with a rare egg for cooking (later).
 
 **Skill list (from the user):**
 
