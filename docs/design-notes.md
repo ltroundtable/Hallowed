@@ -1040,6 +1040,8 @@ Named types with a trait each, so light-armour classes don't all wear the same r
 
 **Next: exploring.** On hold until the user has played the combat build.
 
+- **Starting party.** A fresh game starts with 3 heroes (Squire, Scout, Acolyte); Initiate, Songweaver and Guard join as recruits in the Woods and Hills. Keep as is for now; revisit after skills.
+
 ---
 
 ## Current code vs. this design (Numbers v1)
