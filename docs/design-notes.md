@@ -358,7 +358,7 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 - Magic attacks go against magic resistance as usual. No separate rating per element.
 - **Damage types:**
   - **Physical:** bludgeoning, piercing, slashing (D&D-style).
-  - **Magical:** earth, water, air, fire, light, dark, psychic.
+  - **Magical:** force (neutral; the default for casting weapons), earth, water, air, fire, light, dark, psychic.
 - Combatants can carry simple tags per damage type, applied **after** the normal damage calculation:
   - **Resistant:** half damage.
   - **Immune:** no damage.
