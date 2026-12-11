@@ -374,6 +374,10 @@ The four defensive styles are separated as: **Taunting** makes enemies want you;
 
 ## Weapons and armour: in progress
 
+### Tiers and requirements
+
+- Weapons (and armour) come in **tiers**. Most, if not all, have an **attribute threshold** that climbs with tier, so a low-level hero can't equip the strongest gear until their attributes are up to it.
+
 ### Weapon families
 
 Weapons come in **families**. **Each weapon sets everything itself** (attribute weights, damage, damage type, speed, reach, handedness); the family groups them (a shortsword and a rapier are both swords).
@@ -585,6 +589,29 @@ Niche ranged weapons: launchers give ranged heroes **bludgeoning** damage (sling
 
 All deal **force** damage. Elemental versions come later.
 
+### Implements: draft (list drafted by Claude)
+
+All deal **force** damage. Same parameters as every other weapon.
+
+- **Main-hand implements** (wands, one-handed instruments) give a basic magic attack between spells.
+- **Off-hand implements** (orbs, spellbooks, holy symbols) don't attack: they add spell or healing power and a trait. They pair with a wand or a caster melee weapon (for example a kris and an orb).
+- **Two-handed instruments** work like staffs.
+
+| Implement | Type | Hands | Weights (total) | Spell power | Healing power | Speed | Trait |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Apprentice wand | Wand | Main hand | INT 100 (100%) | Low | Low | Fast | **Twin missile:** every few bolts fire two. |
+| Willow wand | Wand | Main hand | AWA 100 (100%) | Low | Medium | Fast | **Growth:** heals cast with it leave a little regeneration. |
+| Charmed wand | Wand | Main hand | CHA 100 (100%) | Low–medium | Low | Fast | **Beguile:** every few bolts make the target attack another enemy for a moment. |
+| Crystal orb | Orb | Off hand | INT 70 / AWA 30 (100%) | Medium | Low | — | **Focus:** spells cast with it can't be interrupted. |
+| Seer's orb | Orb | Off hand | AWA 100 (100%) | Low | Medium | — | **Foresight:** the first enemy attack each fight misses. |
+| Tome of study | Spellbook | Off hand | INT 100 (100%) | Medium–high | Low | — | **Studied:** casting a different spell than the last one shortens its cast time. |
+| Prayer book | Spellbook | Off hand | AWA 50 / CHA 50 (100%) | Low | Medium–high | — | **Psalm:** every third heal also heals the whole party at half strength. |
+| Holy symbol | Holy symbol | Off hand | CHA 70 / AWA 30 (100%) | Low | Medium | — | **Sanctify:** shields cast with it also block one debuff. |
+| Lute | Instrument | Two hands | CHA 100 (100%) | Medium | Medium | Normal | **Encore:** every few spells repeat at half strength. |
+| War drum | Instrument | Two hands | CHA 60 / END 40 (100%) | Low–medium | Low | Slow | **Battle rhythm:** allies' basic attacks come a little faster. |
+| Flute | Instrument | Main hand | CHA 60 / DEX 40 (100%) | Low–medium | Low | Fast | **Lull:** every few bolts make the target skip its next attack. |
+| Horn | Instrument | Main hand | CHA 70 / STR 30 (100%) | Low | Low | Normal | **Rallying call:** once per fight, when an ally drops below a quarter of their HP, the party gets a burst of haste. |
+
 ### Armour
 
 - **One armour set** (body armour) provides the main armour stat.
@@ -620,8 +647,8 @@ All deal **force** damage. Elemental versions come later.
 
 **Order from here:** weapon and armour types → fighting-style gap check → base classes.
 
-1. **Attribute thresholds:** only for elemental versions, or do all weapons and armour have attribute requirements?
-2. **Next family:** implements (wands, orbs, spellbooks, holy symbols, instruments).
+1. **Implement hand rules:** main hand attacks, off hand adds power and a trait, two-handed instruments work like staffs?
+2. **Implement drafts:** add, cut or change any?
 
 ---
 
